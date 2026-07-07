@@ -1,0 +1,169 @@
+/* ============================================
+   S03 Material Anatomy — Pinned Canvas Section
+   ============================================ */
+
+.section {
+  min-height: 200vh;
+  position: relative;
+  background: var(--color-bg-primary);
+  overflow: hidden;
+}
+
+/* Text overlay — positioned on top of canvas */
+.textOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: var(--z-content);
+  padding: var(--section-padding-y) var(--section-padding-x);
+  pointer-events: none;
+}
+
+.label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  color: var(--color-amber);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  margin-bottom: var(--gap-sm);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-section-title);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--gap-md);
+  clip-path: inset(100% 0 0 0);
+  will-change: clip-path;
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+  opacity: 0;
+  clip-path: inset(100% 0 0 0);
+  will-change: clip-path, opacity;
+}
+
+/* Canvas container */
+.canvasContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: var(--z-canvas);
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: none;
+}
+
+@media (max-width: 768px) {
+  .canvas {
+    cursor: auto;
+  }
+}
+
+@media (hover: none) {
+  .canvas {
+    cursor: auto;
+  }
+}
+
+/* Scroll progress indicator */
+.progressHint {
+  position: absolute;
+  bottom: clamp(24px, 4vh, 48px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: var(--z-content);
+  pointer-events: none;
+  animation: fadeHint 2.5s ease-in-out infinite;
+}
+
+.progressDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-amber);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+.progressText {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Keyframes */
+@keyframes fadeHint {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.5); }
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 768px) {
+  .textOverlay {
+    padding: var(--section-padding-y) var(--section-padding-x);
+    text-align: center;
+  }
+
+  .title {
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+  }
+
+  .subtitle {
+    font-size: var(--font-size-small);
+  }
+
+  .progressHint {
+    bottom: 20px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .progressHint {
+    animation: none;
+    opacity: 0.7;
+  }
+
+  .progressDot {
+    animation: none;
+  }
+
+  .title {
+    clip-path: none !important;
+  }
+
+  .subtitle {
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+}

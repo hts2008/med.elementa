@@ -1,0 +1,288 @@
+/* ============================================
+   ELEMENTA MED — Plain 11092 Design Tokens
+   ============================================ */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Brand Colors */
+  --color-bg-primary: #FAF6F0;
+  --color-bg-warm: #FFF8F0;
+  --color-bg-card: #F5F0E8;
+  --color-bg-card-hover: #F0EBE0;
+  --color-amber: #B8860B;
+  --color-amber-light: #C49A2C;
+  --color-amber-dark: #8B6914;
+  --color-amber-glow: rgba(184, 134, 11, 0.15);
+  --color-amber-border: rgba(184, 134, 11, 0.3);
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #555555;
+  --color-text-muted: #999999;
+  --color-border: rgba(184, 134, 11, 0.2);
+  --color-border-light: rgba(0, 0, 0, 0.06);
+  --color-white: #ffffff;
+  --color-shadow: rgba(0, 0, 0, 0.06);
+  --color-shadow-hover: rgba(0, 0, 0, 0.12);
+
+  /* Typography */
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-size-hero: clamp(3.5rem, 8vw, 7rem);
+  --font-size-section-title: clamp(2rem, 5vw, 4rem);
+  --font-size-section-subtitle: clamp(1.2rem, 2.5vw, 1.8rem);
+  --font-size-label: clamp(0.7rem, 1vw, 0.85rem);
+  --font-size-body: clamp(0.95rem, 1.2vw, 1.1rem);
+  --font-size-small: clamp(0.8rem, 0.9vw, 0.9rem);
+  --font-size-card-title: clamp(1rem, 1.5vw, 1.25rem);
+  --letter-spacing-label: 0.15em;
+  --letter-spacing-tight: -0.02em;
+  --line-height-tight: 1.1;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.7;
+
+  /* Spacing */
+  --section-padding-y: clamp(60px, 8vh, 120px);
+  --section-padding-x: clamp(24px, 5vw, 80px);
+  --card-radius: 12px;
+  --container-radius: 20px;
+  --card-padding: clamp(20px, 2vw, 32px);
+  --gap-sm: clamp(8px, 1vw, 12px);
+  --gap-md: clamp(16px, 2vw, 24px);
+  --gap-lg: clamp(32px, 4vw, 48px);
+  --gap-xl: clamp(48px, 6vw, 80px);
+
+  /* Motion Tokens */
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+  --duration-fast: 0.2s;
+  --duration-normal: 0.4s;
+  --duration-reveal: 0.8s;
+  --duration-stroke: 1.5s;
+  --duration-slow: 1.2s;
+  --stagger-default: 0.12s;
+  --stagger-fast: 0.08s;
+
+  /* Cursor */
+  --cursor-size-default: 20px;
+  --cursor-size-magnifier: 80px;
+  --cursor-size-card: 64px;
+  --cursor-color: var(--color-amber);
+  --cursor-lerp: 0.12;
+
+  /* Z-Index */
+  --z-cursor: 9999;
+  --z-overlay: 100;
+  --z-content: 10;
+  --z-canvas: 1;
+}
+
+/* ============================================
+   Reset & Base
+   ============================================ */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Mobile: restore system cursor */
+@media (max-width: 768px) {
+  body {
+    cursor: auto;
+  }
+}
+
+@media (hover: none) {
+  body {
+    cursor: auto;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: none;
+  font-family: inherit;
+}
+
+@media (max-width: 768px) {
+  button {
+    cursor: pointer;
+  }
+}
+
+/* ============================================
+   Typography Utility Classes
+   ============================================ */
+
+.section-label {
+  font-family: var(--font-display);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  color: var(--color-amber);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  margin-bottom: var(--gap-sm);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-section-title);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-hero);
+  font-weight: 800;
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: 0.95;
+}
+
+/* ============================================
+   Animation Utilities
+   ============================================ */
+
+.reveal-mask {
+  clip-path: inset(100% 0 0 0);
+  will-change: clip-path;
+}
+
+.reveal-mask.visible {
+  clip-path: inset(0% 0 0 0);
+  transition: clip-path var(--duration-reveal) var(--ease-out-expo);
+}
+
+.fade-in {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transition: opacity var(--duration-reveal) var(--ease-smooth);
+}
+
+.slide-up {
+  opacity: 0;
+  transform: translateY(40px);
+  will-change: opacity, transform;
+}
+
+.slide-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--duration-reveal) var(--ease-smooth),
+              transform var(--duration-reveal) var(--ease-out-expo);
+}
+
+/* Stroke animation for SVG icons */
+.stroke-icon path,
+.stroke-icon line,
+.stroke-icon circle,
+.stroke-icon rect,
+.stroke-icon polyline,
+.stroke-icon polygon {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  transition: stroke-dashoffset var(--duration-stroke) var(--ease-smooth);
+}
+
+.stroke-icon.drawn path,
+.stroke-icon.drawn line,
+.stroke-icon.drawn circle,
+.stroke-icon.drawn rect,
+.stroke-icon.drawn polyline,
+.stroke-icon.drawn polygon {
+  stroke-dashoffset: 0;
+}
+
+/* ============================================
+   Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-mask { clip-path: none !important; }
+  .fade-in { opacity: 1 !important; }
+  .slide-up { opacity: 1 !important; transform: none !important; }
+}
+
+/* ============================================
+   Responsive Breakpoints
+   ============================================ */
+
+@media (max-width: 1200px) {
+  :root {
+    --section-padding-x: clamp(20px, 4vw, 60px);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-padding-x: 20px;
+    --section-padding-y: 48px;
+    --card-padding: 16px;
+    --gap-lg: 24px;
+    --gap-xl: 40px;
+  }
+}

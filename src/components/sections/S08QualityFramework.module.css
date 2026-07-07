@@ -1,0 +1,276 @@
+/* ============================================
+   S08 Quality Framework
+   ============================================ */
+
+.section {
+  min-height: 140vh;
+  position: relative;
+  background: var(--color-bg-primary);
+  padding: var(--section-padding-y) var(--section-padding-x);
+  overflow: hidden;
+}
+
+/* --- Header --- */
+
+.header {
+  max-width: 720px;
+  margin-bottom: var(--gap-xl);
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  color: var(--color-amber);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  margin-bottom: var(--gap-sm);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-section-title);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
+  clip-path: inset(100% 0 0 0);
+}
+
+/* --- Timeline --- */
+
+.timelineContainer {
+  position: relative;
+  width: 100%;
+  margin-top: var(--gap-xl);
+  padding: 40px 0 80px;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+}
+
+.timelineTrack {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-width: 900px;
+  padding: 0 20px;
+}
+
+.timelineLine {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  right: 20px;
+  height: 2px;
+  background: var(--color-border);
+  z-index: 0;
+}
+
+.timelineLineFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-amber);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* --- Node --- */
+
+.node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+  flex: 1;
+  cursor: none;
+}
+
+@media (max-width: 768px) {
+  .node {
+    cursor: pointer;
+  }
+}
+
+.nodeCircleOuter {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-primary);
+  transition: border-color var(--duration-normal) var(--ease-smooth);
+  opacity: 0;
+}
+
+.nodeCircleInner {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: transparent;
+  transition: background var(--duration-normal) var(--ease-smooth);
+}
+
+.nodeActive .nodeCircleOuter {
+  border-color: var(--color-amber);
+}
+
+.nodeActive .nodeCircleInner {
+  background: var(--color-amber);
+}
+
+.nodeLabel {
+  margin-top: 16px;
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  text-align: center;
+  max-width: 120px;
+  line-height: var(--line-height-normal);
+  opacity: 0;
+  transition: color var(--duration-normal) var(--ease-smooth);
+}
+
+.nodeActive .nodeLabel {
+  color: var(--color-text-primary);
+}
+
+/* --- Tooltip --- */
+
+.tooltip {
+  position: absolute;
+  top: -52px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: var(--color-text-primary);
+  color: var(--color-bg-primary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 8px 14px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-smooth),
+              transform var(--duration-fast) var(--ease-smooth);
+  z-index: 10;
+}
+
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--color-text-primary);
+}
+
+.node:hover .tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 768px) {
+  .tooltip {
+    display: none;
+  }
+}
+
+/* --- Claim Controls --- */
+
+.claimSection {
+  margin-top: var(--gap-xl);
+  padding-top: var(--gap-lg);
+  border-top: 1px solid var(--color-border-light);
+  opacity: 0;
+}
+
+.claimLabel {
+  font-family: var(--font-display);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  color: var(--color-amber);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  margin-bottom: var(--gap-md);
+}
+
+.claimGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-md);
+}
+
+/* --- Seal Badge --- */
+
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border: 2px solid var(--color-amber);
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: var(--color-amber-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: transparent;
+  position: relative;
+  opacity: 0;
+  cursor: none;
+  transition: box-shadow var(--duration-normal) var(--ease-smooth);
+}
+
+.seal::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--color-amber-border);
+  border-radius: 12px;
+  opacity: 0.4;
+}
+
+.seal:hover {
+  box-shadow: 0 0 0 4px var(--color-amber-glow);
+}
+
+@media (max-width: 768px) {
+  .seal {
+    cursor: pointer;
+    padding: 10px 20px;
+    font-size: 11px;
+  }
+
+  .claimGrid {
+    gap: var(--gap-sm);
+  }
+
+  .timelineContainer {
+    padding: 24px 0 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .claimGrid {
+    flex-direction: column;
+  }
+
+  .seal {
+    width: 100%;
+    text-align: center;
+  }
+}

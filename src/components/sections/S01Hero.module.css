@@ -1,0 +1,276 @@
+/* ============================================
+   S01 Hero — Material Entry (Pinned 180vh)
+   ============================================ */
+
+.section {
+  min-height: 180vh;
+  position: relative;
+  background: var(--color-bg-primary);
+  overflow: hidden;
+}
+
+.pinWrapper {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: stretch;
+  position: relative;
+}
+
+/* ---- Layout Grid ---- */
+.grid {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* ---- Left Panel ---- */
+.leftPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--section-padding-y) var(--gap-xl) var(--section-padding-y) var(--section-padding-x);
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.logo {
+  width: clamp(140px, 14vw, 200px);
+  height: auto;
+  opacity: 0;
+  margin-bottom: var(--gap-md);
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  color: var(--color-amber);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  margin-bottom: var(--gap-md);
+  opacity: 0;
+}
+
+.headlineWrapper {
+  overflow: hidden;
+  margin-bottom: var(--gap-lg);
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-size: var(--font-size-hero);
+  font-weight: 800;
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: 0.95;
+  clip-path: inset(100% 0 0 0);
+  will-change: clip-path;
+}
+
+.bodyCopy {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  max-width: 420px;
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: opacity, transform;
+}
+
+/* ---- Right Panel (Fabric Image) ---- */
+.rightPanel {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.fabricImageWrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.fabricImage {
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* Soft vignette on left edge for seamless blend */
+.fabricOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    var(--color-bg-primary) 0%,
+    rgba(250, 246, 240, 0.6) 8%,
+    transparent 20%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ---- Bottom Strip: Weave + Keywords ---- */
+.bottomStrip {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-content);
+  display: flex;
+  align-items: center;
+  gap: var(--gap-xl);
+  padding: var(--gap-lg) var(--section-padding-x);
+  background: linear-gradient(
+    to top,
+    rgba(250, 246, 240, 0.95) 0%,
+    rgba(250, 246, 240, 0.7) 60%,
+    transparent 100%
+  );
+}
+
+.weaveIconWrapper {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-radius);
+  background: var(--color-bg-primary);
+  transition: border-color var(--duration-normal) var(--ease-smooth);
+}
+
+.weaveIconWrapper:hover {
+  border-color: var(--color-amber);
+}
+
+.weaveIcon {
+  width: 48px;
+  height: 48px;
+}
+
+.keywordsRow {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-lg);
+  flex-wrap: wrap;
+}
+
+.keyword {
+  font-family: var(--font-display);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(16px);
+  will-change: opacity, transform;
+  position: relative;
+  padding-left: 16px;
+}
+
+.keyword::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-amber);
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 55% 45%;
+  }
+
+  .leftPanel {
+    order: 2;
+    padding: var(--gap-lg) var(--section-padding-x);
+    justify-content: flex-start;
+  }
+
+  .rightPanel {
+    order: 1;
+  }
+
+  .fabricOverlay {
+    background: linear-gradient(
+      to top,
+      var(--color-bg-primary) 0%,
+      rgba(250, 246, 240, 0.4) 20%,
+      transparent 50%
+    );
+  }
+
+  .bottomStrip {
+    position: relative;
+    padding: var(--gap-md) var(--section-padding-x);
+    background: var(--color-bg-primary);
+    flex-wrap: wrap;
+    gap: var(--gap-md);
+  }
+
+  .headline {
+    font-size: clamp(2.5rem, 10vw, 4rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    min-height: 140vh;
+  }
+
+  .grid {
+    grid-template-rows: 45% 55%;
+  }
+
+  .leftPanel {
+    padding: var(--gap-md) var(--section-padding-x);
+  }
+
+  .logo {
+    width: 120px;
+  }
+
+  .bodyCopy {
+    max-width: 100%;
+  }
+
+  .bottomStrip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap-sm);
+  }
+
+  .keywordsRow {
+    gap: var(--gap-md);
+  }
+
+  .weaveIconWrapper {
+    width: 56px;
+    height: 56px;
+  }
+
+  .weaveIcon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .keyword {
+    font-size: 0.75rem;
+  }
+}

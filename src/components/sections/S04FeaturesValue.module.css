@@ -1,0 +1,279 @@
+/* ============================================
+   S04 Features & Value — Pinned Section
+   ============================================ */
+
+.section {
+  min-height: 160vh;
+  position: relative;
+  background: var(--color-bg-primary);
+  padding: var(--section-padding-y) var(--section-padding-x);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ============================================
+   Header
+   ============================================ */
+
+.header {
+  margin-bottom: var(--gap-xl);
+}
+
+.label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  color: var(--color-amber);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  margin-bottom: var(--gap-sm);
+  clip-path: inset(100% 0 0 0);
+  will-change: clip-path;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-section-title);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
+  clip-path: inset(100% 0 0 0);
+  will-change: clip-path;
+}
+
+/* ============================================
+   Features Block
+   ============================================ */
+
+.featuresBlock {
+  flex: 0 0 auto;
+  margin-bottom: var(--gap-xl);
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap-md);
+  max-width: 1100px;
+}
+
+.featureCard {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-sm);
+  transition: border-color var(--duration-normal) var(--ease-smooth),
+              box-shadow var(--duration-normal) var(--ease-smooth);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  cursor: none;
+  will-change: border-color, box-shadow;
+}
+
+@media (max-width: 768px) {
+  .featureCard {
+    cursor: auto;
+  }
+}
+
+@media (hover: none) {
+  .featureCard {
+    cursor: auto;
+  }
+}
+
+.featureIcon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-amber);
+  will-change: transform;
+  transition: transform var(--duration-normal) var(--ease-spring);
+}
+
+.iconSvg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Stroke animation base — paths start hidden */
+.iconSvg path,
+.iconSvg line,
+.iconSvg circle,
+.iconSvg polyline,
+.iconSvg polygon {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  will-change: stroke-dashoffset;
+}
+
+.featureTitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-card-title);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.featureDescription {
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ============================================
+   Values Block
+   ============================================ */
+
+.valuesBlock {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: flex-start;
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap-md);
+  max-width: 800px;
+  width: 100%;
+}
+
+.valueCard {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: transform var(--duration-normal) var(--ease-smooth),
+              box-shadow var(--duration-normal) var(--ease-smooth);
+  cursor: none;
+  will-change: opacity, transform, box-shadow;
+}
+
+@media (max-width: 768px) {
+  .valueCard {
+    cursor: auto;
+  }
+}
+
+@media (hover: none) {
+  .valueCard {
+    cursor: auto;
+  }
+}
+
+.valueIndex {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  color: var(--color-amber);
+  opacity: 0.7;
+}
+
+.valueTitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-card-title);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.valueDescription {
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .featuresGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    min-height: 140vh;
+    padding: var(--section-padding-y) var(--section-padding-x);
+  }
+
+  .featuresGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap-sm);
+  }
+
+  .valuesGrid {
+    grid-template-columns: 1fr;
+    gap: var(--gap-sm);
+  }
+
+  .featureIcon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .header {
+    margin-bottom: var(--gap-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .featuresGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   Reduced motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .label,
+  .title {
+    clip-path: none !important;
+  }
+
+  .featuresBlock {
+    opacity: 1 !important;
+  }
+
+  .valueCard {
+    opacity: 1 !important;
+  }
+
+  .featureCard {
+    transition: none;
+  }
+
+  .valueCard {
+    transition: none;
+  }
+
+  .iconSvg path,
+  .iconSvg line,
+  .iconSvg circle,
+  .iconSvg polyline,
+  .iconSvg polygon {
+    stroke-dashoffset: 0 !important;
+  }
+}

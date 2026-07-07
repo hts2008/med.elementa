@@ -1,0 +1,210 @@
+/* ============================================
+   S10 Final Statement
+   ============================================ */
+
+.section {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(184, 134, 11, 0.03) 3px,
+      rgba(184, 134, 11, 0.03) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 3px,
+      rgba(184, 134, 11, 0.03) 3px,
+      rgba(184, 134, 11, 0.03) 4px
+    ),
+    var(--color-bg-warm);
+  padding: var(--section-padding-y) var(--section-padding-x);
+  overflow: hidden;
+}
+
+/* --- Container --- */
+
+.container {
+  max-width: 960px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* --- Headline --- */
+
+.headline {
+  font-family: var(--font-display);
+  font-size: var(--font-size-hero);
+  font-weight: 800;
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: 0.95;
+  clip-path: inset(100% 0 0 0);
+  margin-bottom: var(--gap-lg);
+}
+
+/* --- Body --- */
+
+.body {
+  max-width: 640px;
+  opacity: 0;
+}
+
+.bodyText {
+  font-family: var(--font-body);
+  font-size: var(--font-size-section-subtitle);
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* --- Developer --- */
+
+.developer {
+  margin-top: var(--gap-md);
+  font-family: var(--font-display);
+  font-size: var(--font-size-section-subtitle);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  opacity: 0;
+}
+
+.developerBrand {
+  color: var(--color-amber);
+}
+
+/* --- Keywords --- */
+
+.keywords {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap-md);
+  margin-top: var(--gap-xl);
+}
+
+.keyword {
+  font-family: var(--font-display);
+  font-size: var(--font-size-card-title);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 8px 0;
+  opacity: 0;
+  position: relative;
+}
+
+.keyword::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-amber);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-normal) var(--ease-smooth);
+}
+
+.keyword:hover::after {
+  transform: scaleX(1);
+}
+
+.keywordSeparator {
+  font-family: var(--font-display);
+  font-size: var(--font-size-card-title);
+  color: var(--color-amber);
+  opacity: 0;
+  user-select: none;
+}
+
+/* --- CTA --- */
+
+.ctaGroup {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap-md);
+  margin-top: var(--gap-xl);
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  border: 1.5px solid var(--color-amber);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: var(--font-size-body);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  cursor: none;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.ctaButton:hover {
+  background: var(--color-amber-glow);
+  box-shadow: 0 4px 24px var(--color-amber-glow);
+}
+
+.ctaButton:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 768px) {
+  .ctaButton {
+    cursor: pointer;
+    width: 100%;
+    padding: 14px 24px;
+    justify-content: center;
+  }
+
+  .keywords {
+    gap: var(--gap-sm);
+  }
+
+  .keyword {
+    font-size: var(--font-size-body);
+  }
+
+  .keywordSeparator {
+    font-size: var(--font-size-body);
+  }
+
+  .ctaGroup {
+    flex-direction: column;
+    width: 100%;
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .keywords {
+    justify-content: flex-start;
+  }
+
+  .ctaGroup {
+    align-items: stretch;
+    max-width: 100%;
+  }
+}

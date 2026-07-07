@@ -1,0 +1,356 @@
+/* ============================================
+   S02 Material Overview — 140vh natural scroll
+   ============================================ */
+
+.section {
+  min-height: 140vh;
+  position: relative;
+  background: var(--color-bg-primary);
+  padding: var(--section-padding-y) var(--section-padding-x);
+  overflow: hidden;
+}
+
+/* ---- Layout Grid ---- */
+.grid {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  gap: var(--gap-xl);
+  align-items: start;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ---- Left Column ---- */
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-lg);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  color: var(--color-amber);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-section-title);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  max-width: 480px;
+  opacity: 0;
+  transform: translateY(12px);
+  will-change: opacity, transform;
+}
+
+/* ---- Spec Table ---- */
+.tableContainer {
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path;
+}
+
+.specTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+}
+
+.specRow {
+  opacity: 0;
+  transform: translateY(8px);
+  will-change: opacity, transform;
+  transition: background-color var(--duration-fast) var(--ease-smooth);
+}
+
+.specRow:hover {
+  background-color: #F5F0E8;
+}
+
+.specRow:not(:last-child) .specLabel,
+.specRow:not(:last-child) .specValue {
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.specIcon {
+  width: 40px;
+  padding: 14px 0 14px 16px;
+  vertical-align: middle;
+}
+
+.specIconDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-amber);
+  display: block;
+}
+
+.specLabel {
+  font-family: var(--font-display);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  padding: 14px 12px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.specValue {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  padding: 14px 16px 14px 12px;
+  vertical-align: middle;
+  text-align: right;
+}
+
+/* ---- Applications Block ---- */
+.applications {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+  opacity: 0;
+  transform: translateY(16px);
+  will-change: opacity, transform;
+}
+
+.applicationsLabel {
+  font-family: var(--font-display);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  color: var(--color-amber);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.applicationsTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-sm);
+}
+
+.tag {
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-card);
+  padding: 8px 16px;
+  border-radius: 100px;
+  border: 1px solid var(--color-border-light);
+  transition: border-color var(--duration-fast) var(--ease-smooth),
+              color var(--duration-fast) var(--ease-smooth);
+}
+
+.tag:hover {
+  border-color: var(--color-amber-border);
+  color: var(--color-amber-dark);
+}
+
+/* ---- Right Column ---- */
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-lg);
+  position: sticky;
+  top: var(--section-padding-y);
+}
+
+/* Fabric Image Card */
+.fabricCard {
+  position: relative;
+  border-radius: var(--container-radius);
+  overflow: hidden;
+  background: var(--color-bg-card);
+  box-shadow: 0 2px 16px var(--color-shadow);
+  opacity: 0;
+  transform: translateY(40px);
+  will-change: opacity, transform;
+  transition: box-shadow var(--duration-normal) var(--ease-smooth);
+  aspect-ratio: 4 / 5;
+}
+
+.fabricCard:hover {
+  box-shadow: 0 8px 32px var(--color-shadow-hover);
+}
+
+.fabricImage {
+  object-fit: cover;
+}
+
+.fabricCardCaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--gap-md) var(--card-padding);
+  background: linear-gradient(
+    to top,
+    rgba(26, 26, 26, 0.6) 0%,
+    transparent 100%
+  );
+}
+
+.fabricCardLabel {
+  font-family: var(--font-display);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.fabricCardTitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-card-title);
+  font-weight: 600;
+  color: var(--color-white);
+}
+
+/* Weave Diagram Card */
+.weaveCard {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  padding: var(--card-padding);
+  border-radius: var(--card-radius);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-primary);
+  transition: border-color var(--duration-normal) var(--ease-smooth);
+}
+
+.weaveCard:hover {
+  border-color: var(--color-amber);
+}
+
+.weaveSvgWrapper {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.weaveSvg {
+  width: 52px;
+  height: 52px;
+}
+
+.weaveInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.weaveTitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-card-title);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.weaveDesc {
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-normal);
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--gap-lg);
+  }
+
+  .rightColumn {
+    position: static;
+    flex-direction: row;
+    gap: var(--gap-md);
+  }
+
+  .fabricCard {
+    flex: 1;
+    aspect-ratio: 3 / 4;
+  }
+
+  .weaveCard {
+    flex: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    min-height: auto;
+    padding-top: var(--gap-xl);
+    padding-bottom: var(--gap-xl);
+  }
+
+  .rightColumn {
+    flex-direction: column;
+  }
+
+  .fabricCard {
+    aspect-ratio: 16 / 10;
+  }
+
+  .specTable {
+    font-size: 0.9rem;
+  }
+
+  .specLabel,
+  .specValue {
+    padding: 10px 12px;
+  }
+
+  .applicationsTags {
+    gap: 6px;
+  }
+
+  .tag {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+
+  .weaveSvgWrapper {
+    width: 52px;
+    height: 52px;
+  }
+
+  .weaveSvg {
+    width: 40px;
+    height: 40px;
+  }
+}

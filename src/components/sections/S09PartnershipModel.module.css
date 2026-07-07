@@ -1,0 +1,235 @@
+/* ============================================
+   S09 Partnership Model
+   ============================================ */
+
+.section {
+  min-height: 120vh;
+  position: relative;
+  background: var(--color-bg-warm);
+  padding: var(--section-padding-y) var(--section-padding-x);
+  overflow: hidden;
+}
+
+/* --- Header --- */
+
+.header {
+  max-width: 720px;
+  margin-bottom: var(--gap-xl);
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  color: var(--color-amber);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  margin-bottom: var(--gap-sm);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-section-title);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
+  clip-path: inset(100% 0 0 0);
+}
+
+/* --- Timeline --- */
+
+.timelineContainer {
+  position: relative;
+  width: 100%;
+  margin-top: var(--gap-lg);
+  padding: 24px 0 60px;
+}
+
+.timelineTrack {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  min-height: 200px;
+}
+
+.timelineLine {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  background: var(--color-border);
+  z-index: 0;
+  opacity: 0;
+}
+
+.timelineLineFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-amber);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* --- Step Node --- */
+
+.stepNode {
+  position: relative;
+  z-index: 1;
+  padding: 0 16px;
+  cursor: none;
+}
+
+@media (max-width: 768px) {
+  .stepNode {
+    cursor: pointer;
+  }
+}
+
+.stepCircle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-warm);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  transition: all var(--duration-normal) var(--ease-smooth);
+  opacity: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.stepActive .stepCircle {
+  border-color: var(--color-amber);
+  color: var(--color-amber);
+  background: var(--color-bg-warm);
+  box-shadow: 0 0 0 6px var(--color-amber-glow);
+}
+
+.stepNode:hover .stepCircle {
+  transform: scale(1.1);
+}
+
+.stepTitle {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: var(--font-size-card-title);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  opacity: 0;
+  line-height: var(--line-height-tight);
+}
+
+.stepDescription {
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  max-width: 240px;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--duration-normal) var(--ease-smooth),
+              opacity var(--duration-normal) var(--ease-smooth);
+}
+
+.stepActive .stepDescription {
+  max-height: 120px;
+  opacity: 1;
+}
+
+.stepNode:hover .stepDescription {
+  opacity: 1;
+}
+
+/* --- Final Statement --- */
+
+.finalStatement {
+  max-width: 800px;
+  margin: var(--gap-xl) auto 0;
+  text-align: center;
+  clip-path: inset(100% 0 0 0);
+}
+
+.finalText {
+  font-family: var(--font-display);
+  font-size: var(--font-size-section-subtitle);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  line-height: var(--line-height-normal);
+}
+
+.highlight {
+  color: var(--color-text-primary);
+  transition: color var(--duration-normal) var(--ease-smooth);
+  cursor: none;
+}
+
+.highlight:hover {
+  color: var(--color-amber);
+}
+
+@media (max-width: 768px) {
+  .highlight {
+    cursor: pointer;
+  }
+}
+
+/* --- Responsive --- */
+
+@media (max-width: 1024px) {
+  .timelineTrack {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--gap-lg) 0;
+  }
+
+  .timelineLine {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .timelineTrack {
+    grid-template-columns: 1fr;
+    gap: var(--gap-md);
+  }
+
+  .stepNode {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 0;
+  }
+
+  .stepCircle {
+    flex-shrink: 0;
+  }
+
+  .stepContent {
+    flex: 1;
+  }
+
+  .stepTitle {
+    margin-top: 0;
+  }
+
+  .stepDescription {
+    max-height: none;
+  }
+
+  .finalStatement {
+    text-align: left;
+  }
+}

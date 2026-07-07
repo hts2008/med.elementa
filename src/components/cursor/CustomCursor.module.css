@@ -1,0 +1,103 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--cursor-size-default);
+  height: var(--cursor-size-default);
+  border: 1.5px solid var(--cursor-color);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  margin-left: calc(var(--cursor-size-default) / -2);
+  margin-top: calc(var(--cursor-size-default) / -2);
+  transition: width 0.3s var(--ease-smooth),
+              height 0.3s var(--ease-smooth),
+              border-radius 0.3s var(--ease-smooth),
+              border-color 0.3s var(--ease-smooth),
+              background-color 0.3s var(--ease-smooth),
+              margin 0.3s var(--ease-smooth),
+              opacity 0.3s var(--ease-smooth);
+}
+
+.dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  background-color: var(--cursor-color);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  margin-left: -2px;
+  margin-top: -2px;
+  transition: opacity 0.2s var(--ease-smooth);
+}
+
+.dotHidden {
+  opacity: 0;
+}
+
+/* State: Magnifier */
+.magnifier {
+  width: var(--cursor-size-magnifier);
+  height: var(--cursor-size-magnifier);
+  margin-left: calc(var(--cursor-size-magnifier) / -2);
+  margin-top: calc(var(--cursor-size-magnifier) / -2);
+  border-width: 2px;
+  border-color: var(--color-amber-light);
+  background: rgba(184, 134, 11, 0.05);
+  backdrop-filter: blur(1px);
+}
+
+/* State: Card hover */
+.card {
+  width: var(--cursor-size-card);
+  height: var(--cursor-size-card);
+  margin-left: calc(var(--cursor-size-card) / -2);
+  margin-top: calc(var(--cursor-size-card) / -2);
+  border-color: var(--color-amber);
+  background: var(--color-amber-glow);
+}
+
+/* State: Pill CTA */
+.pill {
+  width: auto;
+  height: 36px;
+  border-radius: 999px;
+  padding: 0 20px;
+  margin-left: -50px;
+  margin-top: -18px;
+  background-color: var(--color-amber);
+  border-color: var(--color-amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pillText {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  white-space: nowrap;
+}
+
+/* State: Icon glow */
+.icon {
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  border-color: var(--color-amber-light);
+  box-shadow: 0 0 12px var(--color-amber-glow);
+}
+
+/* Hide on mobile / touch */
+@media (hover: none), (max-width: 768px) {
+  .cursor, .dot {
+    display: none !important;
+  }
+}
