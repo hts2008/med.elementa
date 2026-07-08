@@ -1,0 +1,218 @@
+.section {
+  position: relative;
+  background-color: var(--color-bg-primary); /* #FAF6F0 */
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  height: 100vh; /* Takes full viewport height when pinned */
+  position: relative;
+  margin: 0 auto;
+  padding: var(--section-padding-x);
+}
+
+.centerFabric {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30vw;
+  height: 90vh;
+  z-index: 1;
+  opacity: 0;
+}
+
+.fabricImage {
+  object-fit: cover;
+}
+
+.headerLeft {
+  position: absolute;
+  top: 10%;
+  left: var(--section-padding-x);
+  z-index: 2;
+  opacity: 0;
+}
+
+.cardsLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.productCard {
+  position: absolute;
+  background: var(--color-bg-card); /* #F5F0E8 */
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  padding: 20px;
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: auto;
+  opacity: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.productCard:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+}
+
+.cardNumber {
+  background: var(--color-amber);
+  color: var(--color-white);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.cardContent h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+}
+
+.cardContent p {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+.cardImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.cardImage {
+  object-fit: cover;
+}
+
+/* 7 Cards Positions (Staggered around central fabric) */
+.card1 { top: 15%; right: 10%; } /* Patient Top (right) */
+.card2 { top: 25%; left: 10%; }  /* Patient Pants (left) */
+.card3 { top: 35%; right: 18%; } /* Inpatient Set (right) */
+.card4 { top: 45%; left: 15%; }  /* Bed Sheet (left) */
+.card5 { top: 55%; right: 12%; } /* Pillowcase (right) */
+.card6 { top: 65%; left: 18%; }  /* Cover Sheet (left) */
+.card7 { top: 75%; right: 20%; } /* Mattress Cover (right) */
+
+.valueStrip {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - var(--section-padding-x) * 2);
+  max-width: 1200px;
+  background: var(--color-bg-card);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  padding: 24px 32px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  z-index: 4;
+  opacity: 0;
+}
+
+.valueItem h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-amber-dark);
+  margin-bottom: 4px;
+}
+
+.valueItem p {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .section {
+    height: auto;
+    padding: var(--section-padding-y) 0;
+  }
+  
+  .container {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  
+  .centerFabric {
+    position: relative;
+    top: 0;
+    left: 0;
+    transform: none;
+    width: 100%;
+    height: 300px;
+    order: 2;
+    opacity: 1;
+  }
+  
+  .headerLeft {
+    position: relative;
+    top: 0;
+    left: 0;
+    order: 1;
+    opacity: 1;
+  }
+  
+  .cardsLayer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    order: 3;
+    pointer-events: auto;
+  }
+  
+  .productCard {
+    position: relative;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100%;
+    opacity: 1;
+  }
+  
+  .valueStrip {
+    position: relative;
+    bottom: 0;
+    left: 0;
+    transform: none;
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+    order: 4;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .valueStrip {
+    grid-template-columns: 1fr;
+  }
+}

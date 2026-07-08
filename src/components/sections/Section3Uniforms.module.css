@@ -1,0 +1,239 @@
+.section {
+  position: relative;
+  background-color: var(--color-bg-primary); /* #FAF6F0 */
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  height: 100vh; /* Takes full viewport height when pinned */
+  position: relative;
+  margin: 0 auto;
+  padding: var(--section-padding-x);
+}
+
+.centerFabric {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40vw;
+  height: 80vh;
+  z-index: 1;
+  opacity: 0; /* GSAP handles reveal */
+}
+
+.fabricImage {
+  object-fit: contain;
+}
+
+.headerLeft {
+  position: absolute;
+  top: 10%;
+  left: var(--section-padding-x);
+  z-index: 2;
+  opacity: 0;
+}
+
+.headerRight {
+  position: absolute;
+  top: 10%;
+  right: var(--section-padding-x);
+  z-index: 2;
+  display: flex;
+  gap: var(--gap-sm);
+  opacity: 0;
+}
+
+.badge {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: var(--font-size-small);
+  color: var(--color-amber-dark);
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.cardsLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.productCard {
+  position: absolute;
+  background: var(--color-bg-card); /* #F5F0E8 */
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  padding: 24px;
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  pointer-events: auto;
+  opacity: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.productCard:hover {
+  transform: translateY(-5px) !important; /* override GSAP if needed during hover */
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+}
+
+.cardNumber {
+  background: var(--color-amber);
+  color: var(--color-white);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+.cardContent h3 {
+  font-family: var(--font-display);
+  font-size: var(--font-size-card-title);
+  color: var(--color-text-primary);
+  margin-bottom: 8px;
+}
+
+.cardContent p {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+.cardImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.cardImage {
+  object-fit: cover;
+}
+
+/* Positions for cards on Desktop */
+.card1 { top: 25%; left: 10%; }
+.card2 { top: 20%; right: 10%; }
+.card3 { top: 55%; right: 12%; }
+.card4 { top: 60%; left: 12%; }
+
+.valueStrip {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - var(--section-padding-x) * 2);
+  max-width: 1200px;
+  background: var(--color-bg-card);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  padding: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  z-index: 4;
+  opacity: 0;
+}
+
+.valueItem h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-amber-dark);
+  margin-bottom: 4px;
+}
+
+.valueItem p {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .section {
+    height: auto;
+    padding: var(--section-padding-y) 0;
+  }
+  
+  .container {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  
+  .centerFabric {
+    position: relative;
+    top: 0;
+    left: 0;
+    transform: none;
+    width: 100%;
+    height: 300px;
+    order: 3;
+    opacity: 1; /* Reset for simple fade-in */
+  }
+  
+  .headerLeft {
+    position: relative;
+    top: 0;
+    left: 0;
+    order: 1;
+    opacity: 1;
+  }
+  
+  .headerRight {
+    position: relative;
+    top: 0;
+    right: auto;
+    left: 0;
+    order: 2;
+    opacity: 1;
+  }
+  
+  .cardsLayer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    order: 4;
+    pointer-events: auto;
+  }
+  
+  .productCard {
+    position: relative;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100%;
+    opacity: 1;
+  }
+  
+  .valueStrip {
+    position: relative;
+    bottom: 0;
+    left: 0;
+    transform: none;
+    width: 100%;
+    grid-template-columns: 1fr;
+    order: 5;
+    opacity: 1;
+  }
+}
