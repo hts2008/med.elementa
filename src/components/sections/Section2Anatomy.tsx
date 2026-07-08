@@ -99,7 +99,7 @@ export default function Section2Anatomy() {
       <div className={styles.pinContainer}>
         {/* Center Fabric */}
         <div className={`${styles.centerPiece} center-piece`}>
-          <img src="/fabric-rolled-bolt.png" alt="Fabric Rolled Bolt" className={styles.centerImage} />
+          <img src="/assets/fabric-rolled-bolt.png" alt="Fabric Rolled Bolt" className={styles.centerImage} />
         </div>
 
         <div className={styles.contentOverlay}>
@@ -158,7 +158,7 @@ export default function Section2Anatomy() {
           {/* Right Cards */}
           <div className={`${styles.solidCard} ${styles.weaveCard} right-card`}>
             <div className={styles.weaveCrop}>
-              <img src="/weave-closeup.png" alt="Weave Closeup" />
+              <img src="/assets/weave-closeup.png" alt="Weave Closeup" />
             </div>
             <div className={styles.weaveContent}>
               <h3>Plain Weave</h3>

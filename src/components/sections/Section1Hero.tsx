@@ -85,7 +85,7 @@ export default function Section1Hero() {
         {/* Center Fabric */}
         <div className={styles.centerPiece}>
           <img 
-            src="/fabric-twisted-column.png" 
+            src="/assets/fabric-twisted-column.png" 
             alt="Fabric Twisted Column" 
             className={`${styles.centerImage} center-image-anim`} 
           />

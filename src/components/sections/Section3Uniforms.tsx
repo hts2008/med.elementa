@@ -102,7 +102,7 @@ export default function Section3Uniforms() {
         {/* CENTER FABRIC */}
         <div className={styles.centerFabric}>
           <Image 
-            src="/images/fabric-drape-flowing.png" 
+            src="/assets/fabric-drape-flowing.png" 
             alt="Fabric flowing" 
             fill 
             className={styles.fabricImage} 
@@ -126,10 +126,10 @@ export default function Section3Uniforms() {
           {MEDICAL_UNIFORMS.map((item, index) => {
             const cardClasses = [styles.productCard, styles[`card${index + 1}`]].join(' ');
             const imageMap = [
-              '/images/uniform-doctors.png',
-              '/images/uniform-nurses.png',
-              '/images/uniform-technicians.png',
-              '/images/uniform-care-assistants.png'
+              '/assets/uniform-doctors.png',
+              '/assets/uniform-nurses.png',
+              '/assets/uniform-technicians.png',
+              '/assets/uniform-care-assistants.png'
             ];
             
             return (

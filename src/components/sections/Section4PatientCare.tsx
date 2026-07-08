@@ -95,7 +95,7 @@ export default function Section4PatientCare() {
         {/* CENTER FABRIC */}
         <div className={styles.centerFabric}>
           <Image 
-            src="/images/fabric-drape-flowing.png" 
+            src="/assets/fabric-drape-flowing.png" 
             alt="Fabric Pillar" 
             fill 
             className={styles.fabricImage} 
@@ -113,13 +113,13 @@ export default function Section4PatientCare() {
           {productCards.map((item, index) => {
             const cardClasses = [styles.productCard, styles[`card${index + 1}`]].join(' ');
             const imageMap = [
-              '/images/patient-top.png',
-              '/images/patient-pants.png',
-              '/images/inpatient-set.png',
-              '/images/bed-sheet.png',
-              '/images/pillowcase.png',
-              '/images/cover-sheet.png',
-              '/images/mattress-cover.png'
+              '/assets/patient-top.png',
+              '/assets/patient-pants.png',
+              '/assets/inpatient-set.png',
+              '/assets/bed-sheet.png',
+              '/assets/pillowcase.png',
+              '/assets/cover-sheet.png',
+              '/assets/mattress-cover.png'
             ];
             
             return (

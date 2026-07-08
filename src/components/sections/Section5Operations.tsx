@@ -128,9 +128,11 @@ export default function Section5Operations() {
       <div className={styles.pinContainer}>
         {/* CENTER IMAGE */}
         <div className={styles.centerImage}>
-          <div className={styles.imagePlaceholder}>
-            <div className={styles.fabricShape}></div>
-          </div>
+          <img 
+            src="/assets/fabric-twisted-column.png" 
+            alt="Fabric Centerpiece" 
+            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+          />
         </div>
 
         {/* TOP LEFT HEADER */}
@@ -141,15 +143,29 @@ export default function Section5Operations() {
 
         {/* FLOATING PRODUCTS */}
         <div className={styles.productsWrapper}>
-          {PRODUCTS.map((prod, index) => (
-            <div key={index} className={`${styles.productCard} ${styles[`pos${index}`]}`}>
-              <div className={styles.prodImagePlaceholder}></div>
-              <div className={styles.prodInfo}>
-                <span className={styles.prodNumber}>{(index + 1).toString().padStart(2, '0')}</span>
-                <span className={styles.prodName}>{prod}</span>
+          {PRODUCTS.map((prod, index) => {
+            const productImages = [
+              '/assets/towel-light.png',
+              '/assets/towel-cover.png',
+              '/assets/towel-multipurpose.png',
+              '/assets/linen-bag.png',
+              '/assets/laundry-bag.png',
+              '/assets/equipment-cover.png',
+              '/assets/trolley-cover.png',
+              '/assets/bedside-curtain.png'
+            ];
+            return (
+              <div key={index} className={`${styles.productCard} ${styles[`pos${index}`]}`}>
+                <div className={styles.prodImagePlaceholder}>
+                  <img src={productImages[index]} alt={prod} style={{width: '100%', height: '100%', objectFit: 'cover', borderRadius: '12px'}} />
+                </div>
+                <div className={styles.prodInfo}>
+                  <span className={styles.prodNumber}>{(index + 1).toString().padStart(2, '0')}</span>
+                  <span className={styles.prodName}>{prod}</span>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* QUALITY FRAMEWORK */}
