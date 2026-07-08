@@ -1,27 +1,31 @@
 /* ============================================
-   S03 Material Anatomy — Pinned Canvas Section
+   S03 Material Anatomy — ELEMENTA MED Plain 11092
    ============================================ */
 
 .section {
-  min-height: 200vh;
+  min-height: 220vh;
   position: relative;
   background: var(--color-bg-primary);
   overflow: hidden;
 }
 
-/* Text overlay — positioned on top of canvas */
-.textOverlay {
-  position: absolute;
-  top: 0;
-  left: 0;
+/* ── Inner: fills viewport when pinned ── */
+.inner {
   width: 100%;
-  z-index: var(--z-content);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
   padding: var(--section-padding-y) var(--section-padding-x);
-  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ── Header ── */
+.header {
+  margin-bottom: var(--gap-lg);
+  text-align: center;
 }
 
 .label {
-  display: block;
   font-family: var(--font-display);
   font-size: var(--font-size-label);
   font-weight: 600;
@@ -29,6 +33,8 @@
   letter-spacing: var(--letter-spacing-label);
   text-transform: uppercase;
   margin-bottom: var(--gap-sm);
+  clip-path: inset(100% 0 0 0);
+  will-change: clip-path;
 }
 
 .title {
@@ -38,132 +44,232 @@
   color: var(--color-text-primary);
   letter-spacing: var(--letter-spacing-tight);
   line-height: var(--line-height-tight);
-  margin-bottom: var(--gap-md);
   clip-path: inset(100% 0 0 0);
   will-change: clip-path;
 }
 
-.subtitle {
-  font-family: var(--font-body);
-  font-size: var(--font-size-body);
-  color: var(--color-text-secondary);
-  line-height: var(--line-height-normal);
-  opacity: 0;
-  clip-path: inset(100% 0 0 0);
-  will-change: clip-path, opacity;
+/* ── 4-Stage Horizontal Flow ── */
+.stageFlow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+  padding: var(--gap-md) 0;
 }
 
-/* Canvas container */
-.canvasContainer {
+/* ── Stage Card ── */
+.stageCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.stageVisual {
+  width: clamp(90px, 10vw, 130px);
+  height: clamp(90px, 10vw, 130px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-card);
+  border-radius: 50%;
+  border: 1px solid var(--color-border-light);
+  padding: 16px;
+  transition: box-shadow var(--duration-normal) var(--ease-smooth),
+              border-color var(--duration-normal) var(--ease-smooth);
+}
+
+.stageVisual:hover {
+  box-shadow: 0 4px 20px var(--color-amber-glow);
+  border-color: var(--color-amber-border);
+}
+
+.stageSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.stageSvg path,
+.stageSvg line {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  will-change: stroke-dashoffset;
+}
+
+.stageLabel {
+  font-family: var(--font-display);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ── Arrow connector ── */
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(36px, 5vw, 56px);
+  flex-shrink: 0;
+  opacity: 0;
+  will-change: opacity, transform;
+  margin-bottom: 28px; /* align with stage circles, not labels */
+}
+
+.arrow svg {
+  width: 100%;
+  height: auto;
+}
+
+/* ── Fabric stage (circular image) ── */
+.fabricStage {
+  position: relative;
+}
+
+.fabricCircle {
+  width: clamp(90px, 10vw, 130px);
+  height: clamp(90px, 10vw, 130px);
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  border: 2px solid var(--color-amber-border);
+  transition: box-shadow var(--duration-normal) var(--ease-smooth),
+              border-color var(--duration-normal) var(--ease-smooth);
+}
+
+.fabricCircle:hover {
+  box-shadow: 0 4px 24px var(--color-amber-glow);
+  border-color: var(--color-amber);
+}
+
+/* ── Composition Cards Row ── */
+.compRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap-md);
+  padding-top: var(--gap-md);
+}
+
+.compCard {
+  position: relative;
+  padding: var(--card-padding);
+  padding-top: calc(var(--card-padding) + 4px);
+  background: var(--color-bg-card);
+  border-radius: var(--container-radius);
+  border: 1px solid var(--color-border-light);
+  overflow: hidden;
+  opacity: 0;
+  will-change: opacity, transform;
+  transition: transform var(--duration-normal) var(--ease-smooth),
+              box-shadow var(--duration-normal) var(--ease-smooth);
+}
+
+.compCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 28px var(--color-shadow);
+}
+
+.compAccent {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100vh;
-  z-index: var(--z-canvas);
+  right: 0;
+  height: 3px;
 }
 
-.canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  cursor: none;
+.compTitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-card-title);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 12px;
 }
 
-@media (max-width: 768px) {
-  .canvas {
-    cursor: auto;
-  }
+.compTraits {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-@media (hover: none) {
-  .canvas {
-    cursor: auto;
-  }
-}
-
-/* Scroll progress indicator */
-.progressHint {
-  position: absolute;
-  bottom: clamp(24px, 4vh, 48px);
-  left: 50%;
-  transform: translateX(-50%);
+.compTrait {
   display: flex;
   align-items: center;
   gap: 8px;
-  z-index: var(--z-content);
-  pointer-events: none;
-  animation: fadeHint 2.5s ease-in-out infinite;
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
 }
 
-.progressDot {
+.traitDot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: var(--color-amber);
-  animation: pulseDot 2s ease-in-out infinite;
-}
-
-.progressText {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--color-text-muted);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-/* Keyframes */
-@keyframes fadeHint {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
-}
-
-@keyframes pulseDot {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.5); }
+  flex-shrink: 0;
 }
 
 /* ============================================
-   Responsive
+   Responsive — Mobile
    ============================================ */
-
 @media (max-width: 768px) {
-  .textOverlay {
-    padding: var(--section-padding-y) var(--section-padding-x);
-    text-align: center;
+  .inner {
+    height: auto;
+    min-height: 100vh;
+    padding-bottom: 40px;
   }
 
+  .stageFlow {
+    flex-direction: column;
+    gap: var(--gap-sm);
+  }
+
+  .arrow {
+    transform: rotate(90deg);
+    width: 36px;
+    margin-bottom: 0;
+  }
+
+  .compRow {
+    grid-template-columns: 1fr;
+  }
+
+  /* Mobile: remove initial hidden state */
+  .label,
   .title {
-    font-size: clamp(1.6rem, 6vw, 2.2rem);
+    clip-path: none;
   }
 
-  .subtitle {
-    font-size: var(--font-size-small);
+  .stageCard,
+  .arrow,
+  .compCard {
+    opacity: 1;
+    transform: none;
   }
 
-  .progressHint {
-    bottom: 20px;
+  .stageSvg path,
+  .stageSvg line {
+    stroke-dashoffset: 0;
   }
 }
 
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .progressHint {
-    animation: none;
-    opacity: 0.7;
+@media (min-width: 769px) and (max-width: 1024px) {
+  .stageFlow {
+    gap: 0;
   }
 
-  .progressDot {
-    animation: none;
+  .stageVisual,
+  .fabricCircle {
+    width: 90px;
+    height: 90px;
   }
 
-  .title {
-    clip-path: none !important;
-  }
-
-  .subtitle {
-    clip-path: none !important;
-    opacity: 1 !important;
+  .arrow {
+    width: 32px;
   }
 }

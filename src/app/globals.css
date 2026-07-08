@@ -95,6 +95,7 @@ html {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   scroll-behavior: auto; /* Lenis handles smooth scroll */
+  color-scheme: light;
 }
 
 html.lenis, html.lenis body {
@@ -118,7 +119,7 @@ body {
   font-size: var(--font-size-body);
   line-height: var(--line-height-normal);
   color: var(--color-text-primary);
-  background-color: var(--color-bg-primary);
+  background-color: #FAF6F0 !important;
   overflow-x: hidden;
   cursor: none;
 }

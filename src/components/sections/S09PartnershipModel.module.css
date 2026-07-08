@@ -1,20 +1,29 @@
 /* ============================================
-   S09 Partnership Model
+   S09 — Partnership Model
+   180vh, PINNED, scrub:1
    ============================================ */
 
 .section {
-  min-height: 120vh;
+  height: 180vh;
   position: relative;
-  background: var(--color-bg-warm);
-  padding: var(--section-padding-y) var(--section-padding-x);
+  background: var(--color-bg-primary);
   overflow: hidden;
 }
 
-/* --- Header --- */
+.viewport {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(32px, 4vh, 60px) var(--section-padding-x);
+  gap: clamp(28px, 4vh, 48px);
+  overflow: hidden;
+}
 
+/* Header */
 .header {
-  max-width: 720px;
-  margin-bottom: var(--gap-xl);
+  text-align: center;
+  flex-shrink: 0;
 }
 
 .label {
@@ -24,7 +33,9 @@
   color: var(--color-amber);
   letter-spacing: var(--letter-spacing-label);
   text-transform: uppercase;
-  margin-bottom: var(--gap-sm);
+  margin-bottom: 6px;
+  clip-path: inset(100% 0 0 0);
+  will-change: clip-path;
 }
 
 .title {
@@ -35,135 +46,169 @@
   letter-spacing: var(--letter-spacing-tight);
   line-height: var(--line-height-tight);
   clip-path: inset(100% 0 0 0);
+  will-change: clip-path;
 }
 
-/* --- Timeline --- */
-
+/* Timeline */
 .timelineContainer {
   position: relative;
-  width: 100%;
-  margin-top: var(--gap-lg);
-  padding: 24px 0 60px;
+  flex-shrink: 0;
 }
 
-.timelineTrack {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-  min-height: 200px;
-}
-
-.timelineLine {
+.timelineBase {
   position: absolute;
-  top: 24px;
-  left: 24px;
-  right: 24px;
+  top: 42px;
+  left: 5%;
+  right: 5%;
   height: 2px;
-  background: var(--color-border);
-  z-index: 0;
-  opacity: 0;
+  background: var(--color-border-light);
 }
 
-.timelineLineFill {
+.progressLine {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   background: var(--color-amber);
   transform-origin: left center;
   transform: scaleX(0);
+  will-change: transform;
 }
 
-/* --- Step Node --- */
-
-.stepNode {
-  position: relative;
-  z-index: 1;
-  padding: 0 16px;
-  cursor: none;
-}
-
-@media (max-width: 768px) {
-  .stepNode {
-    cursor: pointer;
-  }
-}
-
-.stepCircle {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 2px solid var(--color-border);
+/* Steps Row */
+.stepsRow {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-bg-warm);
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--color-text-muted);
-  transition: all var(--duration-normal) var(--ease-smooth);
-  opacity: 0;
+  justify-content: space-between;
   position: relative;
   z-index: 2;
 }
 
-.stepActive .stepCircle {
-  border-color: var(--color-amber);
+.stepWrapper {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+  position: relative;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  flex: 1;
+  padding: 0 clamp(8px, 1vw, 16px);
+  opacity: 0;
+  will-change: opacity, transform;
+  cursor: none;
+  transition: transform var(--duration-normal) var(--ease-smooth);
+}
+
+.stepExpanded {
+  transform: scale(1.03);
+}
+
+.stepExpanded .stepDesc {
+  color: var(--color-text-primary);
+}
+
+/* Step Number */
+.stepNumber {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--color-amber);
+  background: var(--color-bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(0.7rem, 0.9vw, 0.85rem);
+  font-weight: 700;
   color: var(--color-amber);
-  background: var(--color-bg-warm);
-  box-shadow: 0 0 0 6px var(--color-amber-glow);
+  flex-shrink: 0;
+  transition: background var(--duration-normal) var(--ease-smooth),
+              color var(--duration-normal) var(--ease-smooth);
+  z-index: 2;
+  position: relative;
 }
 
-.stepNode:hover .stepCircle {
-  transform: scale(1.1);
+.step.stepActive .stepNumber {
+  background: var(--color-amber);
+  color: var(--color-white);
 }
 
+/* Step Icon */
+.stepIcon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.stepIcon svg {
+  width: 100%;
+  height: 100%;
+  stroke: var(--color-amber);
+  stroke-width: 1.5;
+  fill: none;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  transition: stroke-dashoffset var(--duration-stroke) var(--ease-smooth);
+}
+
+.step.stepActive .stepIcon svg {
+  stroke-dashoffset: 0;
+}
+
+/* Step Title */
 .stepTitle {
-  margin-top: 16px;
   font-family: var(--font-display);
   font-size: var(--font-size-card-title);
   font-weight: 600;
   color: var(--color-text-primary);
-  opacity: 0;
   line-height: var(--line-height-tight);
 }
 
-.stepDescription {
-  margin-top: 8px;
+.stepDesc {
   font-family: var(--font-body);
   font-size: var(--font-size-small);
-  color: var(--color-text-secondary);
+  color: var(--color-text-muted);
   line-height: var(--line-height-relaxed);
-  max-width: 240px;
+  max-width: 220px;
+  transition: color var(--duration-normal) var(--ease-smooth);
+}
+
+/* Arrow Segment */
+.arrowSegment {
+  position: absolute;
+  right: -4px;
+  top: 30px;
+  width: clamp(24px, 3vw, 40px);
+  height: 12px;
+  color: var(--color-amber);
+  transform-origin: left center;
+  transform: scaleX(0);
   opacity: 0;
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height var(--duration-normal) var(--ease-smooth),
-              opacity var(--duration-normal) var(--ease-smooth);
+  will-change: transform, opacity;
+  z-index: 1;
 }
 
-.stepActive .stepDescription {
-  max-height: 120px;
-  opacity: 1;
+.arrowSegment svg {
+  width: 100%;
+  height: 100%;
 }
 
-.stepNode:hover .stepDescription {
-  opacity: 1;
-}
-
-/* --- Final Statement --- */
-
-.finalStatement {
-  max-width: 800px;
-  margin: var(--gap-xl) auto 0;
+/* Statement Card */
+.statementCard {
+  background: var(--color-amber-glow);
+  border: 1px solid var(--color-amber-border);
+  border-radius: 20px;
+  padding: clamp(24px, 3vh, 40px) clamp(24px, 4vw, 48px);
   text-align: center;
+  flex-shrink: 0;
   clip-path: inset(100% 0 0 0);
+  will-change: clip-path, opacity;
 }
 
-.finalText {
+.statementText {
   font-family: var(--font-display);
   font-size: var(--font-size-section-subtitle);
   font-weight: 500;
@@ -171,65 +216,96 @@
   line-height: var(--line-height-normal);
 }
 
-.highlight {
-  color: var(--color-text-primary);
-  transition: color var(--duration-normal) var(--ease-smooth);
-  cursor: none;
-}
-
-.highlight:hover {
+.amberHighlight {
   color: var(--color-amber);
+  font-weight: 700;
+  transition: color var(--duration-normal) var(--ease-smooth);
 }
 
-@media (max-width: 768px) {
-  .highlight {
-    cursor: pointer;
-  }
-}
-
-/* --- Responsive --- */
+/* ============================================
+   Responsive
+   ============================================ */
 
 @media (max-width: 1024px) {
-  .timelineTrack {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--gap-lg) 0;
+  .stepDesc {
+    max-width: 180px;
   }
 
-  .timelineLine {
+  .arrowSegment {
     display: none;
   }
 }
 
 @media (max-width: 768px) {
-  .timelineTrack {
-    grid-template-columns: 1fr;
-    gap: var(--gap-md);
+  .section {
+    height: auto;
+    min-height: 100vh;
   }
 
-  .stepNode {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 0;
+  .viewport {
+    height: auto;
+    min-height: auto;
+    padding: var(--section-padding-y) var(--section-padding-x);
   }
 
-  .stepCircle {
-    flex-shrink: 0;
+  .stepsRow {
+    flex-direction: column;
+    gap: 28px;
+    align-items: center;
   }
 
-  .stepContent {
-    flex: 1;
+  .stepWrapper {
+    flex-direction: column;
+    align-items: center;
   }
 
-  .stepTitle {
-    margin-top: 0;
+  .timelineBase {
+    display: none;
   }
 
-  .stepDescription {
-    max-height: none;
+  .arrowSegment {
+    display: none;
   }
 
-  .finalStatement {
-    text-align: left;
+  .step {
+    opacity: 1;
+    cursor: pointer;
+    max-width: 320px;
+  }
+
+  .statementCard {
+    clip-path: none;
+    opacity: 1;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .label,
+  .title {
+    clip-path: none !important;
+  }
+
+  .progressLine {
+    transform: scaleX(1) !important;
+  }
+
+  .step {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .stepIcon svg {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .arrowSegment {
+    transform: scaleX(1) !important;
+    opacity: 1 !important;
+  }
+
+  .statementCard {
+    clip-path: none !important;
+    opacity: 1 !important;
   }
 }

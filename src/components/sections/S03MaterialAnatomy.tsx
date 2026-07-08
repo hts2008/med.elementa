@@ -1,556 +1,303 @@
 'use client';
 
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { gsap, ScrollTrigger } from '@/lib/gsap-config';
+import { useCursorContext } from '@/lib/cursor-context';
 import styles from './S03MaterialAnatomy.module.css';
 
-/* ============================================
-   TYPES
-   ============================================ */
+/* ═════════════════════════════════════════════
+   Inline SVG illustrations for each stage
+   ═════════════════════════════════════════════ */
 
-interface Particle {
-  x: number;
-  y: number;
-  targetX: number;
-  targetY: number;
-  baseX: number;
-  baseY: number;
-  vx: number;
-  vy: number;
-  size: number;
-  angle: number;
-  type: 'polyester' | 'viscose';
-  groupIndex: number;
-  warpWeft: 'warp' | 'weft';
-  weaveRow: number;
-  weaveCol: number;
-  length: number;
+function FiberSVG({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      {/* Scattered fiber strands */}
+      <path d="M30 95 Q35 70, 28 50 Q22 30, 35 15" stroke="#B8860B" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+      <path d="M45 100 Q50 75, 43 55 Q38 35, 48 12" stroke="#B8860B" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+      <path d="M60 98 Q58 72, 62 52 Q66 32, 58 10" stroke="#B8860B" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+      <path d="M75 102 Q80 78, 73 58 Q68 38, 78 18" stroke="#B8860B" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+      <path d="M90 96 Q88 74, 92 54 Q95 34, 88 14" stroke="#B8860B" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+      {/* Cross fibers */}
+      <path d="M20 70 Q40 68, 55 72 Q70 76, 100 65" stroke="#D4A84B" strokeWidth="1" fill="none" strokeLinecap="round" opacity="0.6" />
+      <path d="M15 45 Q35 50, 55 42 Q75 35, 105 48" stroke="#D4A84B" strokeWidth="1" fill="none" strokeLinecap="round" opacity="0.6" />
+    </svg>
+  );
 }
 
-interface LabelData {
-  text: string;
-  x: number;
-  y: number;
-  opacity: number;
-  subItems?: string[];
+function YarnSVG({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      {/* Twisted yarn bundle — two helix strands */}
+      <path d="M60 10 Q45 25, 60 40 Q75 55, 60 70 Q45 85, 60 100" stroke="#B8860B" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <path d="M60 10 Q75 25, 60 40 Q45 55, 60 70 Q75 85, 60 100" stroke="#B8860B" strokeWidth="2" fill="none" strokeLinecap="round" />
+      {/* Twist marks */}
+      <path d="M50 22 Q60 28, 70 22" stroke="#D4A84B" strokeWidth="1" fill="none" opacity="0.5" />
+      <path d="M50 42 Q60 36, 70 42" stroke="#D4A84B" strokeWidth="1" fill="none" opacity="0.5" />
+      <path d="M50 62 Q60 68, 70 62" stroke="#D4A84B" strokeWidth="1" fill="none" opacity="0.5" />
+      <path d="M50 82 Q60 76, 70 82" stroke="#D4A84B" strokeWidth="1" fill="none" opacity="0.5" />
+      {/* Core line */}
+      <line x1="60" y1="8" x2="60" y2="112" stroke="#B8860B" strokeWidth="0.5" opacity="0.3" />
+    </svg>
+  );
 }
 
-/* ============================================
-   CONSTANTS
-   ============================================ */
-
-const PARTICLE_COUNT = 200;
-const POLYESTER_COUNT = 160; // 80%
-const VISCOSE_COUNT = 40; // 20%
-const MOUSE_RADIUS = 120;
-const MOUSE_FORCE = 18;
-const LERP_SPEED = 0.06;
-const SPRING_BACK = 0.04;
-
-const AMBER = '#B8860B';
-const AMBER_LIGHT = 'rgba(184, 134, 11, 0.6)';
-const TEXT_PRIMARY = '#1A1A1A';
-const TEXT_MUTED = '#999999';
-const POLYESTER_COLOR = '#B8860B';
-const VISCOSE_COLOR = '#C49A2C';
-
-/* ============================================
-   PARTICLE HELPERS
-   ============================================ */
-
-function createParticles(canvasWidth: number, canvasHeight: number): Particle[] {
-  const particles: Particle[] = [];
-  for (let i = 0; i < PARTICLE_COUNT; i++) {
-    const isPolyester = i < POLYESTER_COUNT;
-    const weaveCol = i % 20;
-    const weaveRow = Math.floor(i / 20);
-    particles.push({
-      x: Math.random() * canvasWidth,
-      y: Math.random() * canvasHeight,
-      targetX: 0,
-      targetY: 0,
-      baseX: 0,
-      baseY: 0,
-      vx: 0,
-      vy: 0,
-      size: isPolyester ? 2.2 : 2.8,
-      angle: Math.random() * Math.PI * 2,
-      type: isPolyester ? 'polyester' : 'viscose',
-      groupIndex: i,
-      warpWeft: weaveCol % 2 === 0 ? 'warp' : 'weft',
-      weaveRow,
-      weaveCol,
-      length: isPolyester ? 8 : 12,
-    });
-  }
-  return particles;
+function WeaveSVG({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      {/* 5×5 plain weave grid */}
+      {/* Warp (vertical) */}
+      <line x1="20" y1="10" x2="20" y2="110" stroke="#B8860B" strokeWidth="1.5" />
+      <line x1="40" y1="10" x2="40" y2="110" stroke="#B8860B" strokeWidth="1.5" />
+      <line x1="60" y1="10" x2="60" y2="110" stroke="#B8860B" strokeWidth="1.5" />
+      <line x1="80" y1="10" x2="80" y2="110" stroke="#B8860B" strokeWidth="1.5" />
+      <line x1="100" y1="10" x2="100" y2="110" stroke="#B8860B" strokeWidth="1.5" />
+      {/* Weft (horizontal) — interlaced */}
+      <path d="M10 20 Q20 14, 30 20 Q40 26, 50 20 Q60 14, 70 20 Q80 26, 90 20 Q100 14, 110 20" stroke="#B8860B" strokeWidth="1.5" fill="none" />
+      <path d="M10 40 Q20 46, 30 40 Q40 34, 50 40 Q60 46, 70 40 Q80 34, 90 40 Q100 46, 110 40" stroke="#B8860B" strokeWidth="1.5" fill="none" />
+      <path d="M10 60 Q20 54, 30 60 Q40 66, 50 60 Q60 54, 70 60 Q80 66, 90 60 Q100 54, 110 60" stroke="#B8860B" strokeWidth="1.5" fill="none" />
+      <path d="M10 80 Q20 86, 30 80 Q40 74, 50 80 Q60 86, 70 80 Q80 74, 90 80 Q100 86, 110 80" stroke="#B8860B" strokeWidth="1.5" fill="none" />
+      <path d="M10 100 Q20 94, 30 100 Q40 106, 50 100 Q60 94, 70 100 Q80 106, 90 100 Q100 94, 110 100" stroke="#B8860B" strokeWidth="1.5" fill="none" />
+    </svg>
+  );
 }
 
-function getScatteredTargets(particles: Particle[], w: number, h: number): void {
-  const cx = w / 2;
-  const cy = h / 2;
-  const spreadX = w * 0.38;
-  const spreadY = h * 0.32;
-  for (const p of particles) {
-    p.targetX = cx + (Math.random() - 0.5) * spreadX * 2;
-    p.targetY = cy + (Math.random() - 0.5) * spreadY * 2;
-  }
+/* ── Arrow connector SVG ── */
+function ArrowSVG({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="0" y1="12" x2="38" y2="12" stroke="#B8860B" strokeWidth="1.5" strokeLinecap="round" />
+      <polyline points="34,6 42,12 34,18" stroke="#B8860B" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
 }
 
-function getGroupedTargets(particles: Particle[], w: number, h: number): void {
-  const leftCx = w * 0.3;
-  const rightCx = w * 0.7;
-  const cy = h * 0.5;
-  const groupRadius = Math.min(w, h) * 0.15;
+/* ═════════════════════════════════════════════
+   Data for composition cards
+   ═════════════════════════════════════════════ */
+const COMPOSITION_CARDS = [
+  {
+    title: '80% Polyester',
+    traits: ['Durability', 'Shape stability', 'Easy care'],
+    color: 'var(--color-amber)',
+  },
+  {
+    title: '20% Viscose',
+    traits: ['Soft touch', 'Smooth surface', 'Comfort'],
+    color: 'var(--color-amber-light)',
+  },
+  {
+    title: 'Plain Weave 1/1',
+    traits: ['Balanced structure', 'Clean surface', 'Stable construction'],
+    color: 'var(--color-amber-dark)',
+  },
+] as const;
 
-  for (const p of particles) {
-    const cx = p.type === 'polyester' ? leftCx : rightCx;
-    const angle = Math.random() * Math.PI * 2;
-    const dist = Math.random() * groupRadius;
-    p.targetX = cx + Math.cos(angle) * dist;
-    p.targetY = cy + Math.sin(angle) * dist;
-  }
-}
-
-function getYarnTargets(particles: Particle[], w: number, h: number): void {
-  const leftCx = w * 0.3;
-  const rightCx = w * 0.7;
-  const cy = h * 0.5;
-  const yarnHeight = h * 0.25;
-
-  let polyIdx = 0;
-  let visIdx = 0;
-
-  for (const p of particles) {
-    if (p.type === 'polyester') {
-      const t = polyIdx / POLYESTER_COUNT;
-      const yPos = cy - yarnHeight / 2 + t * yarnHeight;
-      const twist = Math.sin(t * Math.PI * 6) * 18;
-      p.targetX = leftCx + twist;
-      p.targetY = yPos;
-      polyIdx++;
-    } else {
-      const t = visIdx / VISCOSE_COUNT;
-      const yPos = cy - yarnHeight / 2 + t * yarnHeight;
-      const twist = Math.sin(t * Math.PI * 4) * 14;
-      p.targetX = rightCx + twist;
-      p.targetY = yPos;
-      visIdx++;
-    }
-  }
-}
-
-function getWarpWeftTargets(particles: Particle[], w: number, h: number): void {
-  const cx = w / 2;
-  const cy = h / 2;
-  const gridW = Math.min(w * 0.5, 440);
-  const gridH = Math.min(h * 0.4, 340);
-  const startX = cx - gridW / 2;
-  const startY = cy - gridH / 2;
-  const cols = 20;
-  const rows = Math.ceil(PARTICLE_COUNT / cols);
-  const cellW = gridW / cols;
-  const cellH = gridH / rows;
-
-  for (let i = 0; i < particles.length; i++) {
-    const p = particles[i];
-    const col = i % cols;
-    const row = Math.floor(i / cols);
-    if (col % 2 === 0) {
-      // warp — vertical lines
-      p.targetX = startX + col * cellW;
-      p.targetY = startY + row * cellH;
-    } else {
-      // weft — horizontal lines
-      p.targetX = startX + col * cellW;
-      p.targetY = startY + row * cellH;
-    }
-  }
-}
-
-function getWeaveTargets(particles: Particle[], w: number, h: number): void {
-  const cx = w / 2;
-  const cy = h / 2;
-  const gridW = Math.min(w * 0.45, 400);
-  const gridH = Math.min(h * 0.35, 320);
-  const startX = cx - gridW / 2;
-  const startY = cy - gridH / 2;
-  const cols = 20;
-  const rows = Math.ceil(PARTICLE_COUNT / cols);
-  const cellW = gridW / cols;
-  const cellH = gridH / rows;
-
-  for (let i = 0; i < particles.length; i++) {
-    const p = particles[i];
-    const col = i % cols;
-    const row = Math.floor(i / cols);
-    const isOver = (row + col) % 2 === 0;
-    p.targetX = startX + col * cellW;
-    p.targetY = startY + row * cellH + (isOver ? -1.5 : 1.5);
-  }
-}
-
-/* ============================================
-   DRAW FUNCTIONS
-   ============================================ */
-
-function drawParticlesOnCanvas(
-  ctx: CanvasRenderingContext2D,
-  particles: Particle[],
-  progress: number,
-  _w: number,
-  _h: number,
-): void {
-  for (const p of particles) {
-    const color = p.type === 'polyester' ? POLYESTER_COLOR : VISCOSE_COLOR;
-    const alpha = progress < 0.15 ? 0 : Math.min(1, (progress - 0.15) / 0.1);
-
-    ctx.save();
-    ctx.globalAlpha = alpha;
-
-    if (progress < 0.45) {
-      // Dots / small circles
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fillStyle = color;
-      ctx.fill();
-    } else if (progress < 0.6) {
-      // Twisted short lines (yarn)
-      const lineProgress = (progress - 0.45) / 0.15;
-      const len = p.length * (0.5 + lineProgress * 0.5);
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y - len / 2);
-      ctx.lineTo(p.x, p.y + len / 2);
-      ctx.strokeStyle = color;
-      ctx.lineWidth = p.size * 0.8;
-      ctx.lineCap = 'round';
-      ctx.stroke();
-    } else if (progress < 0.75) {
-      // Longer lines (warp/weft)
-      const lineProgress = (progress - 0.6) / 0.15;
-      const len = p.length * (1 + lineProgress * 1.5);
-      const col = p.groupIndex % 20;
-      const isVertical = col % 2 === 0;
-      ctx.beginPath();
-      if (isVertical) {
-        ctx.moveTo(p.x, p.y - len / 2);
-        ctx.lineTo(p.x, p.y + len / 2);
-      } else {
-        ctx.moveTo(p.x - len / 2, p.y);
-        ctx.lineTo(p.x + len / 2, p.y);
-      }
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 1.4;
-      ctx.lineCap = 'round';
-      ctx.stroke();
-    } else {
-      // Weave grid — interlaced lines
-      const col = p.groupIndex % 20;
-      const row = Math.floor(p.groupIndex / 20);
-      const isOver = (row + col) % 2 === 0;
-      const isVertical = col % 2 === 0;
-      const len = p.length * 2;
-
-      ctx.beginPath();
-      if (isVertical) {
-        ctx.moveTo(p.x, p.y - len / 2);
-        ctx.lineTo(p.x, p.y + len / 2);
-      } else {
-        ctx.moveTo(p.x - len / 2, p.y);
-        ctx.lineTo(p.x + len / 2, p.y);
-      }
-      ctx.strokeStyle = color;
-      ctx.lineWidth = isOver ? 2 : 1.2;
-      ctx.globalAlpha = alpha * (isOver ? 1 : 0.55);
-      ctx.lineCap = 'round';
-      ctx.stroke();
-    }
-
-    ctx.restore();
-  }
-}
-
-function drawLabels(
-  ctx: CanvasRenderingContext2D,
-  labels: LabelData[],
-  dpr: number,
-): void {
-  for (const label of labels) {
-    if (label.opacity <= 0.01) continue;
-    ctx.save();
-    ctx.globalAlpha = label.opacity;
-
-    // Main label
-    ctx.font = `600 ${14 * dpr}px 'Outfit', sans-serif`;
-    ctx.fillStyle = TEXT_PRIMARY;
-    ctx.textAlign = 'center';
-    ctx.fillText(label.text, label.x, label.y);
-
-    // Sub items
-    if (label.subItems) {
-      ctx.font = `400 ${11 * dpr}px 'Inter', sans-serif`;
-      ctx.fillStyle = TEXT_MUTED;
-      label.subItems.forEach((item, idx) => {
-        ctx.fillText(item, label.x, label.y + (idx + 1) * 18 * dpr);
-      });
-    }
-
-    ctx.restore();
-  }
-}
-
-/* ============================================
-   COMPONENT
-   ============================================ */
-
+/* ═════════════════════════════════════════════
+   Main Component
+   ═════════════════════════════════════════════ */
 export default function S03MaterialAnatomy() {
   const sectionRef = useRef<HTMLElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const particlesRef = useRef<Particle[]>([]);
-  const progressRef = useRef(0);
-  const mouseRef = useRef({ x: -1000, y: -1000 });
-  const rafRef = useRef<number>(0);
-  const dprRef = useRef(1);
+  const { setCursor, resetCursor } = useCursorContext();
 
-  /* --- Canvas resize --- */
-  const resizeCanvas = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const parent = canvas.parentElement;
-    if (!parent) return;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    dprRef.current = dpr;
-    const rect = parent.getBoundingClientRect();
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    canvas.style.width = `${rect.width}px`;
-    canvas.style.height = `${rect.height}px`;
-
-    // Reinitialize particles if needed
-    if (particlesRef.current.length === 0) {
-      particlesRef.current = createParticles(canvas.width, canvas.height);
-    }
-  }, []);
-
-  /* --- Render loop --- */
-  const render = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const w = canvas.width;
-    const h = canvas.height;
-    const dpr = dprRef.current;
-    const progress = progressRef.current;
-    const particles = particlesRef.current;
-    const mouse = mouseRef.current;
-
-    // Clear
-    ctx.clearRect(0, 0, w, h);
-
-    // Update particle targets based on progress
-    if (progress < 0.15) {
-      // Empty — scatter far away
-      for (const p of particles) {
-        p.targetX = p.baseX || Math.random() * w;
-        p.targetY = p.baseY || Math.random() * h;
-      }
-    } else if (progress < 0.30) {
-      getScatteredTargets(particles, w, h);
-    } else if (progress < 0.45) {
-      getGroupedTargets(particles, w, h);
-    } else if (progress < 0.60) {
-      getYarnTargets(particles, w, h);
-    } else if (progress < 0.75) {
-      getWarpWeftTargets(particles, w, h);
-    } else {
-      getWeaveTargets(particles, w, h);
-    }
-
-    // Move particles (lerp + mouse push)
-    for (const p of particles) {
-      // Lerp to target
-      p.x += (p.targetX - p.x) * LERP_SPEED;
-      p.y += (p.targetY - p.y) * LERP_SPEED;
-
-      // Mouse proximity push (desktop only)
-      const dx = p.x - mouse.x * dpr;
-      const dy = p.y - mouse.y * dpr;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < MOUSE_RADIUS * dpr && dist > 0) {
-        const force = (1 - dist / (MOUSE_RADIUS * dpr)) * MOUSE_FORCE;
-        p.vx += (dx / dist) * force;
-        p.vy += (dy / dist) * force;
-      }
-
-      // Apply velocity
-      p.x += p.vx;
-      p.y += p.vy;
-
-      // Spring back
-      p.vx *= 1 - SPRING_BACK;
-      p.vy *= 1 - SPRING_BACK;
-    }
-
-    // Draw particles
-    drawParticlesOnCanvas(ctx, particles, progress, w, h);
-
-    // Draw labels based on progress
-    const labels: LabelData[] = [];
-
-    // Group labels (0.30 - 0.45)
-    if (progress >= 0.30 && progress < 0.60) {
-      const labelAlpha = progress < 0.35
-        ? (progress - 0.30) / 0.05
-        : progress > 0.55
-          ? 1 - (progress - 0.55) / 0.05
-          : 1;
-      labels.push({
-        text: '80% Polyester',
-        x: w * 0.3,
-        y: h * 0.28,
-        opacity: labelAlpha,
-        subItems: ['Durability', 'Shape stability', 'Easy care'],
-      });
-      labels.push({
-        text: '20% Viscose',
-        x: w * 0.7,
-        y: h * 0.28,
-        opacity: labelAlpha,
-        subItems: ['Soft touch', 'Smooth surface', 'Comfort'],
-      });
-    }
-
-    // Weave label (0.85 - 1.0)
-    if (progress >= 0.85) {
-      const labelAlpha = Math.min(1, (progress - 0.85) / 0.08);
-      labels.push({
-        text: 'Plain Weave 1/1',
-        x: w / 2,
-        y: h * 0.18,
-        opacity: labelAlpha,
-        subItems: ['Balanced structure', 'Clean surface', 'Stable construction'],
-      });
-    }
-
-    drawLabels(ctx, labels, dpr);
-
-    rafRef.current = requestAnimationFrame(render);
-  }, []);
-
-  /* --- Effects --- */
   useEffect(() => {
-    resizeCanvas();
-
     const ctx = gsap.context(() => {
-      // ScrollTrigger for progress
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: 'top top',
-        end: 'bottom top',
-        pin: true,
-        scrub: 1,
-        onUpdate: (self) => {
-          progressRef.current = self.progress;
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1,
+          pin: true,
+          anticipatePin: 1,
         },
       });
 
-      // Title mask reveal
-      gsap.fromTo(
-        `.${styles.title}`,
+      /* 0.00–0.06 — Label mask-up */
+      tl.fromTo(
+        `.${styles.label}`,
         { clipPath: 'inset(100% 0 0 0)' },
-        {
-          clipPath: 'inset(0% 0 0 0)',
-          duration: 0.5,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top top',
-            end: '5% top',
-            scrub: 1,
-          },
-        },
+        { clipPath: 'inset(0% 0 0 0)', duration: 0.06, ease: 'power2.out' },
+        0
       );
 
-      gsap.fromTo(
-        `.${styles.subtitle}`,
-        { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
-        {
-          clipPath: 'inset(0% 0 0 0)',
-          opacity: 1,
-          duration: 0.5,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: '3% top',
-            end: '10% top',
-            scrub: 1,
-          },
-        },
+      /* 0.06–0.12 — Title */
+      tl.fromTo(
+        `.${styles.title}`,
+        { clipPath: 'inset(100% 0 0 0)' },
+        { clipPath: 'inset(0% 0 0 0)', duration: 0.06, ease: 'power2.out' },
+        0.06
+      );
+
+      /* 0.14–0.22 — FIBER stage */
+      tl.fromTo(
+        `.${styles.stageCard}:nth-child(1)`,
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.08, ease: 'power2.out' },
+        0.14
+      );
+      tl.fromTo(
+        `.${styles.stageSvg}:nth-child(1) path, .${styles.stageSvg}:nth-child(1) line`,
+        { strokeDashoffset: 200, strokeDasharray: 200 },
+        { strokeDashoffset: 0, duration: 0.08, stagger: 0.01, ease: 'power1.inOut' },
+        0.14
+      );
+
+      /* 0.22–0.27 — Arrow 1 draws */
+      tl.fromTo(
+        `.${styles.arrow}:nth-child(2)`,
+        { opacity: 0, scaleX: 0 },
+        { opacity: 1, scaleX: 1, duration: 0.05, ease: 'power2.out', transformOrigin: 'left center' },
+        0.22
+      );
+
+      /* 0.27–0.35 — YARN stage */
+      tl.fromTo(
+        `.${styles.stageCard}:nth-child(3)`,
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.08, ease: 'power2.out' },
+        0.27
+      );
+
+      /* 0.35–0.40 — Arrow 2 draws */
+      tl.fromTo(
+        `.${styles.arrow}:nth-child(4)`,
+        { opacity: 0, scaleX: 0 },
+        { opacity: 1, scaleX: 1, duration: 0.05, ease: 'power2.out', transformOrigin: 'left center' },
+        0.35
+      );
+
+      /* 0.40–0.48 — WEAVE stage */
+      tl.fromTo(
+        `.${styles.stageCard}:nth-child(5)`,
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.08, ease: 'power2.out' },
+        0.40
+      );
+
+      /* 0.48–0.53 — Arrow 3 draws */
+      tl.fromTo(
+        `.${styles.arrow}:nth-child(6)`,
+        { opacity: 0, scaleX: 0 },
+        { opacity: 1, scaleX: 1, duration: 0.05, ease: 'power2.out', transformOrigin: 'left center' },
+        0.48
+      );
+
+      /* 0.53–0.62 — FABRIC stage (image card) */
+      tl.fromTo(
+        `.${styles.stageCard}:nth-child(7)`,
+        { opacity: 0, y: 30, scale: 0.9 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.09, ease: 'power2.out' },
+        0.53
+      );
+
+      /* 0.68–0.90 — 3 composition cards stagger */
+      tl.fromTo(
+        `.${styles.compCard}`,
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.06, stagger: 0.06, ease: 'power2.out' },
+        0.68
       );
     }, sectionRef);
 
-    // Start render loop
-    rafRef.current = requestAnimationFrame(render);
-
-    // Resize listener
-    const handleResize = () => {
-      resizeCanvas();
-      // Reposition particles for new canvas size
-      const canvas = canvasRef.current;
-      if (canvas) {
-        particlesRef.current = createParticles(canvas.width, canvas.height);
-      }
-    };
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      ctx.revert();
-      cancelAnimationFrame(rafRef.current);
-      window.removeEventListener('resize', handleResize);
-    };
-  }, [resizeCanvas, render]);
-
-  /* --- Mouse tracking on canvas --- */
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLCanvasElement>) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    mouseRef.current = {
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    };
-  }, []);
-
-  const handleMouseLeave = useCallback(() => {
-    mouseRef.current = { x: -1000, y: -1000 };
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={sectionRef} className={styles.section} id="material-anatomy">
-      {/* Text overlay */}
-      <div className={styles.textOverlay}>
-        <span className={styles.label}>MATERIAL ANATOMY</span>
-        <h2 className={styles.title}>From fiber to<br />fabric structure.</h2>
-        <p className={styles.subtitle}>
-          80% Polyester · 20% Viscose · Plain Weave 1/1
-        </p>
-      </div>
+    <section
+      ref={sectionRef}
+      id="scene-03-anatomy"
+      className={styles.section}
+      aria-label="Material Anatomy — From fiber to fabric structure"
+    >
+      <div className={styles.inner}>
+        {/* ── Header ── */}
+        <header className={styles.header}>
+          <p className={styles.label}>Material Anatomy</p>
+          <h2 className={styles.title}>From fiber to fabric structure.</h2>
+        </header>
 
-      {/* Canvas container */}
-      <div className={styles.canvasContainer}>
-        <canvas
-          ref={canvasRef}
-          className={styles.canvas}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-        />
-      </div>
+        {/* ── 4-Stage Flow ── */}
+        <div className={styles.stageFlow}>
+          {/* Stage 1: FIBER */}
+          <div className={styles.stageCard}>
+            <div className={styles.stageVisual}>
+              <FiberSVG className={styles.stageSvg} />
+            </div>
+            <span className={styles.stageLabel}>Fiber</span>
+          </div>
 
-      {/* Scroll progress indicator */}
-      <div className={styles.progressHint}>
-        <span className={styles.progressDot} />
-        <span className={styles.progressText}>Scroll to explore</span>
+          {/* Arrow 1 */}
+          <div className={styles.arrow}>
+            <ArrowSVG />
+          </div>
+
+          {/* Stage 2: YARN */}
+          <div className={styles.stageCard}>
+            <div className={styles.stageVisual}>
+              <YarnSVG className={styles.stageSvg} />
+            </div>
+            <span className={styles.stageLabel}>Yarn</span>
+          </div>
+
+          {/* Arrow 2 */}
+          <div className={styles.arrow}>
+            <ArrowSVG />
+          </div>
+
+          {/* Stage 3: WEAVE */}
+          <div className={styles.stageCard}>
+            <div className={styles.stageVisual}>
+              <WeaveSVG className={styles.stageSvg} />
+            </div>
+            <span className={styles.stageLabel}>Weave</span>
+          </div>
+
+          {/* Arrow 3 */}
+          <div className={styles.arrow}>
+            <ArrowSVG />
+          </div>
+
+          {/* Stage 4: FABRIC */}
+          <div
+            className={`${styles.stageCard} ${styles.fabricStage}`}
+            onMouseEnter={() => setCursor('magnifier')}
+            onMouseLeave={resetCursor}
+          >
+            <div className={styles.fabricCircle}>
+              <Image
+                src="/assets/fabric-macro-01.png"
+                alt="Plain 11092 finished fabric"
+                fill
+                sizes="140px"
+                style={{ objectFit: 'cover' }}
+              />
+            </div>
+            <span className={styles.stageLabel}>Fabric</span>
+          </div>
+        </div>
+
+        {/* ── Composition Cards ── */}
+        <div className={styles.compRow}>
+          {COMPOSITION_CARDS.map((card) => (
+            <div key={card.title} className={styles.compCard}>
+              <div
+                className={styles.compAccent}
+                style={{ background: card.color }}
+              />
+              <h3 className={styles.compTitle}>{card.title}</h3>
+              <ul className={styles.compTraits}>
+                {card.traits.map((trait) => (
+                  <li key={trait} className={styles.compTrait}>
+                    <span className={styles.traitDot} style={{ background: card.color }} />
+                    {trait}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

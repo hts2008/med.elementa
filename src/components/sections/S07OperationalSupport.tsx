@@ -1,10 +1,110 @@
 'use client';
 
 import { useEffect, useRef, useCallback } from 'react';
+import Image from 'next/image';
 import { gsap, ScrollTrigger } from '@/lib/gsap-config';
 import { useCursorContext } from '@/lib/cursor-context';
-import { OPERATIONAL_PRODUCTS } from '@/lib/constants';
 import styles from './S07OperationalSupport.module.css';
+
+const PRODUCTS = [
+  {
+    name: 'Light Wipe Towel',
+    image: '/assets/towel-light.png',
+    icon: (
+      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="6" y="8" width="20" height="16" rx="2" />
+        <line x1="10" y1="14" x2="22" y2="14" />
+        <line x1="10" y1="18" x2="18" y2="18" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Cover Towel',
+    image: '/assets/towel-cover.png',
+    icon: (
+      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M6 10h20v14H6z" />
+        <path d="M6 10c0-2 4-4 10-4s10 2 10 4" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Multi-purpose Towel',
+    image: '/assets/towel-multipurpose.png',
+    icon: (
+      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="4" y="8" width="24" height="16" rx="3" />
+        <path d="M4 16h24" />
+        <circle cx="16" cy="12" r="2" />
+        <circle cx="16" cy="20" r="2" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Linen Bag',
+    image: '/assets/linen-bag.png',
+    icon: (
+      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M8 12v14a2 2 0 002 2h12a2 2 0 002-2V12" />
+        <path d="M6 12h20" />
+        <path d="M12 12V8a4 4 0 018 0v4" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Laundry Bag',
+    image: '/assets/laundry-bag.png',
+    icon: (
+      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M8 10v16a2 2 0 002 2h12a2 2 0 002-2V10" />
+        <path d="M6 10h20" />
+        <path d="M12 10V6h8v4" />
+        <circle cx="16" cy="20" r="3" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Equipment Cover',
+    image: '/assets/equipment-cover.png',
+    icon: (
+      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M6 26h20" />
+        <path d="M8 26V14a8 8 0 0116 0v12" />
+        <line x1="16" y1="14" x2="16" y2="22" />
+        <line x1="12" y1="18" x2="20" y2="18" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Trolley Cover',
+    image: '/assets/trolley-cover.png',
+    icon: (
+      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="6" y="8" width="20" height="14" rx="2" />
+        <line x1="6" y1="15" x2="26" y2="15" />
+        <circle cx="10" cy="26" r="2" />
+        <circle cx="22" cy="26" r="2" />
+        <line x1="10" y1="22" x2="10" y2="24" />
+        <line x1="22" y1="22" x2="22" y2="24" />
+      </svg>
+    ),
+  },
+  {
+    name: 'Bedside Curtain',
+    image: '/assets/bedside-curtain.png',
+    icon: (
+      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="4" y1="6" x2="28" y2="6" />
+        <path d="M8 6v20" />
+        <path d="M14 6v20" />
+        <path d="M20 6v20" />
+        <path d="M26 6v20" />
+        <path d="M8 16c2-2 4-2 6 0" />
+        <path d="M20 16c2-2 4-2 6 0" />
+      </svg>
+    ),
+  },
+] as const;
 
 const CHECKLIST_ITEMS = [
   'Supports linen sorting and circulation',
@@ -13,88 +113,9 @@ const CHECKLIST_ITEMS = [
   'Expands the range from a unified material platform',
 ] as const;
 
-/** Inline SVG icon for each operational product — simple abstract shapes */
-function ProductIcon({ name }: { name: string }) {
-  switch (name) {
-    case 'Light Wipe Towel':
-      return (
-        <svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="4" y="4" width="16" height="16" rx="2" />
-          <path d="M4 10h16" />
-        </svg>
-      );
-    case 'Cover Towel':
-      return (
-        <svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="3" y="6" width="18" height="12" rx="2" />
-          <path d="M3 10h18" />
-          <path d="M9 6v12" />
-        </svg>
-      );
-    case 'Multi-purpose Towel':
-      return (
-        <svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="4" y="3" width="16" height="18" rx="2" />
-          <line x1="8" y1="8" x2="16" y2="8" />
-          <line x1="8" y1="12" x2="16" y2="12" />
-          <line x1="8" y1="16" x2="13" y2="16" />
-        </svg>
-      );
-    case 'Linen Bag':
-      return (
-        <svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M6 8v12a2 2 0 002 2h8a2 2 0 002-2V8" />
-          <path d="M4 8h16" />
-          <path d="M9 4h6v4H9z" />
-        </svg>
-      );
-    case 'Laundry Bag':
-      return (
-        <svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M6 6v14a2 2 0 002 2h8a2 2 0 002-2V6" />
-          <path d="M9 2v4" />
-          <path d="M15 2v4" />
-          <circle cx="12" cy="14" r="3" />
-        </svg>
-      );
-    case 'Equipment Cover':
-      return (
-        <svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M4 12a8 8 0 0116 0v6a2 2 0 01-2 2H6a2 2 0 01-2-2v-6z" />
-          <path d="M8 12v4" />
-          <path d="M16 12v4" />
-        </svg>
-      );
-    case 'Trolley Cover':
-      return (
-        <svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="4" y="4" width="16" height="12" rx="2" />
-          <line x1="4" y1="20" x2="20" y2="20" />
-          <line x1="8" y1="16" x2="8" y2="20" />
-          <line x1="16" y1="16" x2="16" y2="20" />
-        </svg>
-      );
-    case 'Bedside Curtain':
-      return (
-        <svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M4 4h16" />
-          <path d="M6 4v16" />
-          <path d="M10 4c0 4-2 8 0 12s-2 4 0 4" />
-          <path d="M14 4c0 4-2 8 0 12s-2 4 0 4" />
-          <path d="M18 4v16" />
-        </svg>
-      );
-    default:
-      return (
-        <svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="8" />
-        </svg>
-      );
-  }
-}
-
 export default function S07OperationalSupport() {
   const sectionRef = useRef<HTMLElement>(null);
+  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const checkIconsRef = useRef<(HTMLDivElement | null)[]>([]);
 
   const { setCursor, resetCursor } = useCursorContext();
@@ -115,150 +136,156 @@ export default function S07OperationalSupport() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
-          start: 'top 80%',
-          end: 'bottom 20%',
+          start: 'top top',
+          end: 'bottom top',
           scrub: 1,
+          pin: true,
         },
       });
 
-      // 0%: Title reveal
+      // 0–8%: Label + title mask reveal
       tl.fromTo(
         `.${styles.label}`,
         { clipPath: 'inset(100% 0 0 0)' },
-        { clipPath: 'inset(0% 0 0 0)', duration: 0.08, ease: 'power2.out' },
+        { clipPath: 'inset(0% 0 0 0)', duration: 0.06, ease: 'power2.out' },
         0
       ).fromTo(
         `.${styles.title}`,
         { clipPath: 'inset(100% 0 0 0)' },
-        { clipPath: 'inset(0% 0 0 0)', duration: 0.1, ease: 'power2.out' },
+        { clipPath: 'inset(0% 0 0 0)', duration: 0.08, ease: 'power2.out' },
         0.02
       );
 
-      // 15%: Cards wave 1 (cards 1-4) rise
-      const cards = gsap.utils.toArray<HTMLElement>(`.${styles.card}`);
-      const wave1 = cards.slice(0, 4);
-      const wave2 = cards.slice(4, 8);
-
-      wave1.forEach((card, i) => {
+      // 10–35%: Row 1 cards (0-3) wave stagger
+      const row1 = cardsRef.current.slice(0, 4).filter(Boolean);
+      row1.forEach((card, i) => {
         tl.fromTo(
-          card,
-          { opacity: 0, y: 50 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.08,
-            ease: 'power2.out',
-          },
-          0.15 + i * 0.03
+          card!,
+          { opacity: 0, y: 50, scale: 0.95 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.08, ease: 'power2.out' },
+          0.10 + i * 0.04
         );
       });
 
-      // 30%: Cards wave 2 (cards 5-8) rise
-      wave2.forEach((card, i) => {
+      // 35–55%: Row 2 cards (4-7) wave stagger
+      const row2 = cardsRef.current.slice(4, 8).filter(Boolean);
+      row2.forEach((card, i) => {
         tl.fromTo(
-          card,
-          { opacity: 0, y: 50 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.08,
-            ease: 'power2.out',
-          },
-          0.3 + i * 0.03
+          card!,
+          { opacity: 0, y: 50, scale: 0.95 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.08, ease: 'power2.out' },
+          0.35 + i * 0.04
         );
       });
 
-      // 55%: Bedside Curtain wave animation
-      const curtainCard = section.querySelector(`.${styles.curtainCard}`);
-      if (curtainCard) {
-        tl.call(
-          () => {
-            curtainCard.classList.add(styles.waveActive);
-          },
-          [],
-          0.55
-        );
-      }
-
-      // 70%: Checklist items appear
-      const checkItems = gsap.utils.toArray<HTMLElement>(`.${styles.checkItem}`);
-      checkItems.forEach((item, i) => {
+      // 50–65%: Cards parallax (subtle drift up)
+      const allCards = cardsRef.current.filter(Boolean);
+      allCards.forEach((card, i) => {
         tl.to(
-          item,
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.06,
-            ease: 'power2.out',
-          },
-          0.7 + i * 0.03
+          card!,
+          { y: -(8 + (i % 4) * 3), duration: 0.2, ease: 'none' },
+          0.50
         );
       });
 
-      // 80-90%: Check icons draw one by one
-      const checkIcons = checkIconsRef.current.filter(Boolean);
-      checkIcons.forEach((icon, i) => {
-        tl.call(
-          () => {
-            icon?.classList.add(styles.drawn);
-          },
-          [],
-          0.8 + i * 0.025
+      // 65–78%: Value container rises
+      tl.fromTo(
+        `.${styles.valueContainer}`,
+        { opacity: 0, y: 60 },
+        { opacity: 1, y: 0, duration: 0.12, ease: 'power2.out' },
+        0.65
+      );
+
+      // 78–95%: Checklist items draw one by one
+      const checkItems = section.querySelectorAll(`.${styles.checkItem}`);
+      checkItems.forEach((item, i) => {
+        tl.fromTo(
+          item,
+          { opacity: 0, x: -20 },
+          { opacity: 1, x: 0, duration: 0.06, ease: 'power2.out' },
+          0.78 + i * 0.04
         );
       });
+
+      // Checklist icon stroke draw
+      const icons = checkIconsRef.current.filter(Boolean);
+      icons.forEach((icon, i) => {
+        tl.call(
+          () => { icon?.classList.add(styles.drawn); },
+          [],
+          0.80 + i * 0.04
+        );
+      });
+
     }, section);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={sectionRef} className={styles.section} aria-label="Operational Support">
-      {/* Header */}
-      <div className={styles.header}>
-        <p className={styles.label}>Application 03</p>
-        <h2 className={styles.title}>Operational Support</h2>
-      </div>
+    <section
+      ref={sectionRef}
+      id="scene-07-operations"
+      className={styles.section}
+      aria-label="Operational Support"
+    >
+      <div className={styles.viewport}>
+        {/* Header */}
+        <div className={styles.header}>
+          <p className={styles.label}>Application 03</p>
+          <h2 className={styles.title}>Operational Support</h2>
+        </div>
 
-      {/* 4x2 Cards Grid */}
-      <div className={styles.cardsGrid}>
-        {OPERATIONAL_PRODUCTS.map((product, index) => {
-          const isCurtain = product === 'Bedside Curtain';
-          return (
+        {/* Product Grid 4×2 */}
+        <div className={styles.grid}>
+          {PRODUCTS.map((product, index) => (
             <div
-              key={product}
-              className={`${styles.card}${isCurtain ? ` ${styles.curtainCard}` : ''}`}
+              key={product.name}
+              ref={(el) => { cardsRef.current[index] = el; }}
+              className={styles.card}
               onMouseEnter={handleCardEnter}
               onMouseLeave={handleCardLeave}
             >
-              <div className={styles.cardIcon}>
-                <ProductIcon name={product} />
+              <div className={styles.cardImageWrap}>
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  width={280}
+                  height={200}
+                  className={styles.cardImage}
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                />
               </div>
-              <span className={styles.cardTitle}>{product}</span>
+              <div className={styles.cardBody}>
+                <div className={styles.cardIcon}>
+                  {product.icon}
+                </div>
+                <h3 className={styles.cardName}>{product.name}</h3>
+              </div>
             </div>
-          );
-        })}
-      </div>
+          ))}
+        </div>
 
-      {/* Operational Value Checklist */}
-      <div className={styles.checklist}>
-        {CHECKLIST_ITEMS.map((text, index) => (
-          <div
-            key={text}
-            className={styles.checkItem}
-            style={{ transform: 'translateY(20px)' }}
-          >
-            <div
-              ref={(el) => { checkIconsRef.current[index] = el; }}
-              className={styles.checkIcon}
-            >
-              <svg viewBox="0 0 28 28" fill="none" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="14" cy="14" r="11" />
-                <polyline points="9 14 12.5 17.5 19 11" />
-              </svg>
-            </div>
-            <span className={styles.checkText}>{text}</span>
-          </div>
-        ))}
+        {/* Operational Value */}
+        <div className={styles.valueContainer}>
+          <p className={styles.valueLabel}>Operational Value</p>
+          <ul className={styles.checklist}>
+            {CHECKLIST_ITEMS.map((item, index) => (
+              <li key={item} className={styles.checkItem}>
+                <div
+                  ref={(el) => { checkIconsRef.current[index] = el; }}
+                  className={styles.checkIcon}
+                >
+                  <svg viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="8 12 11 15 16 9" />
+                  </svg>
+                </div>
+                <span className={styles.checkText}>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

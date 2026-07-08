@@ -4,237 +4,213 @@ import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { gsap, ScrollTrigger } from '@/lib/gsap-config';
 import { useCursorContext } from '@/lib/cursor-context';
-import { MATERIAL_SPECS } from '@/lib/constants';
+import { BRAND, MATERIAL_SPECS } from '@/lib/constants';
 import styles from './S02MaterialOverview.module.css';
 
-/* -------------------------------------------------------
-   Plain Weave 1/1 SVG (small diagram for weave card)
-   ------------------------------------------------------- */
-function PlainWeaveSvg({ className }: { className?: string }) {
+/* ── Spec row icon: amber dot ── */
+function SpecDot() {
   return (
     <svg
-      className={className}
-      viewBox="0 0 52 52"
+      className={styles.specDot}
+      width="8"
+      height="8"
+      viewBox="0 0 8 8"
       fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-label="Plain weave 1/1 structure diagram"
+      aria-hidden="true"
     >
-      {/* Horizontal threads */}
-      <line x1="4" y1="13" x2="48" y2="13" stroke="#B8860B" strokeWidth="2" strokeLinecap="round" />
-      <line x1="4" y1="26" x2="48" y2="26" stroke="#B8860B" strokeWidth="2" strokeLinecap="round" />
-      <line x1="4" y1="39" x2="48" y2="39" stroke="#B8860B" strokeWidth="2" strokeLinecap="round" />
-
-      {/* Vertical interlaced segments — Col 1 (over-under-over) */}
-      <line x1="13" y1="4"  x2="13" y2="11" stroke="#B8860B" strokeWidth="2" strokeLinecap="round" />
-      <line x1="13" y1="15" x2="13" y2="24" stroke="#B8860B" strokeWidth="2" strokeLinecap="round" opacity="0.4" />
-      <line x1="13" y1="28" x2="13" y2="37" stroke="#B8860B" strokeWidth="2" strokeLinecap="round" />
-      <line x1="13" y1="41" x2="13" y2="48" stroke="#B8860B" strokeWidth="2" strokeLinecap="round" opacity="0.4" />
-
-      {/* Col 2 (under-over-under) */}
-      <line x1="26" y1="4"  x2="26" y2="11" stroke="#B8860B" strokeWidth="2" strokeLinecap="round" opacity="0.4" />
-      <line x1="26" y1="15" x2="26" y2="24" stroke="#B8860B" strokeWidth="2" strokeLinecap="round" />
-      <line x1="26" y1="28" x2="26" y2="37" stroke="#B8860B" strokeWidth="2" strokeLinecap="round" opacity="0.4" />
-      <line x1="26" y1="41" x2="26" y2="48" stroke="#B8860B" strokeWidth="2" strokeLinecap="round" />
-
-      {/* Col 3 (over-under-over) */}
-      <line x1="39" y1="4"  x2="39" y2="11" stroke="#B8860B" strokeWidth="2" strokeLinecap="round" />
-      <line x1="39" y1="15" x2="39" y2="24" stroke="#B8860B" strokeWidth="2" strokeLinecap="round" opacity="0.4" />
-      <line x1="39" y1="28" x2="39" y2="37" stroke="#B8860B" strokeWidth="2" strokeLinecap="round" />
-      <line x1="39" y1="41" x2="39" y2="48" stroke="#B8860B" strokeWidth="2" strokeLinecap="round" opacity="0.4" />
+      <circle cx="4" cy="4" r="4" fill="#B8860B" />
     </svg>
   );
 }
 
-/* -------------------------------------------------------
-   Application tags
-   ------------------------------------------------------- */
-const APPLICATIONS = [
-  'Medical Uniforms',
-  'Patient Apparel',
-  'Hospital Bedding',
-  'Operational Textiles',
-] as const;
+/* ── Plain Weave Badge SVG (compact 3×3 grid) ── */
+function WeaveBadgeSVG({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 60 60"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      {/* Vertical warp */}
+      <line x1="10" y1="2" x2="10" y2="58" stroke="#B8860B" strokeWidth="1.5" />
+      <line x1="30" y1="2" x2="30" y2="58" stroke="#B8860B" strokeWidth="1.5" />
+      <line x1="50" y1="2" x2="50" y2="58" stroke="#B8860B" strokeWidth="1.5" />
+      {/* Horizontal weft — interlace */}
+      <path d="M2 10 Q10 5, 20 10 Q30 15, 40 10 Q50 5, 58 10" stroke="#B8860B" strokeWidth="1.5" fill="none" />
+      <path d="M2 30 Q10 35, 20 30 Q30 25, 40 30 Q50 35, 58 30" stroke="#B8860B" strokeWidth="1.5" fill="none" />
+      <path d="M2 50 Q10 45, 20 50 Q30 55, 40 50 Q50 45, 58 50" stroke="#B8860B" strokeWidth="1.5" fill="none" />
+    </svg>
+  );
+}
 
-/* -------------------------------------------------------
-   S02 Material Overview Section
-   ------------------------------------------------------- */
 export default function S02MaterialOverview() {
   const sectionRef = useRef<HTMLElement>(null);
   const { setCursor, resetCursor } = useCursorContext();
 
   useEffect(() => {
-    if (!sectionRef.current) return;
-
     const ctx = gsap.context(() => {
-      const section = sectionRef.current!;
-      const triggerConfig = {
-        trigger: section,
-        start: 'top 80%',
-        end: 'bottom 20%',
-        scrub: 1,
-      };
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1,
+          pin: true,
+          anticipatePin: 1,
+        },
+      });
 
-      /* ---- Master timeline ---- */
-      const tl = gsap.timeline({ scrollTrigger: triggerConfig });
-
-      /* 0% → label + title fade in */
-      tl.to(
+      /* 0.00–0.05 — Label */
+      tl.fromTo(
         `.${styles.label}`,
-        { opacity: 1, duration: 0.1, ease: 'power2.out' },
+        { clipPath: 'inset(100% 0 0 0)' },
+        { clipPath: 'inset(0% 0 0 0)', duration: 0.06, ease: 'power2.out' },
         0
       );
-      tl.to(
-        `.${styles.title}`,
-        { opacity: 1, scale: 1, duration: 0.12, ease: 'power2.out' },
-        0.05
+
+      /* 0.06–0.14 — Headline */
+      tl.fromTo(
+        `.${styles.headline}`,
+        { clipPath: 'inset(100% 0 0 0)' },
+        { clipPath: 'inset(0% 0 0 0)', duration: 0.08, ease: 'power2.out' },
+        0.06
       );
 
-      /* 15% → subtitle */
-      tl.to(
+      /* 0.14–0.20 — Subtitle */
+      tl.fromTo(
         `.${styles.subtitle}`,
-        { opacity: 1, y: 0, duration: 0.1, ease: 'power2.out' },
-        0.15
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.06, ease: 'power2.out' },
+        0.14
       );
 
-      /* 25% → table container clip reveal left→right */
-      tl.to(
-        `.${styles.tableContainer}`,
-        { clipPath: 'inset(0 0% 0 0)', duration: 0.2, ease: 'power2.inOut' },
-        0.25
+      /* 0.22–0.28 — Table border draw */
+      tl.fromTo(
+        `.${styles.specTable}`,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.06, ease: 'power2.out' },
+        0.22
       );
 
-      /* 35% → table rows stagger */
-      tl.to(
+      /* 0.28–0.60 — Table rows stagger */
+      tl.fromTo(
         `.${styles.specRow}`,
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.08,
-          stagger: 0.03,
-          ease: 'power2.out',
-        },
-        0.35
+        { opacity: 0, x: -20 },
+        { opacity: 1, x: 0, duration: 0.04, stagger: 0.04, ease: 'power2.out' },
+        0.28
       );
 
-      /* 55% → fabric card slide up */
-      tl.to(
+      /* 0.62–0.72 — Fabric card slides up */
+      tl.fromTo(
         `.${styles.fabricCard}`,
-        { opacity: 1, y: 0, duration: 0.15, ease: 'power2.out' },
-        0.55
+        { opacity: 0, y: 40 },
+        { opacity: 1, y: 0, duration: 0.1, ease: 'power2.out' },
+        0.62
       );
 
-      /* 70% → weave card SVG stroke draw */
-      const weavePaths = section.querySelectorAll(`.${styles.weaveSvg} line`);
-      if (weavePaths.length > 0) {
-        weavePaths.forEach((el) => {
-          const length = (el as SVGLineElement).getTotalLength?.() || 50;
-          gsap.set(el, { strokeDasharray: length, strokeDashoffset: length });
-        });
-        tl.to(
-          weavePaths,
-          { strokeDashoffset: 0, duration: 0.12, stagger: 0.006, ease: 'none' },
-          0.7
-        );
-      }
+      /* 0.74–0.82 — Applications card */
+      tl.fromTo(
+        `.${styles.appCard}`,
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.08, ease: 'power2.out' },
+        0.74
+      );
 
-      /* 85% → applications block */
-      tl.to(
-        `.${styles.applications}`,
-        { opacity: 1, y: 0, duration: 0.1, ease: 'power2.out' },
-        0.85
+      /* 0.84–0.92 — Weave badge card */
+      tl.fromTo(
+        `.${styles.weaveCard}`,
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.08, ease: 'power2.out' },
+        0.84
       );
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
-  /* ---- Cursor handlers ---- */
-  const handleFabricEnter = () => setCursor('magnifier');
-  const handleFabricLeave = () => resetCursor();
-
   return (
     <section
       ref={sectionRef}
+      id="scene-02-overview"
       className={styles.section}
-      id="material-overview"
       aria-label="Material Overview — Plain 11092"
     >
-      <div className={styles.grid}>
-        {/* ---- Left Column ---- */}
-        <div className={styles.leftColumn}>
-          {/* Header */}
-          <div className={styles.header}>
-            <span className={styles.label}>Material Overview</span>
-            <h2 className={styles.title}>Plain 11092</h2>
-            <p className={styles.subtitle}>
-              A foundational woven fabric designed for hospital textile systems —
-              balancing comfort, durability, and operational efficiency across
-              multiple product categories.
-            </p>
-          </div>
+      <div className={styles.inner}>
+        {/* ── Header ── */}
+        <header className={styles.header}>
+          <p className={styles.label}>Material Overview</p>
+          <h2 className={styles.headline}>{BRAND.product}</h2>
+          <p className={styles.subtitle}>
+            Base fabric for hospital textiles — designed for comfort, clarity, and everyday use.
+          </p>
+        </header>
 
-          {/* Spec Table */}
-          <div className={styles.tableContainer}>
-            <table className={styles.specTable}>
-              <tbody>
-                {MATERIAL_SPECS.map((spec) => (
-                  <tr key={spec.label} className={styles.specRow}>
-                    <td className={styles.specIcon}>
-                      <span className={styles.specIconDot} aria-hidden="true" />
-                    </td>
-                    <td className={styles.specLabel}>{spec.label}</td>
-                    <td className={styles.specValue}>{spec.value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Applications */}
-          <div className={styles.applications}>
-            <span className={styles.applicationsLabel}>Applications</span>
-            <div className={styles.applicationsTags}>
-              {APPLICATIONS.map((app) => (
-                <span key={app} className={styles.tag}>
-                  {app}
-                </span>
+        {/* ── Content grid ── */}
+        <div className={styles.grid}>
+          {/* Left: Spec table + Applications */}
+          <div className={styles.leftCol}>
+            <div className={styles.specTable}>
+              {MATERIAL_SPECS.map((spec) => (
+                <div key={spec.label} className={styles.specRow}>
+                  <div className={styles.specLabel}>
+                    <SpecDot />
+                    <span>{spec.label}</span>
+                  </div>
+                  <div className={styles.specValue}>{spec.value}</div>
+                </div>
               ))}
             </div>
-          </div>
-        </div>
 
-        {/* ---- Right Column ---- */}
-        <div className={styles.rightColumn}>
-          {/* Fabric Image Card */}
-          <div
-            className={styles.fabricCard}
-            onMouseEnter={handleFabricEnter}
-            onMouseLeave={handleFabricLeave}
-          >
-            <Image
-              src="/images/hero/material-overview.png"
-              alt="Plain 11092 fabric close-up texture"
-              fill
-              sizes="(max-width: 1024px) 100vw, 45vw"
-              className={styles.fabricImage}
-            />
-            <div className={styles.fabricCardCaption}>
-              <span className={styles.fabricCardLabel}>Base Fabric</span>
-              <span className={styles.fabricCardTitle}>110 gr/m² · 1/1 Woven</span>
+            <div className={styles.appCard}>
+              <span className={styles.cardLabel}>Applications</span>
+              <p className={styles.cardDesc}>
+                Developed for medical uniforms, patient apparel, hospital bed linen, and operational support textiles.
+              </p>
+              <div className={styles.tagRow}>
+                {['Uniforms', 'Patient wear', 'Bed linen', 'Operations'].map((tag) => (
+                  <span key={tag} className={styles.tag}>{tag}</span>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Weave Diagram Card */}
-          <div className={styles.weaveCard}>
-            <div className={styles.weaveSvgWrapper}>
-              <PlainWeaveSvg className={styles.weaveSvg} />
+          {/* Right: Fabric card + Weave badge */}
+          <div className={styles.rightCol}>
+            <div
+              className={styles.fabricCard}
+              onMouseEnter={() => setCursor('magnifier')}
+              onMouseLeave={resetCursor}
+            >
+              <div className={styles.fabricImageWrap}>
+                <Image
+                  src="/assets/fabric-macro-01.png"
+                  alt="Plain 11092 fabric macro texture"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 45vw"
+                  style={{ objectFit: 'cover' }}
+                />
+              </div>
+              <div className={styles.fabricCaption}>
+                <span>Base Fabric</span>
+                <span className={styles.captionDivider}>·</span>
+                <span>110 gr/m²</span>
+                <span className={styles.captionDivider}>·</span>
+                <span>1/1 Woven</span>
+              </div>
             </div>
-            <div className={styles.weaveInfo}>
-              <span className={styles.weaveTitle}>Plain Weave 1/1</span>
-              <span className={styles.weaveDesc}>
-                Each warp thread crosses alternately over and under each weft
-                thread, creating the most balanced and durable interlacing structure.
-              </span>
+
+            <div className={styles.weaveCard}>
+              <div className={styles.weaveIconWrap}>
+                <WeaveBadgeSVG className={styles.weaveSvg} />
+              </div>
+              <div className={styles.weaveInfo}>
+                <span className={styles.weaveTitle}>Plain Weave</span>
+                <span className={styles.weaveDesc}>
+                  1/1 balanced interlace — clean surface, consistent structure.
+                </span>
+              </div>
             </div>
           </div>
         </div>

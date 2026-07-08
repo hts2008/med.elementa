@@ -1,120 +1,126 @@
 'use client';
 
 import { useEffect, useRef, useCallback } from 'react';
+import Image from 'next/image';
 import { gsap, ScrollTrigger } from '@/lib/gsap-config';
 import { useCursorContext } from '@/lib/cursor-context';
 import { FEATURES, VALUES } from '@/lib/constants';
 import styles from './S04FeaturesValue.module.css';
 
 /* ============================================
-   SVG ICONS — Inline with stroke animation
+   INLINE SVG ICONS — Amber stroke, no fill
    ============================================ */
 
-function IconSoft({ className }: { className?: string }) {
+function SoftIcon() {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      {/* Wavy lines representing softness */}
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className={styles.iconSvg}>
+      <circle cx="24" cy="24" r="22" stroke="currentColor" strokeWidth="1.2" />
       <path
-        d="M8 16 C14 12, 18 20, 24 16 C30 12, 34 20, 40 16"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
+        d="M24 36c-6 0-10-3-10-7s4-5 4-9c0-3 2-6 6-6s6 3 6 6c0 4 4 5 4 9s-4 7-10 7z"
+        stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"
       />
-      <path
-        d="M8 24 C14 20, 18 28, 24 24 C30 20, 34 28, 40 24"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M8 32 C14 28, 18 36, 24 32 C30 28, 34 36, 40 32"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
+      <path d="M20 18c-2 1-3 3-3 5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M30 14c2 2 3 4 3 5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M17 12c-1-2 0-4 2-5" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+      <path d="M31 12c1-2 0-4-2-5" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
     </svg>
   );
 }
 
-function IconSmooth({ className }: { className?: string }) {
+function SmoothIcon() {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      {/* Flat horizontal lines representing smooth surface */}
-      <line x1="6" y1="16" x2="42" y2="16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <line x1="6" y1="24" x2="42" y2="24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <line x1="6" y1="32" x2="42" y2="32" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      {/* Subtle smoothness indicator */}
-      <circle cx="24" cy="24" r="1.5" stroke="currentColor" strokeWidth="1.5" />
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className={styles.iconSvg}>
+      <circle cx="24" cy="24" r="22" stroke="currentColor" strokeWidth="1.2" />
+      <line x1="14" y1="14" x2="14" y2="34" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      <line x1="20" y1="14" x2="20" y2="34" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      <line x1="26" y1="14" x2="26" y2="34" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      <line x1="32" y1="14" x2="32" y2="34" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      <line x1="10" y1="18" x2="38" y2="18" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      <line x1="10" y1="24" x2="38" y2="24" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      <line x1="10" y1="30" x2="38" y2="30" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
     </svg>
   );
 }
 
-function IconBreathable({ className }: { className?: string }) {
+function BreathableIcon() {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      {/* Dots with arrows — airflow */}
-      <circle cx="14" cy="20" r="3" stroke="currentColor" strokeWidth="2" />
-      <circle cx="24" cy="14" r="3" stroke="currentColor" strokeWidth="2" />
-      <circle cx="34" cy="20" r="3" stroke="currentColor" strokeWidth="2" />
-      {/* Upward arrows (airflow) */}
-      <path d="M14 28 L14 36" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M11 33 L14 36 L17 33" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M24 22 L24 30" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M21 27 L24 30 L27 27" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M34 28 L34 36" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M31 33 L34 36 L37 33" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className={styles.iconSvg}>
+      <circle cx="24" cy="24" r="22" stroke="currentColor" strokeWidth="1.2" />
+      <path d="M18 32l6-8 6 8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M20 28l4-5.5 4 5.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M24 12v6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M20 14l4 4 4-4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M16 16l2 2" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+      <path d="M32 16l-2 2" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
     </svg>
   );
 }
 
-function IconAbsorbency({ className }: { className?: string }) {
+function AbsorbencyIcon() {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      {/* Droplet */}
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className={styles.iconSvg}>
+      <circle cx="24" cy="24" r="22" stroke="currentColor" strokeWidth="1.2" />
       <path
-        d="M24 8 C24 8, 14 22, 14 28 C14 33.5 18.5 38 24 38 C29.5 38 34 33.5 34 28 C34 22, 24 8, 24 8Z"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M24 12c0 0-8 8-8 14a8 8 0 0016 0c0-6-8-14-8-14z"
+        stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"
       />
-      {/* Downward arrow inside */}
-      <path d="M24 22 L24 32" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M20 28 L24 32 L28 28" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M20 28a4 4 0 004 4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
     </svg>
   );
 }
 
-const ICON_MAP: Record<string, React.FC<{ className?: string }>> = {
-  soft: IconSoft,
-  smooth: IconSmooth,
-  breathable: IconBreathable,
-  absorbency: IconAbsorbency,
-};
+function ComfortIcon() {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className={styles.valueIconSvg}>
+      <circle cx="20" cy="10" r="5" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M10 32c0-5.5 4.5-10 10-10s10 4.5 10 10" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M16 22l-2 4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M24 22l2 4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      <circle cx="20" cy="10" r="2" stroke="currentColor" strokeWidth="0.8" />
+    </svg>
+  );
+}
+
+function HospitalIcon() {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className={styles.valueIconSvg}>
+      <rect x="8" y="12" width="24" height="22" rx="2" stroke="currentColor" strokeWidth="1.3" />
+      <rect x="14" y="6" width="12" height="8" rx="1" stroke="currentColor" strokeWidth="1.3" />
+      <line x1="20" y1="8" x2="20" y2="12" stroke="currentColor" strokeWidth="1.3" />
+      <line x1="17" y1="10" x2="23" y2="10" stroke="currentColor" strokeWidth="1.3" />
+      <rect x="16" y="26" width="8" height="8" stroke="currentColor" strokeWidth="1.2" />
+      <rect x="12" y="18" width="4" height="4" stroke="currentColor" strokeWidth="1" />
+      <rect x="24" y="18" width="4" height="4" stroke="currentColor" strokeWidth="1" />
+    </svg>
+  );
+}
+
+function ShieldIcon() {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className={styles.valueIconSvg}>
+      <path
+        d="M20 4L6 10v10c0 9 6 15 14 18 8-3 14-9 14-18V10L20 4z"
+        stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"
+      />
+      <polyline points="14,20 18,24 26,16" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ScalableIcon() {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className={styles.valueIconSvg}>
+      <rect x="4" y="20" width="12" height="12" rx="2" stroke="currentColor" strokeWidth="1.3" />
+      <rect x="20" y="20" width="12" height="12" rx="2" stroke="currentColor" strokeWidth="1.3" />
+      <rect x="12" y="8" width="12" height="12" rx="2" stroke="currentColor" strokeWidth="1.3" />
+      <line x1="18" y1="20" x2="14" y2="20" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+      <line x1="24" y1="20" x2="22" y2="20" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+const FEATURE_ICONS = [SoftIcon, SmoothIcon, BreathableIcon, AbsorbencyIcon];
+const VALUE_ICONS = [ComfortIcon, HospitalIcon, ShieldIcon, ScalableIcon];
 
 /* ============================================
    COMPONENT
@@ -122,243 +128,241 @@ const ICON_MAP: Record<string, React.FC<{ className?: string }>> = {
 
 export default function S04FeaturesValue() {
   const sectionRef = useRef<HTMLElement>(null);
-  const featuresBlockRef = useRef<HTMLDivElement>(null);
-  const valuesBlockRef = useRef<HTMLDivElement>(null);
-  const iconRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const featureCardRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const valueCardRefs = useRef<(HTMLDivElement | null)[]>([]);
-
+  const featureCardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const valueCardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const { setCursor, resetCursor } = useCursorContext();
 
-  /* --- Ref setters --- */
-  const setIconRef = useCallback((index: number) => (el: HTMLDivElement | null) => {
-    iconRefs.current[index] = el;
+  const setFeatureRef = useCallback((el: HTMLDivElement | null, i: number) => {
+    featureCardsRef.current[i] = el;
   }, []);
 
-  const setFeatureCardRef = useCallback((index: number) => (el: HTMLDivElement | null) => {
-    featureCardRefs.current[index] = el;
+  const setValueRef = useCallback((el: HTMLDivElement | null, i: number) => {
+    valueCardsRef.current[i] = el;
   }, []);
 
-  const setValueCardRef = useCallback((index: number) => (el: HTMLDivElement | null) => {
-    valueCardRefs.current[index] = el;
-  }, []);
-
-  /* --- Hover handlers --- */
-  const handleFeatureEnter = useCallback(() => {
-    setCursor('card', '');
-  }, [setCursor]);
-
-  const handleFeatureLeave = useCallback(() => {
-    resetCursor();
-  }, [resetCursor]);
-
-  const handleValueEnter = useCallback(() => {
-    setCursor('card', '');
-  }, [setCursor]);
-
-  const handleValueLeave = useCallback(() => {
-    resetCursor();
-  }, [resetCursor]);
-
-  /* --- GSAP Timeline --- */
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const section = sectionRef.current;
-      if (!section) return;
+    const section = sectionRef.current;
+    if (!section) return;
 
+    const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
           start: 'top top',
           end: 'bottom top',
-          scrub: 1,
           pin: true,
+          scrub: 1,
         },
       });
 
-      // 0%: Title mask reveal
+      /* --- Label reveal --- */
       tl.fromTo(
         `.${styles.label}`,
-        { clipPath: 'inset(100% 0 0 0)' },
-        { clipPath: 'inset(0% 0 0 0)', duration: 0.08 },
-        0,
-      );
-      tl.fromTo(
-        `.${styles.title}`,
-        { clipPath: 'inset(100% 0 0 0)' },
-        { clipPath: 'inset(0% 0 0 0)', duration: 0.12 },
-        0.04,
+        { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
+        { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.08 },
+        0
       );
 
-      // 20%: Features block appears
+      /* --- Headline reveal --- */
       tl.fromTo(
-        featuresBlockRef.current,
-        { opacity: 0, y: 60 },
-        { opacity: 1, y: 0, duration: 0.1, ease: 'power2.out' },
-        0.2,
+        `.${styles.headline}`,
+        { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
+        { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.1 },
+        0.05
       );
 
-      // 30-60%: Each icon draws one by one (stroke-dashoffset)
-      const iconEls = iconRefs.current.filter(Boolean);
-      iconEls.forEach((iconEl, i) => {
-        if (!iconEl) return;
-        const paths = iconEl.querySelectorAll('path, line, circle, polyline, polygon');
+      /* --- Decorative image fade --- */
+      tl.fromTo(
+        `.${styles.decorImage}`,
+        { opacity: 0, scale: 1.08 },
+        { opacity: 0.35, scale: 1, duration: 0.12 },
+        0.03
+      );
+
+      /* --- Features container draw-in --- */
+      tl.fromTo(
+        `.${styles.featuresContainer}`,
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.12 },
+        0.12
+      );
+
+      /* --- Feature icons stroke draw one by one --- */
+      const featureIcons = section.querySelectorAll(`.${styles.featureCard} .${styles.iconSvg}`);
+      featureIcons.forEach((icon, i) => {
+        const paths = icon.querySelectorAll('path, line, circle, rect, polyline, polygon');
         paths.forEach((path) => {
-          const pathEl = path as SVGGeometryElement;
-          const length = pathEl.getTotalLength ? pathEl.getTotalLength() : 200;
-          gsap.set(pathEl, {
-            strokeDasharray: length,
-            strokeDashoffset: length,
-          });
-          tl.to(
-            pathEl,
-            {
-              strokeDashoffset: 0,
-              duration: 0.075,
-              ease: 'power2.inOut',
-            },
-            0.3 + i * 0.075,
-          );
+          const el = path as SVGGeometryElement;
+          const length = el.getTotalLength ? el.getTotalLength() : 200;
+          gsap.set(el, { strokeDasharray: length, strokeDashoffset: length });
         });
+
+        tl.to(
+          paths,
+          { strokeDashoffset: 0, duration: 0.08, stagger: 0.01 },
+          0.18 + i * 0.06
+        );
       });
 
-      // 70%: Features slides up, values appear
-      tl.to(
-        featuresBlockRef.current,
-        { y: -80, duration: 0.1, ease: 'power2.in' },
-        0.65,
-      );
-
-      // 80%: Value cards appear with stagger
-      const valueEls = valueCardRefs.current.filter(Boolean);
+      /* --- Feature card labels stagger --- */
       tl.fromTo(
-        valueEls,
-        { opacity: 0, y: 50, scale: 0.95 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.12,
-          stagger: 0.03,
-          ease: 'power2.out',
-        },
-        0.78,
+        `.${styles.featureTitle}`,
+        { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
+        { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.06, stagger: 0.04 },
+        0.22
       );
 
-      // 100%: Cards scale to 0.98
-      tl.to(
-        valueEls,
-        { scale: 0.98, duration: 0.05 },
-        0.95,
+      tl.fromTo(
+        `.${styles.featureDesc}`,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.06, stagger: 0.04 },
+        0.28
       );
 
-      // Feature card hover CSS effects are handled via CSS
-      // Add hover animations for feature cards
-      featureCardRefs.current.forEach((card) => {
-        if (!card) return;
-        const iconWrapper = card.querySelector(`.${styles.featureIcon}`);
-        card.addEventListener('mouseenter', () => {
-          gsap.to(card, {
-            borderColor: 'rgba(184, 134, 11, 0.5)',
-            boxShadow: '0 0 20px rgba(184, 134, 11, 0.15)',
-            duration: 0.3,
-            ease: 'power2.out',
-          });
-          if (iconWrapper) {
-            gsap.to(iconWrapper, { scale: 1.06, duration: 0.3, ease: 'power2.out' });
-          }
+      /* --- Value container appear --- */
+      tl.fromTo(
+        `.${styles.valuesContainer}`,
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.12 },
+        0.42
+      );
+
+      /* --- Value cards stagger --- */
+      const valueCards = section.querySelectorAll(`.${styles.valueCard}`);
+      const valueIcons = section.querySelectorAll(`.${styles.valueCard} .${styles.valueIconSvg}`);
+
+      tl.fromTo(
+        valueCards,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.1, stagger: 0.05 },
+        0.48
+      );
+
+      /* --- Value icons stroke draw --- */
+      valueIcons.forEach((icon, i) => {
+        const paths = icon.querySelectorAll('path, line, circle, rect, polyline, polygon');
+        paths.forEach((path) => {
+          const el = path as SVGGeometryElement;
+          const length = el.getTotalLength ? el.getTotalLength() : 150;
+          gsap.set(el, { strokeDasharray: length, strokeDashoffset: length });
         });
-        card.addEventListener('mouseleave', () => {
-          gsap.to(card, {
-            borderColor: 'rgba(184, 134, 11, 0.2)',
-            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)',
-            duration: 0.3,
-            ease: 'power2.out',
-          });
-          if (iconWrapper) {
-            gsap.to(iconWrapper, { scale: 1, duration: 0.3, ease: 'power2.out' });
-          }
-        });
+
+        tl.to(
+          paths,
+          { strokeDashoffset: 0, duration: 0.08, stagger: 0.01 },
+          0.50 + i * 0.05
+        );
       });
 
-      // Value card hover animations
-      valueCardRefs.current.forEach((card) => {
-        if (!card) return;
-        card.addEventListener('mouseenter', () => {
-          gsap.to(card, {
-            y: -8,
-            boxShadow: '0 12px 32px rgba(0, 0, 0, 0.12)',
-            duration: 0.3,
-            ease: 'power2.out',
-          });
-        });
-        card.addEventListener('mouseleave', () => {
-          gsap.to(card, {
-            y: 0,
-            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)',
-            duration: 0.3,
-            ease: 'power2.out',
-          });
-        });
-      });
-    }, sectionRef);
+      /* --- Value text stagger --- */
+      tl.fromTo(
+        `.${styles.valueTitle}`,
+        { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
+        { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.06, stagger: 0.04 },
+        0.52
+      );
+
+      tl.fromTo(
+        `.${styles.valueDesc}`,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.06, stagger: 0.04 },
+        0.58
+      );
+
+      /* --- Hold final state --- */
+      tl.to({}, { duration: 0.2 }, 0.8);
+    }, section);
 
     return () => ctx.revert();
   }, []);
 
+  /* --- Hover handlers --- */
+  const handleFeatureEnter = useCallback(() => {
+    setCursor('card');
+  }, [setCursor]);
+
+  const handleValueEnter = useCallback(() => {
+    setCursor('card');
+  }, [setCursor]);
+
+  const handleLeave = useCallback(() => {
+    resetCursor();
+  }, [resetCursor]);
+
   return (
-    <section ref={sectionRef} className={styles.section} id="features-value">
-      {/* Header */}
-      <div className={styles.header}>
-        <span className={styles.label}>CORE VALUE</span>
-        <h2 className={styles.title}>Plain 11092</h2>
-      </div>
-
-      {/* Features block */}
-      <div ref={featuresBlockRef} className={styles.featuresBlock}>
-        <div className={styles.featuresGrid}>
-          {FEATURES.map((feature, index) => {
-            const IconComponent = ICON_MAP[feature.icon];
-            return (
-              <div
-                key={feature.title}
-                ref={setFeatureCardRef(index)}
-                className={styles.featureCard}
-                onMouseEnter={handleFeatureEnter}
-                onMouseLeave={handleFeatureLeave}
-              >
-                <div
-                  ref={setIconRef(index)}
-                  className={styles.featureIcon}
-                >
-                  {IconComponent && <IconComponent className={styles.iconSvg} />}
-                </div>
-                <h3 className={styles.featureTitle}>{feature.title}</h3>
-                <p className={styles.featureDescription}>{feature.description}</p>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Values block */}
-      <div ref={valuesBlockRef} className={styles.valuesBlock}>
-        <div className={styles.valuesGrid}>
-          {VALUES.map((value, index) => (
-            <div
-              key={value.title}
-              ref={setValueCardRef(index)}
-              className={styles.valueCard}
-              onMouseEnter={handleValueEnter}
-              onMouseLeave={handleValueLeave}
-            >
-              <span className={styles.valueIndex}>
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <h3 className={styles.valueTitle}>{value.title}</h3>
-              <p className={styles.valueDescription}>{value.description}</p>
+    <section ref={sectionRef} className={styles.section} id="scene-04-core-value">
+      <div className={styles.viewport}>
+        {/* Header row */}
+        <div className={styles.headerRow}>
+          <div className={styles.headerLeft}>
+            <span className={styles.logoSmall}>ELEMENTA MED</span>
+            <span className={styles.label}>CORE VALUE</span>
+            <h2 className={styles.headline}>Plain 11092</h2>
+          </div>
+          <div className={styles.headerRight}>
+            <div className={styles.decorImage}>
+              <Image
+                src="/assets/fabric-macro-02.png"
+                alt="Fabric texture detail"
+                width={320}
+                height={220}
+                quality={85}
+                style={{ objectFit: 'cover', borderRadius: '16px' }}
+              />
             </div>
-          ))}
+          </div>
+        </div>
+
+        {/* FEATURES section */}
+        <div className={styles.featuresContainer}>
+          <h3 className={styles.blockLabel}>FEATURES</h3>
+          <div className={styles.featuresGrid}>
+            {FEATURES.map((feature, i) => {
+              const IconComp = FEATURE_ICONS[i];
+              return (
+                <div
+                  key={feature.title}
+                  className={styles.featureCard}
+                  ref={(el) => setFeatureRef(el, i)}
+                  onMouseEnter={handleFeatureEnter}
+                  onMouseLeave={handleLeave}
+                >
+                  <div className={styles.iconWrapper}>
+                    <IconComp />
+                  </div>
+                  <span className={styles.featureTitle}>{feature.title}</span>
+                  <span className={styles.featureDesc}>{feature.description}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* VALUE section */}
+        <div className={styles.valuesContainer}>
+          <h3 className={styles.blockLabel}>VALUE</h3>
+          <div className={styles.valuesGrid}>
+            {VALUES.map((value, i) => {
+              const IconComp = VALUE_ICONS[i];
+              return (
+                <div
+                  key={value.title}
+                  className={styles.valueCard}
+                  ref={(el) => setValueRef(el, i)}
+                  onMouseEnter={handleValueEnter}
+                  onMouseLeave={handleLeave}
+                >
+                  <div className={styles.valueIconWrapper}>
+                    <IconComp />
+                  </div>
+                  <div className={styles.valueTextGroup}>
+                    <span className={styles.valueTitle}>{value.title}</span>
+                    <span className={styles.valueDesc}>{value.description}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

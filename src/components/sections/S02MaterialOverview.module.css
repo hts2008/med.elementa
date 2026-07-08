@@ -1,36 +1,28 @@
 /* ============================================
-   S02 Material Overview — 140vh natural scroll
+   S02 Material Overview — ELEMENTA MED Plain 11092
    ============================================ */
 
 .section {
-  min-height: 140vh;
+  min-height: 160vh;
   position: relative;
   background: var(--color-bg-primary);
+  overflow: hidden;
+}
+
+/* ── Inner: fills viewport when pinned ── */
+.inner {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
   padding: var(--section-padding-y) var(--section-padding-x);
   overflow: hidden;
 }
 
-/* ---- Layout Grid ---- */
-.grid {
-  display: grid;
-  grid-template-columns: 55% 45%;
-  gap: var(--gap-xl);
-  align-items: start;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-/* ---- Left Column ---- */
-.leftColumn {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-lg);
-}
-
+/* ── Header ── */
 .header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-sm);
+  margin-bottom: var(--gap-lg);
+  max-width: 600px;
 }
 
 .label {
@@ -40,19 +32,21 @@
   color: var(--color-amber);
   letter-spacing: var(--letter-spacing-label);
   text-transform: uppercase;
-  opacity: 0;
-  will-change: opacity;
+  margin-bottom: var(--gap-sm);
+  clip-path: inset(100% 0 0 0);
+  will-change: clip-path;
 }
 
-.title {
+.headline {
   font-family: var(--font-display);
   font-size: var(--font-size-section-title);
   font-weight: 700;
-  color: var(--color-text-primary);
+  color: var(--color-amber);
   letter-spacing: var(--letter-spacing-tight);
   line-height: var(--line-height-tight);
-  opacity: 0;
-  will-change: opacity, transform;
+  margin-bottom: var(--gap-sm);
+  clip-path: inset(100% 0 0 0);
+  will-change: clip-path;
 }
 
 .subtitle {
@@ -60,215 +54,210 @@
   font-size: var(--font-size-body);
   color: var(--color-text-secondary);
   line-height: var(--line-height-relaxed);
-  max-width: 480px;
   opacity: 0;
-  transform: translateY(12px);
   will-change: opacity, transform;
 }
 
-/* ---- Spec Table ---- */
-.tableContainer {
-  clip-path: inset(0 100% 0 0);
-  will-change: clip-path;
+/* ── Content Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-lg);
+  flex: 1;
+  min-height: 0;
+  align-items: start;
 }
 
+/* ── Left column ── */
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+}
+
+/* ── Spec table ── */
 .specTable {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  border: 1px solid var(--color-border);
-  border-radius: var(--card-radius);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--container-radius);
   overflow: hidden;
+  background: var(--color-bg-card);
+  opacity: 0;
+  will-change: opacity;
 }
 
 .specRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px var(--gap-md);
+  border-bottom: 1px solid var(--color-border-light);
+  transition: background var(--duration-fast) var(--ease-smooth);
   opacity: 0;
-  transform: translateY(8px);
   will-change: opacity, transform;
-  transition: background-color var(--duration-fast) var(--ease-smooth);
+}
+
+.specRow:last-child {
+  border-bottom: none;
 }
 
 .specRow:hover {
-  background-color: #F5F0E8;
-}
-
-.specRow:not(:last-child) .specLabel,
-.specRow:not(:last-child) .specValue {
-  border-bottom: 1px solid var(--color-border-light);
-}
-
-.specIcon {
-  width: 40px;
-  padding: 14px 0 14px 16px;
-  vertical-align: middle;
-}
-
-.specIconDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--color-amber);
-  display: block;
+  background: var(--color-bg-card-hover);
 }
 
 .specLabel {
-  font-family: var(--font-display);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
   font-size: var(--font-size-small);
-  font-weight: 500;
-  color: var(--color-text-muted);
-  padding: 14px 12px;
-  vertical-align: middle;
-  white-space: nowrap;
+  color: var(--color-text-secondary);
+}
+
+.specDot {
+  flex-shrink: 0;
 }
 
 .specValue {
-  font-family: var(--font-body);
-  font-size: var(--font-size-body);
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: var(--font-size-small);
+  font-weight: 600;
   color: var(--color-text-primary);
-  padding: 14px 16px 14px 12px;
-  vertical-align: middle;
   text-align: right;
 }
 
-/* ---- Applications Block ---- */
-.applications {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-sm);
+/* ── Applications Card ── */
+.appCard {
+  padding: var(--card-padding);
+  background: var(--color-bg-card);
+  border-radius: var(--container-radius);
+  border: 1px solid var(--color-border-light);
   opacity: 0;
-  transform: translateY(16px);
   will-change: opacity, transform;
 }
 
-.applicationsLabel {
+.cardLabel {
   font-family: var(--font-display);
   font-size: var(--font-size-label);
   font-weight: 600;
   color: var(--color-amber);
   letter-spacing: var(--letter-spacing-label);
   text-transform: uppercase;
+  display: block;
+  margin-bottom: 8px;
 }
 
-.applicationsTags {
+.cardDesc {
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: 12px;
+}
+
+.tagRow {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--gap-sm);
+  gap: 8px;
 }
 
 .tag {
-  font-family: var(--font-body);
-  font-size: var(--font-size-small);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
   font-weight: 500;
-  color: var(--color-text-secondary);
-  background: var(--color-bg-card);
-  padding: 8px 16px;
-  border-radius: 100px;
-  border: 1px solid var(--color-border-light);
-  transition: border-color var(--duration-fast) var(--ease-smooth),
-              color var(--duration-fast) var(--ease-smooth);
-}
-
-.tag:hover {
-  border-color: var(--color-amber-border);
   color: var(--color-amber-dark);
+  background: var(--color-amber-glow);
+  border: 1px solid var(--color-amber-border);
+  padding: 4px 12px;
+  border-radius: 100px;
+  white-space: nowrap;
 }
 
-/* ---- Right Column ---- */
-.rightColumn {
+/* ── Right column ── */
+.rightCol {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-lg);
-  position: sticky;
-  top: var(--section-padding-y);
+  gap: var(--gap-md);
 }
 
-/* Fabric Image Card */
+/* ── Fabric Card ── */
 .fabricCard {
   position: relative;
   border-radius: var(--container-radius);
   overflow: hidden;
   background: var(--color-bg-card);
-  box-shadow: 0 2px 16px var(--color-shadow);
+  flex: 1;
+  min-height: 280px;
   opacity: 0;
-  transform: translateY(40px);
   will-change: opacity, transform;
   transition: box-shadow var(--duration-normal) var(--ease-smooth);
-  aspect-ratio: 4 / 5;
 }
 
 .fabricCard:hover {
   box-shadow: 0 8px 32px var(--color-shadow-hover);
 }
 
-.fabricImage {
-  object-fit: cover;
+.fabricImageWrap {
+  position: absolute;
+  inset: 0;
 }
 
-.fabricCardCaption {
+.fabricCaption {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  padding: var(--gap-md) var(--card-padding);
-  background: linear-gradient(
-    to top,
-    rgba(26, 26, 26, 0.6) 0%,
-    transparent 100%
-  );
-}
-
-.fabricCardLabel {
+  padding: 12px var(--gap-md);
+  background: linear-gradient(transparent, rgba(250, 246, 240, 0.95));
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-display);
-  font-size: var(--font-size-label);
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.7);
-  letter-spacing: var(--letter-spacing-label);
-  text-transform: uppercase;
-  margin-bottom: 4px;
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  color: var(--color-text-primary);
 }
 
-.fabricCardTitle {
-  font-family: var(--font-display);
-  font-size: var(--font-size-card-title);
-  font-weight: 600;
-  color: var(--color-white);
+.captionDivider {
+  color: var(--color-amber);
 }
 
-/* Weave Diagram Card */
+/* ── Weave Badge Card ── */
 .weaveCard {
   display: flex;
   align-items: center;
   gap: var(--gap-md);
   padding: var(--card-padding);
-  border-radius: var(--card-radius);
-  border: 1px solid var(--color-border);
-  background: var(--color-bg-primary);
-  transition: border-color var(--duration-normal) var(--ease-smooth);
+  background: var(--color-bg-card);
+  border-radius: var(--container-radius);
+  border: 1px solid var(--color-border-light);
+  opacity: 0;
+  will-change: opacity, transform;
 }
 
-.weaveCard:hover {
-  border-color: var(--color-amber);
-}
-
-.weaveSvgWrapper {
+.weaveIconWrap {
+  width: 52px;
+  height: 52px;
   flex-shrink: 0;
-  width: 64px;
-  height: 64px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: var(--color-bg-primary);
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  padding: 8px;
 }
 
 .weaveSvg {
-  width: 52px;
-  height: 52px;
+  width: 100%;
+  height: 100%;
 }
 
 .weaveInfo {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .weaveTitle {
@@ -286,71 +275,36 @@
 }
 
 /* ============================================
-   Responsive
+   Responsive — Mobile
    ============================================ */
+@media (max-width: 768px) {
+  .inner {
+    height: auto;
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
 
-@media (max-width: 1024px) {
   .grid {
     grid-template-columns: 1fr;
-    gap: var(--gap-lg);
-  }
-
-  .rightColumn {
-    position: static;
-    flex-direction: row;
-    gap: var(--gap-md);
   }
 
   .fabricCard {
-    flex: 1;
-    aspect-ratio: 3 / 4;
+    min-height: 220px;
   }
 
+  /* Remove scroll-dependent initial states on mobile */
+  .label,
+  .headline {
+    clip-path: none;
+  }
+
+  .subtitle,
+  .specTable,
+  .specRow,
+  .fabricCard,
+  .appCard,
   .weaveCard {
-    flex: 1;
-  }
-}
-
-@media (max-width: 768px) {
-  .section {
-    min-height: auto;
-    padding-top: var(--gap-xl);
-    padding-bottom: var(--gap-xl);
-  }
-
-  .rightColumn {
-    flex-direction: column;
-  }
-
-  .fabricCard {
-    aspect-ratio: 16 / 10;
-  }
-
-  .specTable {
-    font-size: 0.9rem;
-  }
-
-  .specLabel,
-  .specValue {
-    padding: 10px 12px;
-  }
-
-  .applicationsTags {
-    gap: 6px;
-  }
-
-  .tag {
-    padding: 6px 12px;
-    font-size: 0.8rem;
-  }
-
-  .weaveSvgWrapper {
-    width: 52px;
-    height: 52px;
-  }
-
-  .weaveSvg {
-    width: 40px;
-    height: 40px;
+    opacity: 1;
+    transform: none;
   }
 }
