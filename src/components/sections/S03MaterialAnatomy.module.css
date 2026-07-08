@@ -1,28 +1,58 @@
 /* ============================================
    S03 Material Anatomy — ELEMENTA MED Plain 11092
+   Scattered editorial layout with center bolt
    ============================================ */
 
+/* ── Section: tall scrollable container ── */
 .section {
-  min-height: 220vh;
+  height: 220vh;
   position: relative;
   background: var(--color-bg-primary);
   overflow: hidden;
 }
 
-/* ── Inner: fills viewport when pinned ── */
-.inner {
+/* ── Pinned viewport ── */
+.pinned {
   width: 100%;
   height: 100vh;
-  display: flex;
-  flex-direction: column;
-  padding: var(--section-padding-y) var(--section-padding-x);
+  position: relative;
   overflow: hidden;
 }
 
-/* ── Header ── */
-.header {
-  margin-bottom: var(--gap-lg);
-  text-align: center;
+/* ═════════════════════════════════════════════
+   CENTER BOLT — dominant vertical image
+   ═════════════════════════════════════════════ */
+.boltWrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: auto;
+  height: 85vh;
+  z-index: 2;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.boltImage {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 8px 40px rgba(0, 0, 0, 0.08));
+}
+
+/* ═════════════════════════════════════════════
+   TOP-LEFT — Title Area
+   ═════════════════════════════════════════════ */
+.titleArea {
+  position: absolute;
+  top: clamp(40px, 6vh, 80px);
+  left: var(--section-padding-x);
+  z-index: 5;
+  max-width: 380px;
+  opacity: 0;
+  will-change: opacity, transform;
 }
 
 .label {
@@ -33,71 +63,169 @@
   letter-spacing: var(--letter-spacing-label);
   text-transform: uppercase;
   margin-bottom: var(--gap-sm);
-  clip-path: inset(100% 0 0 0);
-  will-change: clip-path;
 }
 
-.title {
+.headline {
   font-family: var(--font-display);
-  font-size: var(--font-size-section-title);
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
   font-weight: 700;
   color: var(--color-text-primary);
   letter-spacing: var(--letter-spacing-tight);
   line-height: var(--line-height-tight);
-  clip-path: inset(100% 0 0 0);
-  will-change: clip-path;
+  margin-bottom: var(--gap-sm);
 }
 
-/* ── 4-Stage Horizontal Flow ── */
-.stageFlow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  flex: 1;
-  min-height: 0;
-  padding: var(--gap-md) 0;
+.bodyCopy {
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
 }
 
-/* ── Stage Card ── */
-.stageCard {
+/* ═════════════════════════════════════════════
+   LEFT SIDE — Composition + Stage cards
+   ═════════════════════════════════════════════ */
+.leftColumn {
+  position: absolute;
+  left: var(--section-padding-x);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
   display: flex;
   flex-direction: column;
+  gap: 16px;
+  max-width: 280px;
+}
+
+/* ── Composition Card ── */
+.compositionCard {
+  padding: var(--card-padding);
+  background: var(--color-bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--color-border-light);
+  opacity: 0;
+  will-change: opacity, transform;
+  position: relative;
+}
+
+.compositionTitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  color: var(--color-amber);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.compBar {
+  display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.compBar:last-child {
+  margin-bottom: 0;
+}
+
+.compBarFill {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--color-amber);
+}
+
+.compBarFillPoly {
+  width: 80%;
+}
+
+.compBarFillVisc {
+  width: 40%;
+  background: var(--color-amber-light);
+}
+
+.compBarLabel {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+/* ── Connecting lines (from composition card toward center) ── */
+.connectLine {
+  position: absolute;
+  right: -40px;
+  top: 50%;
+  width: 40px;
+  height: 1px;
+  background: var(--color-amber);
+  opacity: 0.3;
+}
+
+.connectLine::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-amber);
+  opacity: 0.5;
+}
+
+/* ── Stage Cards Container ── */
+.stageContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stageContainerLabel {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--color-amber);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  margin-bottom: 4px;
   opacity: 0;
   will-change: opacity, transform;
 }
 
-.stageVisual {
-  width: clamp(90px, 10vw, 130px);
-  height: clamp(90px, 10vw, 130px);
+/* ── Individual Stage Card ── */
+.stageCard {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 12px;
+  padding: 12px;
   background: var(--color-bg-card);
-  border-radius: 50%;
+  border-radius: 12px;
   border: 1px solid var(--color-border-light);
-  padding: 16px;
-  transition: box-shadow var(--duration-normal) var(--ease-smooth),
-              border-color var(--duration-normal) var(--ease-smooth);
+  opacity: 0;
+  will-change: opacity, transform;
+  transition: box-shadow var(--duration-fast) var(--ease-smooth);
 }
 
-.stageVisual:hover {
-  box-shadow: 0 4px 20px var(--color-amber-glow);
-  border-color: var(--color-amber-border);
+.stageCard:hover {
+  box-shadow: 0 4px 16px var(--color-shadow);
 }
 
-.stageSvg {
-  width: 100%;
-  height: 100%;
+.stageImageWrap {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  background: var(--color-bg-primary);
 }
 
-.stageSvg path,
-.stageSvg line {
-  stroke-dasharray: 200;
-  stroke-dashoffset: 200;
-  will-change: stroke-dashoffset;
+.stageInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .stageLabel {
@@ -106,170 +234,250 @@
   font-weight: 600;
   color: var(--color-text-primary);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
 
-/* ── Arrow connector ── */
-.arrow {
+.stageDesc {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  line-height: var(--line-height-normal);
+}
+
+/* ═════════════════════════════════════════════
+   RIGHT SIDE — Plain Weave + Features cards
+   ═════════════════════════════════════════════ */
+.rightColumn {
+  position: absolute;
+  right: var(--section-padding-x);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 300px;
+}
+
+/* ── Plain Weave Card ── */
+.weaveCard {
+  padding: var(--card-padding);
+  background: var(--color-bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--color-border-light);
+  opacity: 0;
+  will-change: opacity, transform;
+  transition: box-shadow var(--duration-fast) var(--ease-smooth);
+}
+
+.weaveCard:hover {
+  box-shadow: 0 4px 20px var(--color-shadow);
+}
+
+.weaveImageRow {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: clamp(36px, 5vw, 56px);
-  flex-shrink: 0;
-  opacity: 0;
-  will-change: opacity, transform;
-  margin-bottom: 28px; /* align with stage circles, not labels */
+  gap: 14px;
+  margin-bottom: 12px;
 }
 
-.arrow svg {
-  width: 100%;
-  height: auto;
-}
-
-/* ── Fabric stage (circular image) ── */
-.fabricStage {
-  position: relative;
-}
-
-.fabricCircle {
-  width: clamp(90px, 10vw, 130px);
-  height: clamp(90px, 10vw, 130px);
+.weaveCircle {
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
   overflow: hidden;
+  flex-shrink: 0;
   position: relative;
-  border: 2px solid var(--color-amber-border);
-  transition: box-shadow var(--duration-normal) var(--ease-smooth),
-              border-color var(--duration-normal) var(--ease-smooth);
+  border: 2px solid var(--color-border);
 }
 
-.fabricCircle:hover {
-  box-shadow: 0 4px 24px var(--color-amber-glow);
-  border-color: var(--color-amber);
+.weaveTextBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
-/* ── Composition Cards Row ── */
-.compRow {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--gap-md);
-  padding-top: var(--gap-md);
-}
-
-.compCard {
-  position: relative;
-  padding: var(--card-padding);
-  padding-top: calc(var(--card-padding) + 4px);
-  background: var(--color-bg-card);
-  border-radius: var(--container-radius);
-  border: 1px solid var(--color-border-light);
-  overflow: hidden;
-  opacity: 0;
-  will-change: opacity, transform;
-  transition: transform var(--duration-normal) var(--ease-smooth),
-              box-shadow var(--duration-normal) var(--ease-smooth);
-}
-
-.compCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 28px var(--color-shadow);
-}
-
-.compAccent {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-}
-
-.compTitle {
+.weaveTitle {
   font-family: var(--font-display);
   font-size: var(--font-size-card-title);
   font-weight: 600;
   color: var(--color-text-primary);
-  margin-bottom: 12px;
 }
 
-.compTraits {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.weaveSubtitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-label);
+  font-weight: 500;
+  color: var(--color-amber);
+  letter-spacing: 0.05em;
 }
 
-.compTrait {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.weaveDesc {
   font-family: var(--font-body);
   font-size: var(--font-size-small);
   color: var(--color-text-secondary);
-  line-height: var(--line-height-normal);
+  line-height: var(--line-height-relaxed);
 }
 
-.traitDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
+/* ── Features Card ── */
+.featuresCard {
+  padding: var(--card-padding);
+  background: var(--color-bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--color-border-light);
+  opacity: 0;
+  will-change: opacity, transform;
+  transition: box-shadow var(--duration-fast) var(--ease-smooth);
+}
+
+.featuresCard:hover {
+  box-shadow: 0 4px 20px var(--color-shadow);
+}
+
+.featuresTitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  color: var(--color-amber);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.featuresList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.featureIcon {
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
 }
 
-/* ============================================
-   Responsive — Mobile
-   ============================================ */
+.featureText {
+  font-family: var(--font-display);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+/* ═════════════════════════════════════════════
+   BOTTOM-LEFT — Tagline
+   ═════════════════════════════════════════════ */
+.tagline {
+  position: absolute;
+  bottom: clamp(32px, 5vh, 60px);
+  left: var(--section-padding-x);
+  z-index: 5;
+  font-family: var(--font-display);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  color: var(--color-amber);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  max-width: 480px;
+  line-height: 1.6;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* ═════════════════════════════════════════════
+   RESPONSIVE — Mobile (≤ 768px)
+   ═════════════════════════════════════════════ */
 @media (max-width: 768px) {
-  .inner {
+  .section {
     height: auto;
     min-height: 100vh;
-    padding-bottom: 40px;
   }
 
-  .stageFlow {
+  .pinned {
+    height: auto;
+    min-height: 100vh;
+    padding: var(--section-padding-y) var(--section-padding-x);
+    display: flex;
     flex-direction: column;
-    gap: var(--gap-sm);
+    align-items: center;
+    gap: 24px;
   }
 
-  .arrow {
-    transform: rotate(90deg);
-    width: 36px;
-    margin-bottom: 0;
+  /* Remove absolute positioning on mobile */
+  .titleArea,
+  .leftColumn,
+  .rightColumn,
+  .tagline {
+    position: static;
+    transform: none;
+    max-width: 100%;
+    width: 100%;
+    opacity: 1;
   }
 
-  .compRow {
-    grid-template-columns: 1fr;
+  .boltWrap {
+    position: static;
+    transform: none;
+    height: 40vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    opacity: 1;
   }
 
-  /* Mobile: remove initial hidden state */
-  .label,
-  .title {
-    clip-path: none;
+  .boltImage {
+    height: 100%;
+    width: auto;
   }
 
+  /* Cards: full width */
+  .compositionCard,
   .stageCard,
-  .arrow,
-  .compCard {
+  .weaveCard,
+  .featuresCard {
     opacity: 1;
     transform: none;
   }
 
-  .stageSvg path,
-  .stageSvg line {
-    stroke-dashoffset: 0;
+  .stageContainerLabel {
+    opacity: 1;
+  }
+
+  /* Remove connecting lines on mobile */
+  .connectLine {
+    display: none;
+  }
+
+  .tagline {
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .headline {
+    font-size: 1.6rem;
   }
 }
 
-@media (min-width: 769px) and (max-width: 1024px) {
-  .stageFlow {
-    gap: 0;
+/* Tablet adjustments */
+@media (min-width: 769px) and (max-width: 1200px) {
+  .leftColumn {
+    max-width: 240px;
   }
 
-  .stageVisual,
-  .fabricCircle {
-    width: 90px;
-    height: 90px;
+  .rightColumn {
+    max-width: 260px;
   }
 
-  .arrow {
-    width: 32px;
+  .boltWrap {
+    height: 70vh;
+  }
+
+  .headline {
+    font-size: 2rem;
   }
 }

@@ -1,9 +1,10 @@
 /* ============================================
    S05 Medical Uniforms — Pinned Section
+   Central flowing fabric, floating product cards
    ============================================ */
 
 .section {
-  min-height: 190vh;
+  min-height: 200vh;
   position: relative;
   background: var(--color-bg-primary);
   overflow: hidden;
@@ -11,22 +12,66 @@
 
 .viewport {
   height: 100vh;
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: clamp(24px, 3vh, 40px) var(--section-padding-x);
-  gap: clamp(12px, 1.5vh, 20px);
   overflow: hidden;
 }
 
 /* ============================================
-   Header
+   Central Fabric Drape — DOMINATES the scene
    ============================================ */
 
-.header {
+.fabricDrape {
+  position: absolute;
+  top: -5%;
+  right: 10%;
+  width: clamp(400px, 50vw, 800px);
+  height: 110%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.fabricDrape img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.8) brightness(1.03);
+}
+
+.fabricDrapeOverlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 70% at 50% 50%,
+    transparent 30%,
+    rgba(250, 246, 240, 0.6) 70%,
+    rgba(250, 246, 240, 0.95) 100%
+  );
+  pointer-events: none;
+}
+
+/* ============================================
+   Header — Top-left
+   ============================================ */
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-shrink: 0;
+  position: relative;
+  z-index: var(--z-content);
+  margin-bottom: clamp(8px, 1vh, 16px);
+}
+
+.headerLeft {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  flex-shrink: 0;
 }
 
 .label {
@@ -42,7 +87,7 @@
 
 .headline {
   font-family: var(--font-display);
-  font-size: var(--font-size-section-title);
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
   font-weight: 700;
   color: var(--color-text-primary);
   letter-spacing: var(--letter-spacing-tight);
@@ -51,27 +96,54 @@
   will-change: clip-path;
 }
 
+/* Glass badges — top-right */
+.headerRight {
+  display: flex;
+  gap: clamp(6px, 0.8vw, 12px);
+  flex-shrink: 0;
+}
+
+.glassBadge {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  padding: clamp(6px, 0.6vw, 10px) clamp(10px, 1.2vw, 18px);
+  font-family: var(--font-display);
+  font-size: clamp(0.6rem, 0.75vw, 0.75rem);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: opacity;
+}
+
 /* ============================================
-   Card Grid — 2×2
+   Floating Cards — positioned around the fabric
    ============================================ */
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--gap-md);
+.cardsArea {
+  position: relative;
   flex: 1;
   min-height: 0;
+  z-index: var(--z-content);
 }
 
 .card {
-  background: var(--color-bg-card);
-  border-radius: var(--container-radius);
-  padding: clamp(16px, 1.5vw, 24px);
+  position: absolute;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 16px;
+  padding: clamp(12px, 1.2vw, 20px);
   display: flex;
   flex-direction: column;
   gap: clamp(6px, 0.6vh, 10px);
-  position: relative;
-  border: 1.5px solid transparent;
+  width: clamp(200px, 22vw, 300px);
   opacity: 0;
   will-change: opacity, transform;
   transition: box-shadow var(--duration-normal) var(--ease-out-expo),
@@ -81,19 +153,23 @@
 }
 
 .card:hover {
-  box-shadow: 0 16px 40px var(--color-shadow-hover);
+  box-shadow: 0 16px 40px var(--color-shadow-hover),
+              0 0 20px var(--color-amber-glow);
   border-color: var(--color-amber-border);
 }
 
-.card:hover .badge {
-  box-shadow: 0 0 16px var(--color-amber-glow);
+.card:hover .cardImage {
+  transform: rotate(2deg) scale(1.03);
 }
+
+/* Card positions */
+.cardPos0 { left: 0; bottom: 10%; }           /* Doctors — bottom-left */
+.cardPos1 { right: 4%; top: 0; }              /* Nurses — top-right */
+.cardPos2 { right: 0; top: 42%; }             /* Technicians — right */
+.cardPos3 { left: 2%; bottom: 55%; }          /* Pharmacists — left-middle */
 
 /* Badge */
 .badge {
-  position: absolute;
-  top: clamp(12px, 1vw, 18px);
-  left: clamp(12px, 1vw, 18px);
   width: clamp(28px, 2.2vw, 36px);
   height: clamp(28px, 2.2vw, 36px);
   background: var(--color-amber);
@@ -105,56 +181,44 @@
   font-family: var(--font-display);
   font-size: 0.72rem;
   font-weight: 700;
-  opacity: 0;
-  will-change: opacity, transform;
+  flex-shrink: 0;
   transition: box-shadow var(--duration-normal) var(--ease-smooth);
-  z-index: 2;
 }
 
-/* Card Title */
-.cardTitle {
-  font-family: var(--font-display);
-  font-size: var(--font-size-card-title);
-  font-weight: 600;
-  color: var(--color-text-primary);
-  padding-left: clamp(38px, 3vw, 50px);
-  clip-path: inset(100% 0 0 0);
-  will-change: clip-path;
+.card:hover .badge {
+  box-shadow: 0 0 16px var(--color-amber-glow);
 }
 
 /* Card Image */
 .cardImageWrap {
-  flex: 1;
-  min-height: 0;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0;
-  will-change: opacity, transform;
   overflow: hidden;
   border-radius: 12px;
 }
 
 .cardImage {
   width: 100%;
-  height: 100%;
-  max-height: 100%;
+  height: auto;
   object-fit: contain;
   transition: transform var(--duration-normal) var(--ease-out-expo);
 }
 
-.card:hover .cardImage {
-  transform: scale(1.03);
+/* Card Text */
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-card-title);
+  font-weight: 600;
+  color: var(--color-text-primary);
 }
 
-/* Card Description */
 .cardDesc {
   font-family: var(--font-body);
   font-size: var(--font-size-small);
   color: var(--color-text-secondary);
   line-height: var(--line-height-normal);
-  opacity: 0;
-  will-change: opacity;
 }
 
 /* Card Divider */
@@ -166,7 +230,7 @@
 }
 
 /* ============================================
-   Value Strip
+   Value Strip — bottom
    ============================================ */
 
 .valueStrip {
@@ -174,8 +238,10 @@
   align-items: center;
   justify-content: center;
   gap: clamp(24px, 4vw, 56px);
-  padding: clamp(12px, 1.5vh, 20px) 0;
+  padding: clamp(10px, 1.2vh, 16px) 0;
   flex-shrink: 0;
+  position: relative;
+  z-index: var(--z-content);
   opacity: 0;
   will-change: opacity, transform;
 }
@@ -211,29 +277,97 @@
 }
 
 /* ============================================
+   Footer
+   ============================================ */
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(6px, 0.8vh, 12px) 0;
+  flex-shrink: 0;
+  position: relative;
+  z-index: var(--z-content);
+  opacity: 0;
+  will-change: opacity;
+}
+
+.footerText {
+  font-family: var(--font-mono);
+  font-size: clamp(0.6rem, 0.7vw, 0.72rem);
+  color: var(--color-text-muted);
+  letter-spacing: 0.08em;
+}
+
+/* ============================================
    Responsive
    ============================================ */
 
+@media (max-width: 1200px) {
+  .card {
+    width: clamp(180px, 20vw, 250px);
+  }
+
+  .cardPos0 { left: 0; bottom: 5%; }
+  .cardPos1 { right: 2%; top: 2%; }
+  .cardPos2 { right: 0; top: 40%; }
+  .cardPos3 { left: 0; bottom: 48%; }
+}
+
 @media (max-width: 1024px) {
-  .grid {
+  .fabricDrape {
+    opacity: 0.12 !important;
+    right: 5%;
+    width: clamp(300px, 40vw, 500px);
+  }
+
+  .cardsArea {
+    display: grid;
     grid-template-columns: repeat(2, 1fr);
+    gap: var(--gap-md);
+    padding: var(--gap-sm) 0;
+  }
+
+  .card {
+    position: static;
+    width: 100%;
+    opacity: 1;
   }
 }
 
 @media (max-width: 768px) {
   .viewport {
     padding: 20px var(--section-padding-x);
-    gap: 10px;
   }
 
-  .grid {
+  .fabricDrape {
+    display: none;
+  }
+
+  .headerRow {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .headerRight {
+    flex-wrap: wrap;
+  }
+
+  .cardsArea {
+    display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: var(--gap-sm);
+    padding: var(--gap-sm) 0;
   }
 
   .card {
-    padding: 12px;
+    position: static;
+    width: 100%;
+    padding: 10px;
     border-radius: 14px;
+    background: var(--color-bg-card);
+    backdrop-filter: none;
+    border: 1.5px solid transparent;
   }
 
   .badge {
@@ -244,7 +378,6 @@
   }
 
   .cardTitle {
-    padding-left: 34px;
     font-size: clamp(0.85rem, 3.5vw, 1rem);
   }
 
@@ -260,6 +393,13 @@
 
   .card:hover {
     transform: none;
+    box-shadow: none;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
   }
 }
 
@@ -269,17 +409,16 @@
 
 @media (prefers-reduced-motion: reduce) {
   .label,
-  .headline,
-  .cardTitle {
+  .headline {
     clip-path: none !important;
   }
 
   .card,
-  .badge,
-  .cardImageWrap,
-  .cardDesc,
+  .glassBadge,
+  .fabricDrape,
   .valueStrip,
-  .valueItem {
+  .valueItem,
+  .footer {
     opacity: 1 !important;
   }
 

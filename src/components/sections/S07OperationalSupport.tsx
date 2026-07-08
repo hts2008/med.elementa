@@ -6,118 +6,212 @@ import { gsap, ScrollTrigger } from '@/lib/gsap-config';
 import { useCursorContext } from '@/lib/cursor-context';
 import styles from './S07OperationalSupport.module.css';
 
-const PRODUCTS = [
+/* ============================================
+   CONSTANTS
+   ============================================ */
+
+const OPERATIONAL_PRODUCTS = [
+  { id: '01', name: 'Light Wipe Towel', image: '/assets/towel-light.png' },
+  { id: '02', name: 'Cover Towel', image: '/assets/towel-cover.png' },
+  { id: '03', name: 'Multi-purpose Towel', image: '/assets/towel-multipurpose.png' },
+  { id: '04', name: 'Linen Bag', image: '/assets/linen-bag.png' },
+  { id: '05', name: 'Laundry Bag', image: '/assets/laundry-bag.png' },
+  { id: '06', name: 'Equipment Cover', image: '/assets/equipment-cover.png' },
+  { id: '07', name: 'Trolley Cover', image: '/assets/trolley-cover.png' },
+  { id: '08', name: 'Bedside Curtain', image: '/assets/bedside-curtain.png' },
+] as const;
+
+const QUALITY_STEPS = [
   {
-    name: 'Light Wipe Towel',
-    image: '/assets/towel-light.png',
-    icon: (
-      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="6" y="8" width="20" height="16" rx="2" />
-        <line x1="10" y1="14" x2="22" y2="14" />
-        <line x1="10" y1="18" x2="18" y2="18" />
-      </svg>
-    ),
+    id: '01',
+    title: 'Raw Material Selection',
+    description: 'Sourcing and verifying fiber quality before production.',
   },
   {
-    name: 'Cover Towel',
-    image: '/assets/towel-cover.png',
-    icon: (
-      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M6 10h20v14H6z" />
-        <path d="M6 10c0-2 4-4 10-4s10 2 10 4" />
-      </svg>
-    ),
+    id: '02',
+    title: 'Weave & Finish Control',
+    description: 'Precision weaving and surface finishing for consistency.',
   },
   {
-    name: 'Multi-purpose Towel',
-    image: '/assets/towel-multipurpose.png',
-    icon: (
-      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="4" y="8" width="24" height="16" rx="3" />
-        <path d="M4 16h24" />
-        <circle cx="16" cy="12" r="2" />
-        <circle cx="16" cy="20" r="2" />
-      </svg>
-    ),
+    id: '03',
+    title: 'Performance Testing',
+    description: 'Validating durability, absorbency, and dimensional stability.',
   },
   {
-    name: 'Linen Bag',
-    image: '/assets/linen-bag.png',
-    icon: (
-      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M8 12v14a2 2 0 002 2h12a2 2 0 002-2V12" />
-        <path d="M6 12h20" />
-        <path d="M12 12V8a4 4 0 018 0v4" />
-      </svg>
-    ),
+    id: '04',
+    title: 'Consistency Assurance',
+    description: 'Batch-to-batch monitoring to ensure uniform output.',
   },
   {
-    name: 'Laundry Bag',
-    image: '/assets/laundry-bag.png',
-    icon: (
-      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M8 10v16a2 2 0 002 2h12a2 2 0 002-2V10" />
-        <path d="M6 10h20" />
-        <path d="M12 10V6h8v4" />
-        <circle cx="16" cy="20" r="3" />
-      </svg>
-    ),
-  },
-  {
-    name: 'Equipment Cover',
-    image: '/assets/equipment-cover.png',
-    icon: (
-      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M6 26h20" />
-        <path d="M8 26V14a8 8 0 0116 0v12" />
-        <line x1="16" y1="14" x2="16" y2="22" />
-        <line x1="12" y1="18" x2="20" y2="18" />
-      </svg>
-    ),
-  },
-  {
-    name: 'Trolley Cover',
-    image: '/assets/trolley-cover.png',
-    icon: (
-      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="6" y="8" width="20" height="14" rx="2" />
-        <line x1="6" y1="15" x2="26" y2="15" />
-        <circle cx="10" cy="26" r="2" />
-        <circle cx="22" cy="26" r="2" />
-        <line x1="10" y1="22" x2="10" y2="24" />
-        <line x1="22" y1="22" x2="22" y2="24" />
-      </svg>
-    ),
-  },
-  {
-    name: 'Bedside Curtain',
-    image: '/assets/bedside-curtain.png',
-    icon: (
-      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <line x1="4" y1="6" x2="28" y2="6" />
-        <path d="M8 6v20" />
-        <path d="M14 6v20" />
-        <path d="M20 6v20" />
-        <path d="M26 6v20" />
-        <path d="M8 16c2-2 4-2 6 0" />
-        <path d="M20 16c2-2 4-2 6 0" />
-      </svg>
-    ),
+    id: '05',
+    title: 'Reliable Delivery',
+    description: 'Packaging and logistics tailored for healthcare supply chains.',
   },
 ] as const;
 
-const CHECKLIST_ITEMS = [
-  'Supports linen sorting and circulation',
-  'Easy to standardize across the system',
-  'Can be customized for intended use',
-  'Expands the range from a unified material platform',
+const PARTNERSHIP_STEPS = [
+  {
+    id: '01',
+    title: 'Understand Your Needs',
+    description: 'Define product groups, usage context, and operational requirements.',
+  },
+  {
+    id: '02',
+    title: 'Recommend Solutions',
+    description: 'Select fabric variant and propose product specifications.',
+  },
+  {
+    id: '03',
+    title: 'Sample & Validate',
+    description: 'Develop samples, review fit, color, and functional details.',
+  },
+  {
+    id: '04',
+    title: 'Deliver & Support',
+    description: 'Produce controlled batches, collect feedback, refine standards.',
+  },
+  {
+    id: '05',
+    title: 'Grow Together',
+    description: 'Scale supply, optimize reorder, and evolve specifications.',
+  },
 ] as const;
+
+/* ============================================
+   QUALITY ICONS (inline SVG)
+   ============================================ */
+
+function RawMaterialIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 2L2 7l10 5 10-5-10-5z" />
+      <path d="M2 17l10 5 10-5" />
+      <path d="M2 12l10 5 10-5" />
+    </svg>
+  );
+}
+
+function WeaveIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="3" width="7" height="7" />
+      <rect x="14" y="3" width="7" height="7" />
+      <rect x="14" y="14" width="7" height="7" />
+      <rect x="3" y="14" width="7" height="7" />
+    </svg>
+  );
+}
+
+function TestingIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9 3h6v6l4 8H5l4-8V3z" />
+      <line x1="9" y1="3" x2="15" y2="3" />
+    </svg>
+  );
+}
+
+function ConsistencyIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <polyline points="8,12 11,15 16,9" />
+    </svg>
+  );
+}
+
+function DeliveryIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="1" y="6" width="15" height="12" rx="1" />
+      <path d="M16 10h4l3 3v5h-7V10z" />
+      <circle cx="5.5" cy="19.5" r="1.5" />
+      <circle cx="18.5" cy="19.5" r="1.5" />
+    </svg>
+  );
+}
+
+const QUALITY_ICONS: React.FC[] = [
+  RawMaterialIcon,
+  WeaveIcon,
+  TestingIcon,
+  ConsistencyIcon,
+  DeliveryIcon,
+];
+
+/* ============================================
+   PARTNERSHIP ICONS
+   ============================================ */
+
+function NeedsIcon() {
+  return (
+    <svg viewBox="0 0 22 22" fill="none" className={styles.stepIcon}>
+      <circle cx="11" cy="11" r="9" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M11 7v4l3 2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function SolutionIcon() {
+  return (
+    <svg viewBox="0 0 22 22" fill="none" className={styles.stepIcon}>
+      <path d="M11 2a7 7 0 014 12.7V17a1 1 0 01-1 1H8a1 1 0 01-1-1v-2.3A7 7 0 0111 2z" stroke="currentColor" strokeWidth="1.3" />
+      <line x1="8" y1="20" x2="14" y2="20" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function SampleIcon() {
+  return (
+    <svg viewBox="0 0 22 22" fill="none" className={styles.stepIcon}>
+      <rect x="3" y="3" width="16" height="16" rx="2" stroke="currentColor" strokeWidth="1.3" />
+      <line x1="3" y1="9" x2="19" y2="9" stroke="currentColor" strokeWidth="1.3" />
+      <line x1="9" y1="3" x2="9" y2="19" stroke="currentColor" strokeWidth="1.3" />
+    </svg>
+  );
+}
+
+function DeliverIcon() {
+  return (
+    <svg viewBox="0 0 22 22" fill="none" className={styles.stepIcon}>
+      <path d="M3 11h16M14 6l5 5-5 5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function GrowIcon() {
+  return (
+    <svg viewBox="0 0 22 22" fill="none" className={styles.stepIcon}>
+      <path d="M11 18V8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M11 8c0-3 3-5 6-5-1 3-3 5-6 5z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+      <path d="M11 12c0-3-3-5-6-5 1 3 3 5 6 5z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+const PARTNERSHIP_ICONS: React.FC[] = [
+  NeedsIcon,
+  SolutionIcon,
+  SampleIcon,
+  DeliverIcon,
+  GrowIcon,
+];
+
+/* ============================================
+   CARD POSITION MAP
+   ============================================ */
+
+const CARD_POSITIONS = [
+  styles.card01, styles.card02, styles.card03, styles.card04,
+  styles.card05, styles.card06, styles.card07, styles.card08,
+] as const;
+
+/* ============================================
+   COMPONENT
+   ============================================ */
 
 export default function S07OperationalSupport() {
   const sectionRef = useRef<HTMLElement>(null);
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
-  const checkIconsRef = useRef<(HTMLDivElement | null)[]>([]);
-
   const { setCursor, resetCursor } = useCursorContext();
 
   const handleCardEnter = useCallback(() => {
@@ -138,153 +232,254 @@ export default function S07OperationalSupport() {
           trigger: section,
           start: 'top top',
           end: 'bottom top',
-          scrub: 1,
           pin: true,
+          scrub: 1,
         },
       });
 
-      // 0–8%: Label + title mask reveal
+      /* --- 0.00–0.12: Fabric image appears --- */
+      tl.fromTo(
+        `.${styles.fabricWrap}`,
+        { opacity: 0, scale: 0.85, rotate: -5 },
+        { opacity: 1, scale: 1, rotate: 0, duration: 0.12, ease: 'power2.out' },
+        0
+      );
+
+      /* --- 0.12–0.22: Title + headline --- */
       tl.fromTo(
         `.${styles.label}`,
-        { clipPath: 'inset(100% 0 0 0)' },
-        { clipPath: 'inset(0% 0 0 0)', duration: 0.06, ease: 'power2.out' },
-        0
-      ).fromTo(
-        `.${styles.title}`,
-        { clipPath: 'inset(100% 0 0 0)' },
-        { clipPath: 'inset(0% 0 0 0)', duration: 0.08, ease: 'power2.out' },
-        0.02
+        { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
+        { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.04 },
+        0.12
       );
 
-      // 10–35%: Row 1 cards (0-3) wave stagger
-      const row1 = cardsRef.current.slice(0, 4).filter(Boolean);
-      row1.forEach((card, i) => {
-        tl.fromTo(
-          card!,
-          { opacity: 0, y: 50, scale: 0.95 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.08, ease: 'power2.out' },
-          0.10 + i * 0.04
-        );
-      });
-
-      // 35–55%: Row 2 cards (4-7) wave stagger
-      const row2 = cardsRef.current.slice(4, 8).filter(Boolean);
-      row2.forEach((card, i) => {
-        tl.fromTo(
-          card!,
-          { opacity: 0, y: 50, scale: 0.95 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.08, ease: 'power2.out' },
-          0.35 + i * 0.04
-        );
-      });
-
-      // 50–65%: Cards parallax (subtle drift up)
-      const allCards = cardsRef.current.filter(Boolean);
-      allCards.forEach((card, i) => {
-        tl.to(
-          card!,
-          { y: -(8 + (i % 4) * 3), duration: 0.2, ease: 'none' },
-          0.50
-        );
-      });
-
-      // 65–78%: Value container rises
       tl.fromTo(
-        `.${styles.valueContainer}`,
-        { opacity: 0, y: 60 },
-        { opacity: 1, y: 0, duration: 0.12, ease: 'power2.out' },
-        0.65
+        `.${styles.headline}`,
+        { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
+        { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.05 },
+        0.14
       );
 
-      // 78–95%: Checklist items draw one by one
-      const checkItems = section.querySelectorAll(`.${styles.checkItem}`);
-      checkItems.forEach((item, i) => {
-        tl.fromTo(
-          item,
-          { opacity: 0, x: -20 },
-          { opacity: 1, x: 0, duration: 0.06, ease: 'power2.out' },
-          0.78 + i * 0.04
-        );
-      });
+      tl.fromTo(
+        `.${styles.bodyText}`,
+        { opacity: 0, y: 15 },
+        { opacity: 1, y: 0, duration: 0.04 },
+        0.17
+      );
 
-      // Checklist icon stroke draw
-      const icons = checkIconsRef.current.filter(Boolean);
-      icons.forEach((icon, i) => {
-        tl.call(
-          () => { icon?.classList.add(styles.drawn); },
-          [],
-          0.80 + i * 0.04
-        );
-      });
+      tl.fromTo(
+        `.${styles.badges}`,
+        { opacity: 0, x: 20 },
+        { opacity: 1, x: 0, duration: 0.05 },
+        0.16
+      );
 
+      /* --- 0.22–0.50: Product cards stagger in waves --- */
+      const productCards = section.querySelectorAll(`.${styles.productCard}`);
+      tl.fromTo(
+        productCards,
+        { opacity: 0, y: 40, scale: 0.9 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.04, stagger: 0.035, ease: 'power2.out' },
+        0.22
+      );
+
+      /* --- 0.50–0.60: Fade out products + fabric, reveal Quality --- */
+      tl.to(
+        `.${styles.productsLayer}`,
+        { opacity: 0, duration: 0.06 },
+        0.50
+      );
+
+      tl.to(
+        `.${styles.fabricWrap}`,
+        { opacity: 0, scale: 0.9, duration: 0.06 },
+        0.50
+      );
+
+      tl.to(
+        `.${styles.header}`,
+        { opacity: 0, y: -20, duration: 0.04 },
+        0.50
+      );
+
+      tl.to(
+        `.${styles.badges}`,
+        { opacity: 0, duration: 0.04 },
+        0.50
+      );
+
+      /* Show subsections layer */
+      tl.to(
+        `.${styles.subsectionsLayer}`,
+        { opacity: 1, duration: 0.06 },
+        0.52
+      );
+
+      /* --- 0.56–0.60: Quality section label + title --- */
+      tl.fromTo(
+        `.${styles.qualitySectionLabel}`,
+        { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
+        { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.04 },
+        0.56
+      );
+
+      tl.fromTo(
+        `.${styles.qualitySectionTitle}`,
+        { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
+        { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.05 },
+        0.58
+      );
+
+      /* --- 0.60–0.70: Quality timeline nodes light up --- */
+      const qualityNodes = section.querySelectorAll(`.${styles.qualityNode}`);
+      tl.fromTo(
+        qualityNodes,
+        { opacity: 0, y: 25, scale: 0.92 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.03, stagger: 0.02 },
+        0.60
+      );
+
+      /* --- 0.70–0.80: Partnership Model appears --- */
+      tl.fromTo(
+        `.${styles.qualitySection}`,
+        { y: 0 },
+        { y: -40, duration: 0.06 },
+        0.70
+      );
+
+      tl.fromTo(
+        `.${styles.partnershipSectionLabel}`,
+        { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
+        { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.04 },
+        0.72
+      );
+
+      tl.fromTo(
+        `.${styles.partnershipSectionTitle}`,
+        { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
+        { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.05 },
+        0.74
+      );
+
+      /* --- 0.80–0.90: Partnership steps stagger --- */
+      const partnershipSteps = section.querySelectorAll(`.${styles.partnershipStep}`);
+      tl.fromTo(
+        partnershipSteps,
+        { opacity: 0, y: 25, scale: 0.92 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.03, stagger: 0.02 },
+        0.80
+      );
+
+      /* --- 0.90–1.0: Hold / settle --- */
+      tl.to({}, { duration: 0.1 }, 0.90);
     }, section);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      id="scene-07-operations"
-      className={styles.section}
-      aria-label="Operational Support"
-    >
+    <section ref={sectionRef} className={styles.section} id="scene-07-operations">
       <div className={styles.viewport}>
         {/* Header */}
         <div className={styles.header}>
-          <p className={styles.label}>Application 03</p>
-          <h2 className={styles.title}>Operational Support</h2>
+          <span className={styles.label}>APPLICATION 06</span>
+          <h2 className={styles.headline}>
+            Operational Support<br />with Confidence
+          </h2>
+          <p className={styles.bodyText}>
+            From daily wipe towels to equipment covers and bedside curtains — Plain 11092 supports the full operational textile ecosystem of modern hospitals.
+          </p>
         </div>
 
-        {/* Product Grid 4×2 */}
-        <div className={styles.grid}>
-          {PRODUCTS.map((product, index) => (
+        {/* Badges */}
+        <div className={styles.badges}>
+          <span className={styles.badge}>Material Science</span>
+          <span className={styles.badge}>For Sustainable Health</span>
+        </div>
+
+        {/* Central Fabric Image */}
+        <div className={styles.fabricWrap}>
+          <Image
+            src="/assets/fabric-drape-flowing.png"
+            alt="Flowing fabric drape"
+            width={600}
+            height={750}
+            quality={90}
+            priority
+            className={styles.fabricImage}
+          />
+        </div>
+
+        {/* 8 Floating Product Cards */}
+        <div className={styles.productsLayer}>
+          {OPERATIONAL_PRODUCTS.map((product, i) => (
             <div
-              key={product.name}
-              ref={(el) => { cardsRef.current[index] = el; }}
-              className={styles.card}
+              key={product.id}
+              className={`${styles.productCard} ${CARD_POSITIONS[i]}`}
               onMouseEnter={handleCardEnter}
               onMouseLeave={handleCardLeave}
             >
-              <div className={styles.cardImageWrap}>
+              <span className={styles.cardNumber}>{product.id}</span>
+              <div className={styles.productImageWrap}>
                 <Image
                   src={product.image}
                   alt={product.name}
-                  width={280}
-                  height={200}
-                  className={styles.cardImage}
-                  sizes="(max-width: 768px) 50vw, 25vw"
+                  width={120}
+                  height={140}
+                  quality={85}
+                  className={styles.productImage}
                 />
               </div>
-              <div className={styles.cardBody}>
-                <div className={styles.cardIcon}>
-                  {product.icon}
-                </div>
-                <h3 className={styles.cardName}>{product.name}</h3>
-              </div>
+              <span className={styles.productName}>{product.name}</span>
             </div>
           ))}
         </div>
 
-        {/* Operational Value */}
-        <div className={styles.valueContainer}>
-          <p className={styles.valueLabel}>Operational Value</p>
-          <ul className={styles.checklist}>
-            {CHECKLIST_ITEMS.map((item, index) => (
-              <li key={item} className={styles.checkItem}>
-                <div
-                  ref={(el) => { checkIconsRef.current[index] = el; }}
-                  className={styles.checkIcon}
-                >
-                  <svg viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="8 12 11 15 16 9" />
-                  </svg>
-                </div>
-                <span className={styles.checkText}>{item}</span>
-              </li>
-            ))}
-          </ul>
+        {/* Quality Framework + Partnership Model (hidden initially) */}
+        <div className={styles.subsectionsLayer}>
+          {/* Quality Framework */}
+          <div className={styles.qualitySection}>
+            <span className={styles.qualitySectionLabel}>Quality Framework</span>
+            <h3 className={styles.qualitySectionTitle}>
+              Built on Verified Standards
+            </h3>
+            <div className={styles.qualityTimeline}>
+              {QUALITY_STEPS.map((step, i) => {
+                const IconComp = QUALITY_ICONS[i];
+                return (
+                  <div key={step.id} className={styles.qualityNode}>
+                    <div className={styles.qualityNodeIcon}>
+                      <IconComp />
+                    </div>
+                    <span className={styles.qualityNodeTitle}>{step.title}</span>
+                    <span className={styles.qualityNodeDesc}>{step.description}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Partnership Model */}
+          <div className={styles.partnershipSection}>
+            <span className={styles.partnershipSectionLabel}>Partnership Model</span>
+            <h3 className={styles.partnershipSectionTitle}>
+              Working Together, Step by Step
+            </h3>
+            <div className={styles.partnershipTimeline}>
+              {PARTNERSHIP_STEPS.map((step, i) => {
+                const IconComp = PARTNERSHIP_ICONS[i];
+                return (
+                  <div key={step.id} className={styles.partnershipStep}>
+                    <div className={styles.stepNumber}>
+                      <IconComp />
+                    </div>
+                    <span className={styles.stepTitle}>{step.title}</span>
+                    <span className={styles.stepDesc}>{step.description}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -1,30 +1,67 @@
 /* ============================================
    S02 Material Overview — ELEMENTA MED Plain 11092
+   Two-column layout with decorative fabric bg
    ============================================ */
 
 .section {
-  min-height: 160vh;
+  min-height: 180vh;
   position: relative;
   background: var(--color-bg-primary);
   overflow: hidden;
 }
 
-/* ── Inner: fills viewport when pinned ── */
+/* ── Pinned inner: fills viewport ── */
 .inner {
   width: 100%;
   height: 100vh;
   display: flex;
-  flex-direction: column;
-  padding: var(--section-padding-y) var(--section-padding-x);
+  align-items: stretch;
+  position: relative;
   overflow: hidden;
 }
 
-/* ── Header ── */
-.header {
-  margin-bottom: var(--gap-lg);
-  max-width: 600px;
+/* ── Decorative background fabric ── */
+.decorativeBg {
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: 65%;
+  height: 120%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity, transform;
 }
 
+.decorativeBg img {
+  object-fit: cover;
+  filter: saturate(0.7) brightness(1.05);
+}
+
+/* ── Left column (~55%) ── */
+.leftCol {
+  width: 55%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--section-padding-y) var(--gap-xl) var(--section-padding-y) var(--section-padding-x);
+  position: relative;
+  z-index: var(--z-content);
+}
+
+/* ── Right column (~40%) ── */
+.rightCol {
+  width: 45%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--gap-md);
+  padding: var(--section-padding-y) var(--section-padding-x) var(--section-padding-y) 0;
+  position: relative;
+  z-index: var(--z-content);
+}
+
+/* ── Label ── */
 .label {
   font-family: var(--font-display);
   font-size: var(--font-size-label);
@@ -33,90 +70,75 @@
   letter-spacing: var(--letter-spacing-label);
   text-transform: uppercase;
   margin-bottom: var(--gap-sm);
-  clip-path: inset(100% 0 0 0);
-  will-change: clip-path;
+  opacity: 0;
+  will-change: opacity, transform;
 }
 
+/* ── Headline ── */
 .headline {
   font-family: var(--font-display);
   font-size: var(--font-size-section-title);
   font-weight: 700;
-  color: var(--color-amber);
+  color: var(--color-text-primary);
   letter-spacing: var(--letter-spacing-tight);
   line-height: var(--line-height-tight);
   margin-bottom: var(--gap-sm);
-  clip-path: inset(100% 0 0 0);
-  will-change: clip-path;
+  opacity: 0;
+  will-change: opacity, transform;
 }
 
+/* ── Subtitle ── */
 .subtitle {
   font-family: var(--font-body);
   font-size: var(--font-size-body);
   color: var(--color-text-secondary);
   line-height: var(--line-height-relaxed);
+  max-width: 440px;
+  margin-bottom: var(--gap-lg);
   opacity: 0;
   will-change: opacity, transform;
 }
 
-/* ── Content Grid ── */
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--gap-lg);
-  flex: 1;
-  min-height: 0;
-  align-items: start;
-}
-
-/* ── Left column ── */
-.leftCol {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-md);
-}
-
-/* ── Spec table ── */
+/* ============================================
+   Spec Table — warm beige cards
+   ============================================ */
 .specTable {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--container-radius);
-  overflow: hidden;
-  background: var(--color-bg-card);
-  opacity: 0;
-  will-change: opacity;
+  gap: 8px;
 }
 
 .specRow {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 12px var(--gap-md);
-  border-bottom: 1px solid var(--color-border-light);
-  transition: background var(--duration-fast) var(--ease-smooth);
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--color-bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--color-border-light);
+  transition: background var(--duration-fast) var(--ease-smooth),
+              box-shadow var(--duration-fast) var(--ease-smooth);
   opacity: 0;
   will-change: opacity, transform;
 }
 
-.specRow:last-child {
-  border-bottom: none;
-}
-
 .specRow:hover {
   background: var(--color-bg-card-hover);
+  box-shadow: 0 2px 12px var(--color-shadow);
+}
+
+.specIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--color-amber);
 }
 
 .specLabel {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   font-family: var(--font-body);
   font-size: var(--font-size-small);
   color: var(--color-text-secondary);
-}
-
-.specDot {
-  flex-shrink: 0;
+  flex: 1;
 }
 
 .specValue {
@@ -125,70 +147,21 @@
   font-weight: 600;
   color: var(--color-text-primary);
   text-align: right;
+  margin-left: auto;
 }
 
-/* ── Applications Card ── */
-.appCard {
-  padding: var(--card-padding);
-  background: var(--color-bg-card);
-  border-radius: var(--container-radius);
-  border: 1px solid var(--color-border-light);
-  opacity: 0;
-  will-change: opacity, transform;
-}
+/* ============================================
+   Right Column Cards
+   ============================================ */
 
-.cardLabel {
-  font-family: var(--font-display);
-  font-size: var(--font-size-label);
-  font-weight: 600;
-  color: var(--color-amber);
-  letter-spacing: var(--letter-spacing-label);
-  text-transform: uppercase;
-  display: block;
-  margin-bottom: 8px;
-}
-
-.cardDesc {
-  font-family: var(--font-body);
-  font-size: var(--font-size-small);
-  color: var(--color-text-secondary);
-  line-height: var(--line-height-relaxed);
-  margin-bottom: 12px;
-}
-
-.tagRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.tag {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--color-amber-dark);
-  background: var(--color-amber-glow);
-  border: 1px solid var(--color-amber-border);
-  padding: 4px 12px;
-  border-radius: 100px;
-  white-space: nowrap;
-}
-
-/* ── Right column ── */
-.rightCol {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-md);
-}
-
-/* ── Fabric Card ── */
+/* ── Fabric Detail Card ── */
 .fabricCard {
   position: relative;
   border-radius: var(--container-radius);
   overflow: hidden;
   background: var(--color-bg-card);
-  flex: 1;
-  min-height: 280px;
+  border: 1px solid var(--color-border-light);
+  min-height: 240px;
   opacity: 0;
   will-change: opacity, transform;
   transition: box-shadow var(--duration-normal) var(--ease-smooth);
@@ -199,112 +172,171 @@
 }
 
 .fabricImageWrap {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
 }
 
 .fabricCaption {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 12px var(--gap-md);
-  background: linear-gradient(transparent, rgba(250, 246, 240, 0.95));
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-display);
-  font-size: var(--font-size-small);
-  font-weight: 500;
-  color: var(--color-text-primary);
-}
-
-.captionDivider {
-  color: var(--color-amber);
-}
-
-/* ── Weave Badge Card ── */
-.weaveCard {
-  display: flex;
-  align-items: center;
-  gap: var(--gap-md);
-  padding: var(--card-padding);
-  background: var(--color-bg-card);
-  border-radius: var(--container-radius);
-  border: 1px solid var(--color-border-light);
-  opacity: 0;
-  will-change: opacity, transform;
-}
-
-.weaveIconWrap {
-  width: 52px;
-  height: 52px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-bg-primary);
-  border-radius: 50%;
-  border: 1px solid var(--color-border);
-  padding: 8px;
-}
-
-.weaveSvg {
-  width: 100%;
-  height: 100%;
-}
-
-.weaveInfo {
+  padding: 16px 20px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
-.weaveTitle {
+.fabricTitle {
   font-family: var(--font-display);
   font-size: var(--font-size-card-title);
   font-weight: 600;
   color: var(--color-text-primary);
 }
 
-.weaveDesc {
+.fabricDesc {
   font-family: var(--font-body);
   font-size: var(--font-size-small);
-  color: var(--color-text-muted);
-  line-height: var(--line-height-normal);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ── Applications Card ── */
+.appCard {
+  padding: var(--card-padding);
+  background: var(--color-bg-card);
+  border-radius: var(--container-radius);
+  border: 1px solid var(--color-border-light);
+  opacity: 0;
+  will-change: opacity, transform;
+  transition: box-shadow var(--duration-normal) var(--ease-smooth);
+}
+
+.appCard:hover {
+  box-shadow: 0 4px 20px var(--color-shadow);
+}
+
+.cardLabel {
+  font-family: var(--font-display);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  color: var(--color-amber);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.appList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.appItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+}
+
+.appDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-amber);
+  flex-shrink: 0;
+}
+
+/* ── Weave Badge (pill) ── */
+.weaveBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  background: var(--color-bg-card);
+  border-radius: 100px;
+  border: 1px solid var(--color-border);
+  align-self: flex-start;
+  opacity: 0;
+  will-change: opacity, transform;
+  transition: box-shadow var(--duration-normal) var(--ease-smooth);
+}
+
+.weaveBadge:hover {
+  box-shadow: 0 4px 16px var(--color-amber-glow);
+}
+
+.weaveBadgeIcon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--color-amber);
+}
+
+.weaveBadgeText {
+  font-family: var(--font-display);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  color: var(--color-text-primary);
 }
 
 /* ============================================
-   Responsive — Mobile
+   Responsive — Mobile ≤768px
    ============================================ */
 @media (max-width: 768px) {
-  .inner {
-    height: auto;
-    min-height: 100vh;
-    padding-bottom: 40px;
+  .section {
+    min-height: auto;
   }
 
-  .grid {
-    grid-template-columns: 1fr;
+  .inner {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  /* Hide decorative bg on mobile */
+  .decorativeBg {
+    display: none;
+  }
+
+  .leftCol {
+    width: 100%;
+    padding: var(--section-padding-y) var(--section-padding-x) var(--gap-lg) var(--section-padding-x);
+  }
+
+  .rightCol {
+    width: 100%;
+    padding: 0 var(--section-padding-x) var(--section-padding-y) var(--section-padding-x);
+  }
+
+  .subtitle {
+    max-width: 100%;
   }
 
   .fabricCard {
-    min-height: 220px;
+    min-height: 200px;
   }
 
-  /* Remove scroll-dependent initial states on mobile */
+  .weaveBadge {
+    align-self: stretch;
+    justify-content: center;
+  }
+
+  /* Reset scroll animation states for mobile */
   .label,
-  .headline {
-    clip-path: none;
-  }
-
+  .headline,
   .subtitle,
-  .specTable,
   .specRow,
   .fabricCard,
   .appCard,
-  .weaveCard {
+  .weaveBadge {
     opacity: 1;
     transform: none;
+  }
+
+  .decorativeBg {
+    opacity: 0 !important;
   }
 }

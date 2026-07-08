@@ -7,7 +7,8 @@ import { useCursorContext } from '@/lib/cursor-context';
 import { BRAND } from '@/lib/constants';
 import styles from './S01Hero.module.css';
 
-/* ── Plain Weave 4×4 SVG ── */
+/* ── Inline SVG Icons ── */
+
 function PlainWeaveSVG({ className }: { className?: string }) {
   return (
     <svg
@@ -31,101 +32,226 @@ function PlainWeaveSVG({ className }: { className?: string }) {
   );
 }
 
-const WEAVE_KEYWORDS = ['Balanced', 'Durable', 'Breathable', 'Easy care'] as const;
+function MedicalCrossIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" y1="7" x2="12" y2="17" />
+      <line x1="7" y1="12" x2="17" y2="12" />
+    </svg>
+  );
+}
 
+function LeafIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 22C12 22 4 16 4 10C4 6 7 3 12 2C17 3 20 6 20 10C20 16 12 22 12 22Z" />
+      <path d="M12 22V10" />
+      <path d="M8 14C9.5 12.5 10.5 11.5 12 10" />
+    </svg>
+  );
+}
+
+function FabricStackIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="14" width="18" height="4" rx="1" />
+      <rect x="5" y="9" width="14" height="4" rx="1" />
+      <rect x="7" y="4" width="10" height="4" rx="1" />
+    </svg>
+  );
+}
+
+function WeaveGridIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {/* Vertical lines */}
+      <line x1="6" y1="3" x2="6" y2="21" />
+      <line x1="12" y1="3" x2="12" y2="21" />
+      <line x1="18" y1="3" x2="18" y2="21" />
+      {/* Horizontal lines */}
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  );
+}
+
+/* ── Glass card data ── */
+const GLASS_CARDS = [
+  {
+    id: 'material-science',
+    title: 'Material Science',
+    subtitle: 'Engineered fiber blend',
+    Icon: MedicalCrossIcon,
+    posClass: 'cardMaterialScience',
+  },
+  {
+    id: 'sustainable',
+    title: 'Sustainable Health',
+    subtitle: 'Responsible textile production',
+    Icon: LeafIcon,
+    posClass: 'cardSustainable',
+  },
+  {
+    id: 'hospital',
+    title: 'Hospital Textiles',
+    subtitle: 'Multi-product platform',
+    Icon: FabricStackIcon,
+    posClass: 'cardHospital',
+  },
+  {
+    id: 'weave-structure',
+    title: 'Plain Weave Structure',
+    subtitle: '1/1 balanced interlace',
+    Icon: WeaveGridIcon,
+    posClass: 'cardWeaveStructure',
+  },
+] as const;
+
+const WEAVE_KEYWORDS = ['1/1 Woven', '110×92', '150cm'] as const;
+
+/* ============================================
+   S01Hero Component
+   ============================================ */
 export default function S01Hero() {
   const sectionRef = useRef<HTMLElement>(null);
-  const fabricRef = useRef<HTMLDivElement>(null);
+  const pinnedRef = useRef<HTMLDivElement>(null);
+  const fabricWrapRef = useRef<HTMLDivElement>(null);
+  const logoRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLParagraphElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const bodyRef = useRef<HTMLParagraphElement>(null);
   const weaveModuleRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const { setCursor, resetCursor } = useCursorContext();
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 1,
-          pin: true,
-          anticipatePin: 1,
-        },
-      });
+    const section = sectionRef.current;
+    const pinned = pinnedRef.current;
+    if (!section || !pinned) return;
 
-      /* 0.00 — Fabric image scales down gently */
-      tl.fromTo(
-        `.${styles.fabricImage}`,
-        { scale: 1.12 },
-        { scale: 1.0, duration: 0.95, ease: 'none' },
-        0
-      );
+    // Skip GSAP animations on mobile
+    const mm = gsap.matchMedia();
 
-      /* 0.10 — Logo fades in */
-      tl.fromTo(
-        `.${styles.logo}`,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.1, ease: 'power2.out' },
-        0.10
-      );
+    mm.add('(min-width: 769px)', () => {
+      const ctx = gsap.context(() => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: 'bottom bottom',
+            pin: pinned,
+            scrub: 1,
+          },
+        });
 
-      /* 0.20 — Amber label mask-up */
-      tl.fromTo(
-        `.${styles.label}`,
-        { clipPath: 'inset(100% 0 0 0)' },
-        { clipPath: 'inset(0% 0 0 0)', duration: 0.1, ease: 'power2.out' },
-        0.20
-      );
+        /* 0.00–0.15: Fabric image scales in */
+        tl.fromTo(
+          fabricWrapRef.current,
+          { scale: 0.8, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.15, ease: 'power2.out' },
+          0
+        );
 
-      /* 0.30 — "Plain 11092" headline clip from bottom */
-      tl.fromTo(
-        `.${styles.headline}`,
-        { clipPath: 'inset(100% 0 0 0)' },
-        { clipPath: 'inset(0% 0 0 0)', duration: 0.12, ease: 'power2.out' },
-        0.30
-      );
+        /* 0.15–0.25: Logo fades in */
+        tl.fromTo(
+          logoRef.current,
+          { opacity: 0, y: 30 },
+          { opacity: 1, y: 0, duration: 0.1, ease: 'power2.out' },
+          0.15
+        );
 
-      /* 0.42 — Body copy fades */
-      tl.fromTo(
-        `.${styles.body}`,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.1, ease: 'power2.out' },
-        0.42
-      );
+        /* 0.25–0.35: Label + headline reveal */
+        tl.fromTo(
+          labelRef.current,
+          { opacity: 0, y: 30 },
+          { opacity: 1, y: 0, duration: 0.1, ease: 'power2.out' },
+          0.25
+        );
+        tl.fromTo(
+          headlineRef.current,
+          { opacity: 0, y: 30 },
+          { opacity: 1, y: 0, duration: 0.1, ease: 'power2.out' },
+          0.28
+        );
 
-      /* 0.55 — Weave icon stroke draw */
-      tl.fromTo(
-        `.${styles.weaveIcon} line, .${styles.weaveIcon} path`,
-        { strokeDashoffset: 300, strokeDasharray: 300 },
-        { strokeDashoffset: 0, duration: 0.12, stagger: 0.015, ease: 'power1.inOut' },
-        0.55
-      );
+        /* 0.35–0.45: Body copy fades in */
+        tl.fromTo(
+          bodyRef.current,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.1, ease: 'power2.out' },
+          0.35
+        );
 
-      /* 0.65 — "PLAIN WEAVE" label */
-      tl.fromTo(
-        `.${styles.weaveTitle}`,
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.07, ease: 'power2.out' },
-        0.65
-      );
+        /* 0.45–0.55: Weave module + keywords */
+        tl.fromTo(
+          weaveModuleRef.current,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.1, ease: 'power2.out' },
+          0.45
+        );
 
-      /* 0.68 — "1/1 WOVEN STRUCTURE" sublabel */
-      tl.fromTo(
-        `.${styles.weaveSubtitle}`,
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.07, ease: 'power2.out' },
-        0.68
-      );
+        /* Weave icon stroke draw */
+        tl.fromTo(
+          `.${styles.weaveIcon} line, .${styles.weaveIcon} path`,
+          { strokeDashoffset: 300, strokeDasharray: 300 },
+          { strokeDashoffset: 0, duration: 0.1, stagger: 0.01, ease: 'power1.inOut' },
+          0.45
+        );
 
-      /* 0.72–0.90 — Keywords stagger */
-      tl.fromTo(
-        `.${styles.keyword}`,
-        { opacity: 0, x: -12 },
-        { opacity: 1, x: 0, duration: 0.04, stagger: 0.045, ease: 'power2.out' },
-        0.72
-      );
-    }, sectionRef);
+        /* 0.55–0.65: Glass card 1 — Material Science */
+        if (cardRefs.current[0]) {
+          tl.fromTo(
+            cardRefs.current[0],
+            { opacity: 0, x: 60 },
+            { opacity: 1, x: 0, duration: 0.1, ease: 'power2.out' },
+            0.55
+          );
+        }
 
-    return () => ctx.revert();
+        /* 0.65–0.75: Glass card 2 — Sustainable Health */
+        if (cardRefs.current[1]) {
+          tl.fromTo(
+            cardRefs.current[1],
+            { opacity: 0, x: 60 },
+            { opacity: 1, x: 0, duration: 0.1, ease: 'power2.out' },
+            0.65
+          );
+        }
+
+        /* 0.75–0.85: Glass card 3 — Hospital Textiles */
+        if (cardRefs.current[2]) {
+          tl.fromTo(
+            cardRefs.current[2],
+            { opacity: 0, x: 60 },
+            { opacity: 1, x: 0, duration: 0.1, ease: 'power2.out' },
+            0.75
+          );
+        }
+
+        /* 0.85–0.95: Glass card 4 — Plain Weave Structure (from bottom) */
+        if (cardRefs.current[3]) {
+          tl.fromTo(
+            cardRefs.current[3],
+            { opacity: 0, y: 40 },
+            { opacity: 1, y: 0, duration: 0.1, ease: 'power2.out' },
+            0.85
+          );
+        }
+
+        /* 0.95–1.0: Subtle fabric parallax */
+        tl.to(
+          fabricWrapRef.current,
+          { y: -20, duration: 0.05, ease: 'none' },
+          0.95
+        );
+      }, section);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (
@@ -135,11 +261,11 @@ export default function S01Hero() {
       className={styles.section}
       aria-label="Hero — Plain 11092"
     >
-      <div className={styles.inner}>
+      <div ref={pinnedRef} className={styles.pinned}>
         {/* ── Left column: Text content ── */}
         <div className={styles.textCol}>
           {/* Logo */}
-          <div className={styles.logo}>
+          <div ref={logoRef} className={styles.logo}>
             <Image
               src="/logo/elementa-med.svg"
               alt="ELEMENTA MED"
@@ -150,13 +276,13 @@ export default function S01Hero() {
           </div>
 
           {/* Label */}
-          <p className={styles.label}>Hospital Textile Base Fabric</p>
+          <p ref={labelRef} className={styles.label}>Material Overview</p>
 
           {/* Headline */}
-          <h1 className={styles.headline}>{BRAND.product}</h1>
+          <h1 ref={headlineRef} className={styles.headline}>{BRAND.product}</h1>
 
           {/* Body */}
-          <p className={styles.body}>{BRAND.tagline}</p>
+          <p ref={bodyRef} className={styles.body}>{BRAND.tagline}</p>
 
           {/* Plain Weave Module */}
           <div
@@ -168,39 +294,57 @@ export default function S01Hero() {
             <div className={styles.weaveIconWrap}>
               <PlainWeaveSVG className={styles.weaveIcon} />
             </div>
-            <div className={styles.weaveText}>
+            <div className={styles.weaveTextGroup}>
               <span className={styles.weaveTitle}>Plain Weave</span>
               <span className={styles.weaveSubtitle}>1/1 Woven Structure</span>
+              <div className={styles.keywordRow}>
+                {WEAVE_KEYWORDS.map((kw) => (
+                  <span key={kw} className={styles.keywordTag}>{kw}</span>
+                ))}
+              </div>
             </div>
-            <ul className={styles.keywordList}>
-              {WEAVE_KEYWORDS.map((kw) => (
-                <li key={kw} className={styles.keyword}>
-                  <span className={styles.keywordDot} />
-                  {kw}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
 
-        {/* ── Right column: Fabric Image ── */}
+        {/* ── Center-right: Fabric Image ── */}
         <div
-          ref={fabricRef}
           className={styles.imageCol}
           onMouseEnter={() => setCursor('magnifier')}
           onMouseLeave={resetCursor}
         >
-          <div className={styles.fabricImageWrap}>
+          <div ref={fabricWrapRef} className={styles.fabricImageWrap}>
             <Image
               className={styles.fabricImage}
-              src="/assets/fabric-macro-02.png"
-              alt="Plain 11092 fabric texture close-up"
-              fill
-              sizes="(max-width: 768px) 100vw, 58vw"
+              src="/assets/hero-twisted-fabric.png"
+              alt="Plain 11092 twisted fabric — dominant hero visual"
+              width={600}
+              height={900}
+              sizes="(max-width: 768px) 100vw, 50vw"
               priority
-              style={{ objectFit: 'cover' }}
+              style={{ objectFit: 'contain', height: '100%', width: 'auto' }}
             />
           </div>
+        </div>
+
+        {/* ── Glass cards layer ── */}
+        <div className={styles.cardsLayer}>
+          {GLASS_CARDS.map((card, i) => (
+            <div
+              key={card.id}
+              ref={(el) => { cardRefs.current[i] = el; }}
+              className={`${styles.glassCard} ${styles[card.posClass]}`}
+              onMouseEnter={() => setCursor('card')}
+              onMouseLeave={resetCursor}
+            >
+              <div className={styles.cardIconWrap}>
+                <card.Icon />
+              </div>
+              <div className={styles.cardTextGroup}>
+                <span className={styles.cardTitle}>{card.title}</span>
+                <span className={styles.cardSub}>{card.subtitle}</span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -8,20 +8,27 @@ import { PATIENT_APPAREL, HOSPITAL_BEDDING } from '@/lib/constants';
 import styles from './S06PatientCare.module.css';
 
 /* ============================================
-   CONSTANTS
+   CONSTANTS — 7 products merged with images
    ============================================ */
 
-const APPAREL_IMAGES: string[] = [
-  '/assets/patient-top.png',
-  '/assets/patient-pants.png',
-  '/assets/inpatient-set.png',
-];
+interface ProductItem {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  slideDir: 'left' | 'right';
+}
 
-const BEDDING_IMAGES: string[] = [
-  '/assets/bed-sheet.png',
-  '/assets/pillowcase.png',
-  '/assets/cover-sheet.png',
-  '/assets/mattress-cover.png',
+const ALL_PRODUCTS: ProductItem[] = [
+  // Patient Apparel
+  { id: '01', title: 'Patient Top', description: 'Easy to wear, easy to remove.', image: '/assets/patient-top.png', slideDir: 'right' },
+  { id: '02', title: 'Patient Pants', description: 'Comfortable for movement, easy to use.', image: '/assets/patient-pants.png', slideDir: 'left' },
+  { id: '03', title: 'Inpatient Set', description: 'Coordinated, presentable, suitable for daily use.', image: '/assets/inpatient-set.png', slideDir: 'right' },
+  // Hospital Bedding
+  { id: '04', title: 'Bed Sheet', description: 'Secure fit, low wrinkling, colorfast.', image: '/assets/bed-sheet.png', slideDir: 'left' },
+  { id: '05', title: 'Pillowcase', description: 'Soft, breathable, supports absorbency.', image: '/assets/pillowcase.png', slideDir: 'right' },
+  { id: '06', title: 'Cover Sheet', description: 'Lightweight, durable, easy to fold.', image: '/assets/cover-sheet.png', slideDir: 'left' },
+  { id: '07', title: 'Mattress Cover', description: 'Protects the mattress, durable, easy to clean.', image: '/assets/mattress-cover.png', slideDir: 'right' },
 ];
 
 const VALUE_ITEMS = [
@@ -111,104 +118,82 @@ export default function S06PatientCare() {
         },
       });
 
-      /* --- Label reveal --- */
+      /* === Phase 1: Central fabric column appears (0.00 - 0.15) === */
       tl.fromTo(
-        `.${styles.label}`,
-        { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
-        { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.07 },
+        `.${styles.fabricColumn}`,
+        { opacity: 0, scale: 1.1 },
+        { opacity: 0.35, scale: 1, duration: 0.15, ease: 'power2.out' },
         0
       );
 
-      /* --- Headline reveal --- */
+      /* === Phase 2: Title reveals (0.15 - 0.25) === */
+      tl.fromTo(
+        `.${styles.label}`,
+        { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
+        { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.06 },
+        0.15
+      );
+
       tl.fromTo(
         `.${styles.headline}`,
         { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
-        { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.1 },
-        0.05
+        { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.08 },
+        0.17
       );
 
-      /* --- Apparel container draw in (border + bg fade) --- */
       tl.fromTo(
-        `.${styles.apparelBlock}`,
-        { opacity: 0, x: -30 },
-        { opacity: 1, x: 0, duration: 0.12 },
-        0.14
-      );
-
-      /* --- Apparel block label --- */
-      tl.fromTo(
-        `.${styles.apparelBlockLabel}`,
-        { clipPath: 'inset(100% 0 0 0)' },
-        { clipPath: 'inset(0% 0 0 0)', duration: 0.08 },
-        0.16
-      );
-
-      /* --- Apparel items stagger --- */
-      const apparelCards = section.querySelectorAll(`.${styles.apparelCard}`);
-      tl.fromTo(
-        apparelCards,
-        { opacity: 0, y: 30, scale: 0.96 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.1, stagger: 0.05 },
+        `.${styles.glassBadge}`,
+        { opacity: 0, y: -10 },
+        { opacity: 1, y: 0, duration: 0.06, stagger: 0.03 },
         0.20
       );
 
-      /* --- Bedding container slides in --- */
-      tl.fromTo(
-        `.${styles.beddingBlock}`,
-        { opacity: 0, x: 30 },
-        { opacity: 1, x: 0, duration: 0.12 },
-        0.30
-      );
+      /* === Phase 3-7: Cards stagger alternating left/right (0.25 - 0.80) === */
+      const cards = section.querySelectorAll(`.${styles.card}`);
+      const slideDirections = ALL_PRODUCTS.map(p => p.slideDir);
 
-      /* --- Bedding block label --- */
-      tl.fromTo(
-        `.${styles.beddingBlockLabel}`,
-        { clipPath: 'inset(100% 0 0 0)' },
-        { clipPath: 'inset(0% 0 0 0)', duration: 0.08 },
-        0.32
-      );
+      /* Each card gets ~0.08 of timeline, spread across 0.25 - 0.80 */
+      const cardStartTime = 0.25;
+      const cardInterval = 0.075;
 
-      /* --- Bedding items stagger --- */
-      const beddingCards = section.querySelectorAll(`.${styles.beddingCard}`);
-      tl.fromTo(
-        beddingCards,
-        { opacity: 0, y: 30, scale: 0.96 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.1, stagger: 0.05 },
-        0.36
-      );
+      cards.forEach((card, i) => {
+        const dir = slideDirections[i];
+        const fromX = dir === 'left' ? -70 : 70;
+        const t = cardStartTime + i * cardInterval;
 
-      /* --- Card texts --- */
-      tl.fromTo(
-        `.${styles.productName}`,
-        { clipPath: 'inset(100% 0 0 0)' },
-        { clipPath: 'inset(0% 0 0 0)', duration: 0.06, stagger: 0.03 },
-        0.42
-      );
+        tl.fromTo(
+          card,
+          { opacity: 0, x: fromX, scale: 0.95 },
+          { opacity: 1, x: 0, scale: 1, duration: 0.10, ease: 'power2.out' },
+          t
+        );
+      });
 
-      tl.fromTo(
-        `.${styles.productDesc}`,
-        { opacity: 0 },
-        { opacity: 1, duration: 0.06, stagger: 0.03 },
-        0.48
-      );
-
-      /* --- Value strip --- */
+      /* === Phase 8: Value strip (0.85 - 1.0) === */
       tl.fromTo(
         `.${styles.valueStrip}`,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.12 },
-        0.60
+        { opacity: 0, y: 25 },
+        { opacity: 1, y: 0, duration: 0.10 },
+        0.85
       );
 
       tl.fromTo(
         `.${styles.valueItem}`,
         { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.08, stagger: 0.04 },
-        0.64
+        { opacity: 1, y: 0, duration: 0.06, stagger: 0.03 },
+        0.87
       );
 
-      /* --- Hold --- */
-      tl.to({}, { duration: 0.2 }, 0.8);
+      /* Footer */
+      tl.fromTo(
+        `.${styles.footer}`,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.06 },
+        0.92
+      );
+
+      /* Hold */
+      tl.to({}, { duration: 0.06 }, 0.96);
     }, section);
 
     return () => ctx.revert();
@@ -217,73 +202,56 @@ export default function S06PatientCare() {
   return (
     <section ref={sectionRef} className={styles.section} id="scene-06-patient-care">
       <div className={styles.viewport}>
-        {/* Header */}
-        <div className={styles.header}>
-          <span className={styles.label}>APPLICATION 02</span>
-          <h2 className={styles.headline}>Patient Care</h2>
+        {/* Central fabric column */}
+        <div className={styles.fabricColumn}>
+          <Image
+            src="/assets/fabric-drape-flowing.png"
+            alt="Fabric column"
+            width={420}
+            height={900}
+            quality={85}
+            priority={false}
+          />
+          <div className={styles.fabricColumnOverlay} />
+          <div className={styles.fabricColumnFade} />
         </div>
 
-        {/* Content: Two blocks side by side */}
-        <div className={styles.contentRow}>
-          {/* Left: Patient Apparel */}
-          <div className={styles.apparelBlock}>
-            <span className={`${styles.blockLabel} ${styles.apparelBlockLabel}`}>
-              01 PATIENT APPAREL
-            </span>
-            <div className={styles.apparelGrid}>
-              {PATIENT_APPAREL.map((item, i) => (
-                <div
-                  key={item.title}
-                  className={styles.apparelCard}
-                  onMouseEnter={handleCardEnter}
-                  onMouseLeave={handleCardLeave}
-                >
-                  <div className={styles.productImageWrap}>
-                    <Image
-                      src={APPAREL_IMAGES[i]}
-                      alt={item.title}
-                      width={200}
-                      height={200}
-                      quality={85}
-                      className={styles.productImage}
-                    />
-                  </div>
-                  <span className={styles.productName}>{item.title}</span>
-                  <span className={styles.productDesc}>{item.description}</span>
-                </div>
-              ))}
-            </div>
+        {/* Header row */}
+        <div className={styles.headerRow}>
+          <div className={styles.headerLeft}>
+            <span className={styles.label}>SCENE 05</span>
+            <h2 className={styles.headline}>Patient Care &<br />Hospital Bedding</h2>
           </div>
+          <div className={styles.headerRight}>
+            <span className={styles.glassBadge}>Material Science</span>
+            <span className={styles.glassBadge}>For Sustainable Health</span>
+          </div>
+        </div>
 
-          {/* Right: Hospital Bedding */}
-          <div className={styles.beddingBlock}>
-            <span className={`${styles.blockLabel} ${styles.beddingBlockLabel}`}>
-              02 HOSPITAL BEDDING
-            </span>
-            <div className={styles.beddingGrid}>
-              {HOSPITAL_BEDDING.map((item, i) => (
-                <div
-                  key={item.title}
-                  className={styles.beddingCard}
-                  onMouseEnter={handleCardEnter}
-                  onMouseLeave={handleCardLeave}
-                >
-                  <div className={styles.productImageWrap}>
-                    <Image
-                      src={BEDDING_IMAGES[i]}
-                      alt={item.title}
-                      width={180}
-                      height={180}
-                      quality={85}
-                      className={styles.productImage}
-                    />
-                  </div>
-                  <span className={styles.productName}>{item.title}</span>
-                  <span className={styles.productDesc}>{item.description}</span>
-                </div>
-              ))}
+        {/* 7 floating product cards */}
+        <div className={styles.cardsArea}>
+          {ALL_PRODUCTS.map((product, i) => (
+            <div
+              key={product.id}
+              className={`${styles.card} ${styles[`cardPos${i}`]}`}
+              onMouseEnter={handleCardEnter}
+              onMouseLeave={handleCardLeave}
+            >
+              <div className={styles.badge}>{product.id}</div>
+              <div className={styles.productImageWrap}>
+                <Image
+                  src={product.image}
+                  alt={product.title}
+                  width={150}
+                  height={180}
+                  quality={85}
+                  className={styles.productImage}
+                />
+              </div>
+              <span className={styles.productName}>{product.title}</span>
+              <span className={styles.productDesc}>{product.description}</span>
             </div>
-          </div>
+          ))}
         </div>
 
         {/* Value Strip */}
@@ -299,6 +267,12 @@ export default function S06PatientCare() {
               </div>
             );
           })}
+        </div>
+
+        {/* Footer */}
+        <div className={styles.footer}>
+          <span className={styles.footerText}>Project ATLAS | Material Intelligence Series</span>
+          <span className={styles.footerText}>05 / 08</span>
         </div>
       </div>
     </section>

@@ -1,56 +1,62 @@
 /* ============================================
    S01 Hero — ELEMENTA MED Plain 11092
+   Pinned scroll section with glass cards
    ============================================ */
 
+/* ── Section wrapper: 200vh for ScrollTrigger scrub ── */
 .section {
-  min-height: 180vh;
+  height: 200vh;
   position: relative;
   background: var(--color-bg-primary);
   overflow: hidden;
 }
 
-@media (max-width: 768px) {
-  .section {
-    min-height: 120vh;
-  }
-}
-
-/* ── Inner layout: fills viewport when pinned ── */
-.inner {
-  display: flex;
-  align-items: stretch;
+/* ── Pinned container: locks to viewport during scrub ── */
+.pinned {
   width: 100%;
   height: 100vh;
   position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
 }
 
 /* ── Left text column ── */
 .textCol {
-  width: 42%;
+  width: 40%;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: var(--section-padding-y) var(--gap-xl) var(--section-padding-y) var(--section-padding-x);
+  padding: var(--section-padding-y) var(--gap-lg) var(--section-padding-y) var(--section-padding-x);
   position: relative;
   z-index: var(--z-content);
 }
 
-/* ── Right image column ── */
+/* ── Center-right fabric image area ── */
 .imageCol {
-  width: 58%;
+  width: 60%;
   position: relative;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
 }
 
 .fabricImageWrap {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
+  position: relative;
+  width: auto;
+  height: 90vh;
+  aspect-ratio: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
 }
 
 .fabricImage {
-  object-fit: cover;
+  object-fit: contain;
   will-change: transform;
+  filter: drop-shadow(0 8px 40px rgba(0, 0, 0, 0.08));
 }
 
 /* ── Logo ── */
@@ -74,8 +80,8 @@
   letter-spacing: var(--letter-spacing-label);
   text-transform: uppercase;
   margin-bottom: var(--gap-sm);
-  clip-path: inset(100% 0 0 0);
-  will-change: clip-path;
+  opacity: 0;
+  will-change: opacity, transform;
 }
 
 /* ── Headline ── */
@@ -87,8 +93,8 @@
   letter-spacing: var(--letter-spacing-tight);
   line-height: 0.95;
   margin-bottom: var(--gap-md);
-  clip-path: inset(100% 0 0 0);
-  will-change: clip-path;
+  opacity: 0;
+  will-change: opacity, transform;
 }
 
 /* ── Body copy ── */
@@ -106,13 +112,15 @@
 /* ── Weave module ── */
 .weaveModule {
   display: flex;
-  flex-direction: column;
-  gap: var(--gap-sm);
+  align-items: center;
+  gap: var(--gap-md);
   padding: var(--gap-md);
   background: var(--color-bg-card);
   border-radius: var(--container-radius);
   border: 1px solid var(--color-border-light);
-  max-width: 300px;
+  max-width: 340px;
+  opacity: 0;
+  will-change: opacity, transform;
   transition: box-shadow var(--duration-normal) var(--ease-smooth);
 }
 
@@ -145,10 +153,10 @@
   will-change: stroke-dashoffset;
 }
 
-.weaveText {
+.weaveTextGroup {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .weaveTitle {
@@ -156,52 +164,177 @@
   font-size: var(--font-size-card-title);
   font-weight: 600;
   color: var(--color-text-primary);
-  opacity: 0;
-  will-change: opacity, transform;
 }
 
 .weaveSubtitle {
   font-family: var(--font-body);
   font-size: var(--font-size-small);
   color: var(--color-text-muted);
-  opacity: 0;
-  will-change: opacity, transform;
 }
 
-/* ── Keywords ── */
-.keywordList {
-  list-style: none;
+.keywordRow {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: 4px;
 }
 
-.keyword {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-body);
-  font-size: var(--font-size-small);
-  color: var(--color-text-secondary);
-  opacity: 0;
-  will-change: opacity, transform;
+.keywordTag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-amber);
+  background: var(--color-amber-glow);
+  border: 1px solid var(--color-amber-border);
+  border-radius: 20px;
+  padding: 3px 10px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
-.keywordDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-amber);
+/* ============================================
+   Glass Cards — positioned absolutely
+   ============================================ */
+.cardsLayer {
+  position: absolute;
+  inset: 0;
+  z-index: calc(var(--z-content) + 1);
+  pointer-events: none;
+}
+
+.glassCard {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: auto;
+  opacity: 0;
+  will-change: opacity, transform;
+  transition: box-shadow var(--duration-normal) var(--ease-smooth),
+              border-color var(--duration-normal) var(--ease-smooth);
+  cursor: none;
+}
+
+.glassCard:hover {
+  box-shadow: 0 8px 32px rgba(184, 134, 11, 0.12);
+  border-color: var(--color-amber-border);
+}
+
+.cardIconWrap {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-amber-glow);
+  border-radius: 10px;
   flex-shrink: 0;
+  color: var(--color-amber);
+}
+
+.cardIconWrap svg {
+  width: 22px;
+  height: 22px;
+}
+
+.cardTextGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cardSub {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  line-height: 1.3;
+}
+
+/* ── Card positions (desktop) ── */
+.cardMaterialScience {
+  top: 12%;
+  right: 5%;
+}
+
+.cardSustainable {
+  top: 42%;
+  right: 3%;
+}
+
+.cardHospital {
+  bottom: 14%;
+  right: 8%;
+}
+
+.cardWeaveStructure {
+  bottom: 6%;
+  left: 42%;
+}
+
+/* ============================================
+   Responsive — Tablet
+   ============================================ */
+@media (max-width: 1024px) {
+  .textCol {
+    width: 45%;
+  }
+
+  .imageCol {
+    width: 55%;
+  }
+
+  .fabricImageWrap {
+    height: 75vh;
+  }
+
+  .cardMaterialScience {
+    top: 10%;
+    right: 2%;
+  }
+
+  .cardSustainable {
+    top: 40%;
+    right: 1%;
+  }
+
+  .cardHospital {
+    bottom: 16%;
+    right: 4%;
+  }
+
+  .cardWeaveStructure {
+    bottom: 4%;
+    left: 35%;
+  }
 }
 
 /* ============================================
    Responsive — Mobile
    ============================================ */
 @media (max-width: 768px) {
-  .inner {
-    flex-direction: column-reverse;
+  .section {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .pinned {
+    flex-direction: column;
     height: auto;
     min-height: 100vh;
   }
@@ -209,12 +342,23 @@
   .textCol {
     width: 100%;
     padding: var(--section-padding-y) var(--section-padding-x);
+    order: 2;
   }
 
   .imageCol {
     width: 100%;
-    height: 40vh;
-    min-height: 280px;
+    height: 50vh;
+    min-height: 260px;
+    order: 1;
+  }
+
+  .fabricImageWrap {
+    height: 100%;
+    width: 100%;
+  }
+
+  .fabricImage {
+    object-fit: cover !important;
   }
 
   .headline {
@@ -228,27 +372,35 @@
   .weaveModule {
     max-width: 100%;
   }
-}
 
-@media (max-width: 768px) {
+  /* Glass cards: relative stacked layout on mobile */
+  .cardsLayer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 var(--section-padding-x) var(--section-padding-y);
+    order: 3;
+  }
+
+  .glassCard {
+    position: relative;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 100%;
+  }
+
+  /* Remove initial hidden states for mobile */
   .logo,
-  .body {
-    opacity: 1;
-    transform: none;
-  }
-
   .label,
-  .headline {
-    clip-path: none;
-  }
-
-  .weaveTitle,
-  .weaveSubtitle {
-    opacity: 1;
-  }
-
-  .keyword {
-    opacity: 1;
+  .headline,
+  .body,
+  .weaveModule,
+  .glassCard {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .weaveIcon line,

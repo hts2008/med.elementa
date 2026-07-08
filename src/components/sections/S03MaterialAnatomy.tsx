@@ -4,101 +4,98 @@ import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { gsap, ScrollTrigger } from '@/lib/gsap-config';
 import { useCursorContext } from '@/lib/cursor-context';
+import { BRAND, FEATURES } from '@/lib/constants';
 import styles from './S03MaterialAnatomy.module.css';
 
 /* ═════════════════════════════════════════════
-   Inline SVG illustrations for each stage
+   Feature Icon SVGs (24×24, stroke-based)
    ═════════════════════════════════════════════ */
 
-function FiberSVG({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      {/* Scattered fiber strands */}
-      <path d="M30 95 Q35 70, 28 50 Q22 30, 35 15" stroke="#B8860B" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-      <path d="M45 100 Q50 75, 43 55 Q38 35, 48 12" stroke="#B8860B" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-      <path d="M60 98 Q58 72, 62 52 Q66 32, 58 10" stroke="#B8860B" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-      <path d="M75 102 Q80 78, 73 58 Q68 38, 78 18" stroke="#B8860B" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-      <path d="M90 96 Q88 74, 92 54 Q95 34, 88 14" stroke="#B8860B" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-      {/* Cross fibers */}
-      <path d="M20 70 Q40 68, 55 72 Q70 76, 100 65" stroke="#D4A84B" strokeWidth="1" fill="none" strokeLinecap="round" opacity="0.6" />
-      <path d="M15 45 Q35 50, 55 42 Q75 35, 105 48" stroke="#D4A84B" strokeWidth="1" fill="none" strokeLinecap="round" opacity="0.6" />
-    </svg>
-  );
-}
+function getFeatureIcon(iconName: string) {
+  const props = {
+    width: 24,
+    height: 24,
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'var(--color-amber)',
+    strokeWidth: 1.5,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    'aria-hidden': true as const,
+    className: styles.featureIcon,
+  };
 
-function YarnSVG({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      {/* Twisted yarn bundle — two helix strands */}
-      <path d="M60 10 Q45 25, 60 40 Q75 55, 60 70 Q45 85, 60 100" stroke="#B8860B" strokeWidth="2" fill="none" strokeLinecap="round" />
-      <path d="M60 10 Q75 25, 60 40 Q45 55, 60 70 Q75 85, 60 100" stroke="#B8860B" strokeWidth="2" fill="none" strokeLinecap="round" />
-      {/* Twist marks */}
-      <path d="M50 22 Q60 28, 70 22" stroke="#D4A84B" strokeWidth="1" fill="none" opacity="0.5" />
-      <path d="M50 42 Q60 36, 70 42" stroke="#D4A84B" strokeWidth="1" fill="none" opacity="0.5" />
-      <path d="M50 62 Q60 68, 70 62" stroke="#D4A84B" strokeWidth="1" fill="none" opacity="0.5" />
-      <path d="M50 82 Q60 76, 70 82" stroke="#D4A84B" strokeWidth="1" fill="none" opacity="0.5" />
-      {/* Core line */}
-      <line x1="60" y1="8" x2="60" y2="112" stroke="#B8860B" strokeWidth="0.5" opacity="0.3" />
-    </svg>
-  );
-}
-
-function WeaveSVG({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      {/* 5×5 plain weave grid */}
-      {/* Warp (vertical) */}
-      <line x1="20" y1="10" x2="20" y2="110" stroke="#B8860B" strokeWidth="1.5" />
-      <line x1="40" y1="10" x2="40" y2="110" stroke="#B8860B" strokeWidth="1.5" />
-      <line x1="60" y1="10" x2="60" y2="110" stroke="#B8860B" strokeWidth="1.5" />
-      <line x1="80" y1="10" x2="80" y2="110" stroke="#B8860B" strokeWidth="1.5" />
-      <line x1="100" y1="10" x2="100" y2="110" stroke="#B8860B" strokeWidth="1.5" />
-      {/* Weft (horizontal) — interlaced */}
-      <path d="M10 20 Q20 14, 30 20 Q40 26, 50 20 Q60 14, 70 20 Q80 26, 90 20 Q100 14, 110 20" stroke="#B8860B" strokeWidth="1.5" fill="none" />
-      <path d="M10 40 Q20 46, 30 40 Q40 34, 50 40 Q60 46, 70 40 Q80 34, 90 40 Q100 46, 110 40" stroke="#B8860B" strokeWidth="1.5" fill="none" />
-      <path d="M10 60 Q20 54, 30 60 Q40 66, 50 60 Q60 54, 70 60 Q80 66, 90 60 Q100 54, 110 60" stroke="#B8860B" strokeWidth="1.5" fill="none" />
-      <path d="M10 80 Q20 86, 30 80 Q40 74, 50 80 Q60 86, 70 80 Q80 74, 90 80 Q100 86, 110 80" stroke="#B8860B" strokeWidth="1.5" fill="none" />
-      <path d="M10 100 Q20 94, 30 100 Q40 106, 50 100 Q60 94, 70 100 Q80 106, 90 100 Q100 94, 110 100" stroke="#B8860B" strokeWidth="1.5" fill="none" />
-    </svg>
-  );
-}
-
-/* ── Arrow connector SVG ── */
-function ArrowSVG({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <line x1="0" y1="12" x2="38" y2="12" stroke="#B8860B" strokeWidth="1.5" strokeLinecap="round" />
-      <polyline points="34,6 42,12 34,18" stroke="#B8860B" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+  switch (iconName) {
+    case 'soft':
+      // Feather
+      return (
+        <svg {...props}>
+          <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" />
+          <line x1="16" y1="8" x2="2" y2="22" />
+          <line x1="17.5" y1="15" x2="9" y2="15" />
+        </svg>
+      );
+    case 'smooth':
+      // Wavy horizontal line
+      return (
+        <svg {...props}>
+          <path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0" />
+          <path d="M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0" opacity={0.4} />
+        </svg>
+      );
+    case 'breathable':
+      // 3 wind lines
+      return (
+        <svg {...props}>
+          <path d="M9.59 4.59A2 2 0 1 1 11 8H2" />
+          <path d="M12.59 19.41A2 2 0 1 0 14 16H2" />
+          <path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2" />
+        </svg>
+      );
+    case 'absorbency':
+      // Water droplet
+      return (
+        <svg {...props}>
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+        </svg>
+      );
+    default:
+      return null;
+  }
 }
 
 /* ═════════════════════════════════════════════
-   Data for composition cards
+   Stage data for Fiber → Yarn → Weave flow
    ═════════════════════════════════════════════ */
-const COMPOSITION_CARDS = [
+
+const STAGES = [
   {
-    title: '80% Polyester',
-    traits: ['Durability', 'Shape stability', 'Easy care'],
-    color: 'var(--color-amber)',
+    label: 'FIBER',
+    description: 'Raw material strand',
+    image: '/assets/raw-fiber.png',
+    alt: 'Raw polyester-viscose fiber strand',
   },
   {
-    title: '20% Viscose',
-    traits: ['Soft touch', 'Smooth surface', 'Comfort'],
-    color: 'var(--color-amber-light)',
+    label: 'YARN',
+    description: 'Spun into thread',
+    image: '/assets/yarn-bundle.png',
+    alt: 'Spun yarn bundle',
   },
   {
-    title: 'Plain Weave 1/1',
-    traits: ['Balanced structure', 'Clean surface', 'Stable construction'],
-    color: 'var(--color-amber-dark)',
+    label: 'WEAVE',
+    description: 'Interlocked structure',
+    image: '/assets/weave-pattern-3d.png',
+    alt: '3D weave pattern structure',
   },
 ] as const;
 
 /* ═════════════════════════════════════════════
    Main Component
    ═════════════════════════════════════════════ */
+
 export default function S03MaterialAnatomy() {
   const sectionRef = useRef<HTMLElement>(null);
+  const pinnedRef = useRef<HTMLDivElement>(null);
   const { setCursor, resetCursor } = useCursorContext();
 
   useEffect(() => {
@@ -106,98 +103,91 @@ export default function S03MaterialAnatomy() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
+          pin: pinnedRef.current,
           start: 'top top',
-          end: 'bottom top',
+          end: 'bottom bottom',
           scrub: 1,
-          pin: true,
-          anticipatePin: 1,
         },
       });
 
-      /* 0.00–0.06 — Label mask-up */
+      /* ── 0.00–0.15: Rolled bolt image scales in ── */
       tl.fromTo(
-        `.${styles.label}`,
-        { clipPath: 'inset(100% 0 0 0)' },
-        { clipPath: 'inset(0% 0 0 0)', duration: 0.06, ease: 'power2.out' },
+        `.${styles.boltWrap}`,
+        { scale: 0.8, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.15, ease: 'power2.out' },
         0
       );
 
-      /* 0.06–0.12 — Title */
+      /* ── 0.15–0.25: Title area fades in ── */
       tl.fromTo(
-        `.${styles.title}`,
-        { clipPath: 'inset(100% 0 0 0)' },
-        { clipPath: 'inset(0% 0 0 0)', duration: 0.06, ease: 'power2.out' },
-        0.06
+        `.${styles.titleArea}`,
+        { y: 30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.10, ease: 'power2.out' },
+        0.15
       );
 
-      /* 0.14–0.22 — FIBER stage */
+      /* ── 0.25–0.35: Composition card slides from left ── */
+      tl.fromTo(
+        `.${styles.compositionCard}`,
+        { x: -50, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.10, ease: 'power2.out' },
+        0.25
+      );
+
+      /* ── 0.33–0.38: "FROM FIBER TO FABRIC" label ── */
+      tl.fromTo(
+        `.${styles.stageContainerLabel}`,
+        { y: 10, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.05, ease: 'power2.out' },
+        0.33
+      );
+
+      /* ── 0.35–0.45: FIBER stage card ── */
       tl.fromTo(
         `.${styles.stageCard}:nth-child(1)`,
-        { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, duration: 0.08, ease: 'power2.out' },
-        0.14
-      );
-      tl.fromTo(
-        `.${styles.stageSvg}:nth-child(1) path, .${styles.stageSvg}:nth-child(1) line`,
-        { strokeDashoffset: 200, strokeDasharray: 200 },
-        { strokeDashoffset: 0, duration: 0.08, stagger: 0.01, ease: 'power1.inOut' },
-        0.14
-      );
-
-      /* 0.22–0.27 — Arrow 1 draws */
-      tl.fromTo(
-        `.${styles.arrow}:nth-child(2)`,
-        { opacity: 0, scaleX: 0 },
-        { opacity: 1, scaleX: 1, duration: 0.05, ease: 'power2.out', transformOrigin: 'left center' },
-        0.22
-      );
-
-      /* 0.27–0.35 — YARN stage */
-      tl.fromTo(
-        `.${styles.stageCard}:nth-child(3)`,
-        { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, duration: 0.08, ease: 'power2.out' },
-        0.27
-      );
-
-      /* 0.35–0.40 — Arrow 2 draws */
-      tl.fromTo(
-        `.${styles.arrow}:nth-child(4)`,
-        { opacity: 0, scaleX: 0 },
-        { opacity: 1, scaleX: 1, duration: 0.05, ease: 'power2.out', transformOrigin: 'left center' },
+        { x: -40, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.10, ease: 'power2.out' },
         0.35
       );
 
-      /* 0.40–0.48 — WEAVE stage */
+      /* ── 0.45–0.55: YARN stage card ── */
       tl.fromTo(
-        `.${styles.stageCard}:nth-child(5)`,
-        { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, duration: 0.08, ease: 'power2.out' },
-        0.40
+        `.${styles.stageCard}:nth-child(2)`,
+        { x: -40, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.10, ease: 'power2.out' },
+        0.45
       );
 
-      /* 0.48–0.53 — Arrow 3 draws */
+      /* ── 0.55–0.65: WEAVE stage card ── */
       tl.fromTo(
-        `.${styles.arrow}:nth-child(6)`,
-        { opacity: 0, scaleX: 0 },
-        { opacity: 1, scaleX: 1, duration: 0.05, ease: 'power2.out', transformOrigin: 'left center' },
-        0.48
+        `.${styles.stageCard}:nth-child(3)`,
+        { x: -40, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.10, ease: 'power2.out' },
+        0.55
       );
 
-      /* 0.53–0.62 — FABRIC stage (image card) */
+      /* ── 0.65–0.75: Plain Weave card from right ── */
       tl.fromTo(
-        `.${styles.stageCard}:nth-child(7)`,
-        { opacity: 0, y: 30, scale: 0.9 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.09, ease: 'power2.out' },
-        0.53
+        `.${styles.weaveCard}`,
+        { x: 50, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.10, ease: 'power2.out' },
+        0.65
       );
 
-      /* 0.68–0.90 — 3 composition cards stagger */
+      /* ── 0.75–0.85: Features card from right ── */
       tl.fromTo(
-        `.${styles.compCard}`,
-        { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, duration: 0.06, stagger: 0.06, ease: 'power2.out' },
-        0.68
+        `.${styles.featuresCard}`,
+        { x: 50, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.10, ease: 'power2.out' },
+        0.75
+      );
+
+      /* ── 0.85–0.95: Bottom tagline appears ── */
+      tl.fromTo(
+        `.${styles.tagline}`,
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.10, ease: 'power2.out' },
+        0.85
       );
     }, sectionRef);
 
@@ -209,95 +199,138 @@ export default function S03MaterialAnatomy() {
       ref={sectionRef}
       id="scene-03-anatomy"
       className={styles.section}
-      aria-label="Material Anatomy — From fiber to fabric structure"
+      aria-label="Material Anatomy — Plain 11092 structural composition"
     >
-      <div className={styles.inner}>
-        {/* ── Header ── */}
-        <header className={styles.header}>
+      <div ref={pinnedRef} className={styles.pinned}>
+
+        {/* ═══ CENTER: Fabric Rolled Bolt ═══ */}
+        <div
+          className={styles.boltWrap}
+          onMouseEnter={() => setCursor('magnifier')}
+          onMouseLeave={resetCursor}
+        >
+          <Image
+            src="/assets/fabric-rolled-bolt.png"
+            alt="Plain 11092 fabric rolled bolt — dominant vertical centerpiece"
+            width={400}
+            height={900}
+            className={styles.boltImage}
+            sizes="(max-width: 768px) 60vw, 30vw"
+            priority
+          />
+        </div>
+
+        {/* ═══ TOP-LEFT: Title Area ═══ */}
+        <div className={styles.titleArea}>
           <p className={styles.label}>Material Anatomy</p>
-          <h2 className={styles.title}>From fiber to fabric structure.</h2>
-        </header>
+          <h2 className={styles.headline}>{BRAND.product}</h2>
+          <p className={styles.bodyCopy}>
+            The structural composition of {BRAND.product} — from raw fiber to finished fabric.
+          </p>
+        </div>
 
-        {/* ── 4-Stage Flow ── */}
-        <div className={styles.stageFlow}>
-          {/* Stage 1: FIBER */}
-          <div className={styles.stageCard}>
-            <div className={styles.stageVisual}>
-              <FiberSVG className={styles.stageSvg} />
-            </div>
-            <span className={styles.stageLabel}>Fiber</span>
-          </div>
+        {/* ═══ LEFT SIDE: Composition + Stage Cards ═══ */}
+        <div className={styles.leftColumn}>
 
-          {/* Arrow 1 */}
-          <div className={styles.arrow}>
-            <ArrowSVG />
-          </div>
-
-          {/* Stage 2: YARN */}
-          <div className={styles.stageCard}>
-            <div className={styles.stageVisual}>
-              <YarnSVG className={styles.stageSvg} />
-            </div>
-            <span className={styles.stageLabel}>Yarn</span>
-          </div>
-
-          {/* Arrow 2 */}
-          <div className={styles.arrow}>
-            <ArrowSVG />
-          </div>
-
-          {/* Stage 3: WEAVE */}
-          <div className={styles.stageCard}>
-            <div className={styles.stageVisual}>
-              <WeaveSVG className={styles.stageSvg} />
-            </div>
-            <span className={styles.stageLabel}>Weave</span>
-          </div>
-
-          {/* Arrow 3 */}
-          <div className={styles.arrow}>
-            <ArrowSVG />
-          </div>
-
-          {/* Stage 4: FABRIC */}
+          {/* Composition Card */}
           <div
-            className={`${styles.stageCard} ${styles.fabricStage}`}
-            onMouseEnter={() => setCursor('magnifier')}
+            className={styles.compositionCard}
+            onMouseEnter={() => setCursor('card')}
             onMouseLeave={resetCursor}
           >
-            <div className={styles.fabricCircle}>
-              <Image
-                src="/assets/fabric-macro-01.png"
-                alt="Plain 11092 finished fabric"
-                fill
-                sizes="140px"
-                style={{ objectFit: 'cover' }}
-              />
+            <p className={styles.compositionTitle}>Composition</p>
+            <div className={styles.compBar}>
+              <div className={`${styles.compBarFill} ${styles.compBarFillPoly}`} />
+              <span className={styles.compBarLabel}>80% Polyester</span>
             </div>
-            <span className={styles.stageLabel}>Fabric</span>
+            <div className={styles.compBar}>
+              <div className={`${styles.compBarFill} ${styles.compBarFillVisc}`} />
+              <span className={styles.compBarLabel}>20% Viscose</span>
+            </div>
+            {/* Connecting line toward center bolt */}
+            <div className={styles.connectLine} />
+          </div>
+
+          {/* From Fiber to Fabric */}
+          <p className={styles.stageContainerLabel}>From Fiber to Fabric</p>
+          <div className={styles.stageContainer}>
+            {STAGES.map((stage) => (
+              <div
+                key={stage.label}
+                className={styles.stageCard}
+                onMouseEnter={() => setCursor('card')}
+                onMouseLeave={resetCursor}
+              >
+                <div className={styles.stageImageWrap}>
+                  <Image
+                    src={stage.image}
+                    alt={stage.alt}
+                    fill
+                    sizes="64px"
+                    style={{ objectFit: 'cover' }}
+                  />
+                </div>
+                <div className={styles.stageInfo}>
+                  <span className={styles.stageLabel}>{stage.label}</span>
+                  <span className={styles.stageDesc}>{stage.description}</span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* ── Composition Cards ── */}
-        <div className={styles.compRow}>
-          {COMPOSITION_CARDS.map((card) => (
-            <div key={card.title} className={styles.compCard}>
-              <div
-                className={styles.compAccent}
-                style={{ background: card.color }}
-              />
-              <h3 className={styles.compTitle}>{card.title}</h3>
-              <ul className={styles.compTraits}>
-                {card.traits.map((trait) => (
-                  <li key={trait} className={styles.compTrait}>
-                    <span className={styles.traitDot} style={{ background: card.color }} />
-                    {trait}
-                  </li>
-                ))}
-              </ul>
+        {/* ═══ RIGHT SIDE: Plain Weave + Features ═══ */}
+        <div className={styles.rightColumn}>
+
+          {/* Plain Weave Card */}
+          <div
+            className={styles.weaveCard}
+            onMouseEnter={() => setCursor('card')}
+            onMouseLeave={resetCursor}
+          >
+            <div className={styles.weaveImageRow}>
+              <div className={styles.weaveCircle}>
+                <Image
+                  src="/assets/weave-closeup.png"
+                  alt="Plain weave 1/1 closeup — interlocked warp and weft"
+                  fill
+                  sizes="72px"
+                  style={{ objectFit: 'cover' }}
+                />
+              </div>
+              <div className={styles.weaveTextBlock}>
+                <span className={styles.weaveTitle}>Plain Weave</span>
+                <span className={styles.weaveSubtitle}>1/1 Woven</span>
+              </div>
             </div>
-          ))}
+            <p className={styles.weaveDesc}>
+              Each warp and weft thread interlocks alternately.
+            </p>
+          </div>
+
+          {/* Features Card */}
+          <div
+            className={styles.featuresCard}
+            onMouseEnter={() => setCursor('card')}
+            onMouseLeave={resetCursor}
+          >
+            <p className={styles.featuresTitle}>Features</p>
+            <div className={styles.featuresList}>
+              {FEATURES.map((feature) => (
+                <div key={feature.title} className={styles.featureItem}>
+                  {getFeatureIcon(feature.icon)}
+                  <span className={styles.featureText}>{feature.title}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
+
+        {/* ═══ BOTTOM-LEFT: Tagline ═══ */}
+        <p className={styles.tagline}>
+          Advanced Material. Better Care. Built for Healthcare.
+        </p>
+
       </div>
     </section>
   );

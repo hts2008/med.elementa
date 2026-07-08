@@ -1,112 +1,141 @@
 'use client';
 
-import { useEffect, useRef, useCallback } from 'react';
-import Image from 'next/image';
+import { useEffect, useRef } from 'react';
 import { gsap, ScrollTrigger } from '@/lib/gsap-config';
-import { useCursorContext } from '@/lib/cursor-context';
 import styles from './S10FinalStatement.module.css';
 
-const KEYWORDS = [
-  {
-    label: 'Comfort',
-    icon: (
-      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M16 6C12 6 8 10 8 14c0 6 8 14 8 14s8-8 8-14c0-4-4-8-8-8z" />
-        <circle cx="16" cy="14" r="3" />
-      </svg>
-    ),
-  },
-  {
-    label: 'Performance',
-    icon: (
-      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="4 24 10 16 16 20 22 10 28 6" />
-        <polyline points="24 6 28 6 28 10" />
-      </svg>
-    ),
-  },
-  {
-    label: 'Quality',
-    icon: (
-      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M16 4l3 6h7l-5.5 4.5L22 22l-6-4.5L10 22l1.5-7.5L6 10h7z" />
-      </svg>
-    ),
-  },
-  {
-    label: 'Care',
-    icon: (
-      <svg viewBox="0 0 32 32" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="16" cy="16" r="10" />
-        <path d="M16 12v4l3 3" />
-        <polyline points="12 16 15 19 20 13" />
-      </svg>
-    ),
-  },
+/* ============================================
+   TRUST BADGES
+   ============================================ */
+
+const TRUST_BADGES = [
+  { key: 'trust', label: 'Trusted by Healthcare' },
+  { key: 'sustain', label: 'Sustainable by Design' },
+  { key: 'perf', label: 'Engineered for Performance' },
+  { key: 'people', label: 'Focused on People' },
 ] as const;
+
+/* ============================================
+   INLINE ICONS
+   ============================================ */
+
+function ChatIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 3h14a1 1 0 011 1v9a1 1 0 01-1 1H7l-4 3V4a1 1 0 011-1z" />
+    </svg>
+  );
+}
+
+function ArrowIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 10h10M11 6l4 4-4 4" />
+    </svg>
+  );
+}
+
+/* Trust badge icons */
+function TrustIcon() {
+  return (
+    <svg viewBox="0 0 22 22" fill="none" className={styles.trustBadgeIcon}>
+      <path d="M11 2l3 6h6l-5 4 2 6-6-4-6 4 2-6-5-4h6l3-6z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function SustainIcon() {
+  return (
+    <svg viewBox="0 0 22 22" fill="none" className={styles.trustBadgeIcon}>
+      <circle cx="11" cy="11" r="9" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M7 11c0-3 2-5 4-5s4 2 4 5-2 5-4 5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function PerfIcon() {
+  return (
+    <svg viewBox="0 0 22 22" fill="none" className={styles.trustBadgeIcon}>
+      <circle cx="11" cy="11" r="9" stroke="currentColor" strokeWidth="1.3" />
+      <polyline points="8,13 10,9 12,12 14,8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function PeopleIcon() {
+  return (
+    <svg viewBox="0 0 22 22" fill="none" className={styles.trustBadgeIcon}>
+      <circle cx="11" cy="8" r="3" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M5 19v-2a4 4 0 018 0v2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+      <circle cx="16" cy="9" r="2" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M17 19v-1a3 3 0 00-2-2.8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+const TRUST_ICON_MAP: Record<string, React.FC> = {
+  trust: TrustIcon,
+  sustain: SustainIcon,
+  perf: PerfIcon,
+  people: PeopleIcon,
+};
+
+/* Molecular graphic (decorative) */
+function MolecularGraphic() {
+  return (
+    <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1">
+      <circle cx="30" cy="30" r="6" />
+      <circle cx="90" cy="30" r="6" />
+      <circle cx="60" cy="80" r="6" />
+      <circle cx="30" cy="100" r="4" />
+      <circle cx="90" cy="100" r="4" />
+      <line x1="36" y1="30" x2="84" y2="30" />
+      <line x1="33" y1="35" x2="57" y2="75" />
+      <line x1="87" y1="35" x2="63" y2="75" />
+      <line x1="55" y1="84" x2="33" y2="97" />
+      <line x1="65" y1="84" x2="87" y2="97" />
+    </svg>
+  );
+}
+
+/* ============================================
+   COMPONENT
+   ============================================ */
 
 export default function S10FinalStatement() {
   const sectionRef = useRef<HTMLElement>(null);
-  const keywordsRef = useRef<(HTMLDivElement | null)[]>([]);
-
-  const { setCursor, resetCursor } = useCursorContext();
-
-  const handleCtaEnter = useCallback((text: string) => {
-    setCursor('pill', text);
-  }, [setCursor]);
-
-  const handleCtaLeave = useCallback(() => {
-    resetCursor();
-  }, [resetCursor]);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
 
     const ctx = gsap.context(() => {
-      // NOT pinned — normal scroll with trigger-based animations
-
-      // Headline reveal
+      /* --- Amber card scales in --- */
       gsap.fromTo(
-        `.${styles.headline}`,
-        { clipPath: 'inset(100% 0 0 0)' },
+        `.${styles.amberCard}`,
+        { opacity: 0, scale: 0.88, y: 40 },
         {
-          clipPath: 'inset(0% 0 0 0)',
+          opacity: 1,
+          scale: 1,
+          y: 0,
           duration: 1,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: section,
-            start: 'top 75%',
-            end: 'top 40%',
-            scrub: 1,
-          },
-        }
-      );
-
-      // Statement text
-      gsap.fromTo(
-        `.${styles.statement}`,
-        { clipPath: 'inset(100% 0 0 0)' },
-        {
-          clipPath: 'inset(0% 0 0 0)',
-          duration: 1,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 60%',
+            start: 'top 80%',
             end: 'top 30%',
             scrub: 1,
           },
         }
       );
 
-      // Developed by
+      /* --- Text reveals --- */
       gsap.fromTo(
-        `.${styles.developedBy}`,
-        { opacity: 0, y: 20 },
+        `.${styles.cardTagline}`,
+        { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
         {
+          clipPath: 'inset(0% 0 0 0)',
           opacity: 1,
-          y: 0,
           duration: 0.8,
           ease: 'power2.out',
           scrollTrigger: {
@@ -118,48 +147,44 @@ export default function S10FinalStatement() {
         }
       );
 
-      // Keywords one by one
-      const keywords = keywordsRef.current.filter(Boolean);
-      keywords.forEach((kw, i) => {
-        gsap.fromTo(
-          kw!,
-          { opacity: 0, y: 30, scale: 0.9 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.6,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: section,
-              start: `top ${45 - i * 5}%`,
-              end: `top ${25 - i * 5}%`,
-              scrub: 1,
-            },
-          }
-        );
+      gsap.fromTo(
+        `.${styles.cardSubtext}`,
+        { opacity: 0, y: 15 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 45%',
+            end: 'top 20%',
+            scrub: 1,
+          },
+        }
+      );
 
-        // Icon stroke draw on scroll
-        gsap.fromTo(
-          kw!.querySelector('svg'),
-          { strokeDashoffset: 120 },
-          {
-            strokeDashoffset: 0,
-            duration: 1,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: section,
-              start: `top ${42 - i * 5}%`,
-              end: `top ${22 - i * 5}%`,
-              scrub: 1,
-            },
-          }
-        );
-      });
-
-      // CTA buttons
+      /* --- CTA buttons appear --- */
       gsap.fromTo(
         `.${styles.ctaRow}`,
+        { opacity: 0, y: 20 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 35%',
+            end: 'top 10%',
+            scrub: 1,
+          },
+        }
+      );
+
+      /* --- Footer line + badges --- */
+      gsap.fromTo(
+        `.${styles.footer}`,
         { opacity: 0, y: 30 },
         {
           opacity: 1,
@@ -168,108 +193,79 @@ export default function S10FinalStatement() {
           ease: 'power2.out',
           scrollTrigger: {
             trigger: section,
-            start: 'top 30%',
-            end: 'top 10%',
+            start: 'top 25%',
+            end: 'top 0%',
             scrub: 1,
           },
         }
       );
 
-      // Footer line
+      /* --- Molecular graphic --- */
       gsap.fromTo(
-        `.${styles.footer}`,
-        { opacity: 0 },
+        `.${styles.molecularGraphic}`,
+        { opacity: 0, rotate: -15 },
         {
-          opacity: 1,
-          duration: 0.6,
+          opacity: 0.15,
+          rotate: 0,
+          duration: 1,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: section,
-            start: 'top 20%',
-            end: 'top 5%',
+            start: 'top 60%',
+            end: 'top 20%',
             scrub: 1,
           },
         }
       );
-
     }, section);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      id="scene-10-final"
-      className={styles.section}
-      aria-label="Final Statement"
-    >
-      {/* Fabric Background */}
-      <div className={styles.bgWrap}>
-        <Image
-          src="/assets/fabric-macro-02.png"
-          alt=""
-          fill
-          className={styles.bgImage}
-          sizes="100vw"
-          priority={false}
-          aria-hidden="true"
-        />
-        <div className={styles.bgOverlay} />
+    <section ref={sectionRef} className={styles.section} id="scene-10-final">
+      {/* Molecular Graphic */}
+      <div className={styles.molecularGraphic}>
+        <MolecularGraphic />
       </div>
 
-      <div className={styles.content}>
-        {/* Headline */}
-        <h2 className={styles.headline}>PLAIN 11092</h2>
-
-        {/* Statement */}
-        <p className={styles.statement}>
-          Hospital textile base fabric for comfort, durability, and operational consistency.
+      {/* Amber Card */}
+      <div className={styles.amberCard}>
+        <h2 className={styles.cardTagline}>
+          Plain 11092. Built for care.<br />
+          Backed by science. Partnered for impact.
+        </h2>
+        <p className={styles.cardSubtext}>
+          Let&apos;s shape better healthcare experiences — together.
         </p>
-
-        {/* Developed by */}
-        <p className={styles.developedBy}>
-          Developed by <span className={styles.amberBrand}>ELEMENTA.</span>
-        </p>
-
-        {/* Keywords */}
-        <div className={styles.keywordsRow}>
-          {KEYWORDS.map((kw, index) => (
-            <div
-              key={kw.label}
-              ref={(el) => { keywordsRef.current[index] = el; }}
-              className={styles.keyword}
-            >
-              <div className={styles.keywordIcon}>{kw.icon}</div>
-              <span className={styles.keywordLabel}>{kw.label}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* CTA Buttons */}
         <div className={styles.ctaRow}>
-          <button
-            className={styles.ctaPrimary}
-            onMouseEnter={() => handleCtaEnter('START')}
-            onMouseLeave={handleCtaLeave}
-            aria-label="Start a material discussion"
-          >
+          <button className={styles.ctaPrimary} type="button">
+            <ChatIcon />
             Start a material discussion
+            <ArrowIcon />
           </button>
-          <button
-            className={styles.ctaOutline}
-            onMouseEnter={() => handleCtaEnter('SAMPLE')}
-            onMouseLeave={handleCtaLeave}
-            aria-label="Request material sample"
-          >
+          <button className={styles.ctaSecondary} type="button">
             Request material sample
           </button>
         </div>
+      </div>
 
-        {/* Footer */}
-        <p className={styles.footer}>
+      {/* Footer */}
+      <div className={styles.footer}>
+        <div className={styles.trustBadges}>
+          {TRUST_BADGES.map((badge) => {
+            const IconComp = TRUST_ICON_MAP[badge.key];
+            return (
+              <div key={badge.key} className={styles.trustBadge}>
+                <IconComp />
+                <span>{badge.label}</span>
+              </div>
+            );
+          })}
+        </div>
+        <div className={styles.projectLine}>
           Project ATLAS &nbsp;|&nbsp; Material Intelligence Series
-        </p>
+        </div>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 /* ============================================
    S04 Features & Value — Pinned Section
+   Central fabric image DOMINATES, Active Theory scroll
    ============================================ */
 
 .section {
@@ -9,14 +10,53 @@
   overflow: hidden;
 }
 
-/* Viewport — everything fits in 100vh */
+/* Viewport — everything fits in 100vh when pinned */
 .viewport {
   height: 100vh;
+  position: relative;
   display: flex;
   flex-direction: column;
-  padding: clamp(24px, 3vh, 40px) var(--section-padding-x);
-  gap: clamp(12px, 1.5vh, 20px);
+  padding: clamp(28px, 3.5vh, 48px) var(--section-padding-x);
+  gap: clamp(14px, 1.8vh, 24px);
   overflow: hidden;
+}
+
+/* ============================================
+   Decorative Fabric Image — Center-right, partial overflow
+   ============================================ */
+
+.fabricDecor {
+  position: absolute;
+  top: 50%;
+  right: -8%;
+  transform: translateY(-50%) scale(1.15);
+  width: clamp(380px, 42vw, 680px);
+  height: clamp(460px, 60vh, 780px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.fabricDecor img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 24px 0 0 24px;
+  filter: saturate(0.85) brightness(1.02);
+}
+
+.fabricOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    270deg,
+    transparent 0%,
+    rgba(250, 246, 240, 0.4) 50%,
+    rgba(250, 246, 240, 0.85) 100%
+  );
+  border-radius: 24px 0 0 24px;
+  pointer-events: none;
 }
 
 /* ============================================
@@ -29,6 +69,8 @@
   align-items: flex-start;
   gap: var(--gap-md);
   flex-shrink: 0;
+  position: relative;
+  z-index: var(--z-content);
 }
 
 .headerLeft {
@@ -44,6 +86,8 @@
   color: var(--color-text-muted);
   letter-spacing: 0.2em;
   text-transform: uppercase;
+  opacity: 0;
+  will-change: opacity;
 }
 
 .label {
@@ -68,25 +112,6 @@
   will-change: clip-path;
 }
 
-.headerRight {
-  flex-shrink: 0;
-}
-
-.decorImage {
-  width: clamp(160px, 18vw, 300px);
-  height: clamp(110px, 12vw, 200px);
-  border-radius: 16px;
-  overflow: hidden;
-  opacity: 0;
-  will-change: opacity, transform;
-}
-
-.decorImage img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 /* ============================================
    Block Label
    ============================================ */
@@ -98,14 +123,19 @@
   color: var(--color-amber);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  margin-bottom: clamp(8px, 1vh, 14px);
+  margin-bottom: clamp(6px, 0.8vh, 12px);
 }
 
 /* ============================================
-   FEATURES Grid — 4 columns
+   FEATURES Container — warm beige card wrapping 4 columns
    ============================================ */
 
 .featuresContainer {
+  background: var(--color-bg-card);
+  border-radius: var(--container-radius);
+  padding: clamp(16px, 2vw, 28px);
+  position: relative;
+  z-index: var(--z-content);
   opacity: 0;
   will-change: opacity, transform;
   flex-shrink: 0;
@@ -118,18 +148,18 @@
 }
 
 .featureCard {
-  background: var(--color-bg-card);
-  border-radius: var(--container-radius);
-  padding: clamp(16px, 1.8vw, 28px);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   gap: clamp(6px, 0.8vh, 12px);
+  padding: clamp(12px, 1.2vw, 20px);
+  border-radius: 16px;
   border: 1.5px solid transparent;
   transition: transform var(--duration-normal) var(--ease-out-expo),
               box-shadow var(--duration-normal) var(--ease-out-expo),
-              border-color var(--duration-normal) var(--ease-smooth);
+              border-color var(--duration-normal) var(--ease-smooth),
+              background-color var(--duration-normal) var(--ease-smooth);
   cursor: none;
 }
 
@@ -137,13 +167,14 @@
   transform: translateY(-6px);
   box-shadow: 0 12px 32px var(--color-shadow-hover);
   border-color: var(--color-amber-border);
+  background-color: rgba(255, 255, 255, 0.65);
 }
 
 .featureCard:hover .iconSvg {
-  transform: scale(1.06);
+  transform: scale(1.08);
 }
 
-/* Feature icon */
+/* Feature icon — amber circle */
 .iconWrapper {
   width: clamp(52px, 5vw, 72px);
   height: clamp(52px, 5vw, 72px);
@@ -179,10 +210,15 @@
 }
 
 /* ============================================
-   VALUE Grid — 2×2
+   VALUE Container — warm beige card wrapping 2x2 grid
    ============================================ */
 
 .valuesContainer {
+  background: var(--color-bg-card);
+  border-radius: var(--container-radius);
+  padding: clamp(16px, 2vw, 28px);
+  position: relative;
+  z-index: var(--z-content);
   opacity: 0;
   will-change: opacity, transform;
   flex: 1;
@@ -193,15 +229,15 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--gap-md);
+  height: 100%;
 }
 
 .valueCard {
-  background: var(--color-bg-card);
-  border-radius: var(--container-radius);
-  padding: clamp(14px, 1.5vw, 24px);
   display: flex;
   align-items: center;
   gap: clamp(12px, 1.2vw, 20px);
+  padding: clamp(14px, 1.5vw, 24px);
+  border-radius: 16px;
   border: 1.5px solid transparent;
   opacity: 0;
   will-change: opacity, transform;
@@ -212,7 +248,7 @@
 }
 
 .valueCard:hover {
-  transform: translateY(-8px);
+  transform: translateY(-6px);
   box-shadow: 0 14px 36px var(--color-shadow-hover);
   border-color: var(--color-amber-border);
 }
@@ -273,8 +309,9 @@
     grid-template-columns: 1fr;
   }
 
-  .decorImage {
-    display: none;
+  .fabricDecor {
+    opacity: 0.15 !important;
+    width: clamp(260px, 35vw, 400px);
   }
 }
 
@@ -288,8 +325,13 @@
     flex-direction: column;
   }
 
-  .decorImage {
+  .fabricDecor {
     display: none;
+  }
+
+  .featuresContainer,
+  .valuesContainer {
+    padding: 14px;
   }
 
   .featuresGrid {
@@ -303,7 +345,7 @@
   }
 
   .featureCard {
-    padding: 14px;
+    padding: 12px;
     border-radius: 14px;
   }
 
@@ -344,7 +386,8 @@
   .featureDesc,
   .valueDesc,
   .valueCard,
-  .decorImage {
+  .fabricDecor,
+  .logoSmall {
     opacity: 1 !important;
   }
 

@@ -155,39 +155,45 @@ export default function S04FeaturesValue() {
         },
       });
 
-      /* --- Label reveal --- */
+      /* --- Phase 1: Fabric image appears FIRST (0.00 - 0.15) --- */
+      tl.fromTo(
+        `.${styles.fabricDecor}`,
+        { opacity: 0, scale: 1.15 },
+        { opacity: 0.4, scale: 1, duration: 0.15, ease: 'power2.out' },
+        0
+      );
+
+      /* --- Phase 2: Logo, label, headline (0.10 - 0.25) --- */
+      tl.fromTo(
+        `.${styles.logoSmall}`,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.06 },
+        0.10
+      );
+
       tl.fromTo(
         `.${styles.label}`,
         { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
         { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.08 },
-        0
+        0.12
       );
 
-      /* --- Headline reveal --- */
       tl.fromTo(
         `.${styles.headline}`,
         { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
         { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.1 },
-        0.05
+        0.16
       );
 
-      /* --- Decorative image fade --- */
-      tl.fromTo(
-        `.${styles.decorImage}`,
-        { opacity: 0, scale: 1.08 },
-        { opacity: 0.35, scale: 1, duration: 0.12 },
-        0.03
-      );
-
-      /* --- Features container draw-in --- */
+      /* --- Phase 3: Features container + icons stagger (0.25 - 0.50) --- */
       tl.fromTo(
         `.${styles.featuresContainer}`,
         { opacity: 0, y: 30 },
         { opacity: 1, y: 0, duration: 0.12 },
-        0.12
+        0.25
       );
 
-      /* --- Feature icons stroke draw one by one --- */
+      /* Feature icons stroke draw one by one */
       const featureIcons = section.querySelectorAll(`.${styles.featureCard} .${styles.iconSvg}`);
       featureIcons.forEach((icon, i) => {
         const paths = icon.querySelectorAll('path, line, circle, rect, polyline, polygon');
@@ -200,34 +206,34 @@ export default function S04FeaturesValue() {
         tl.to(
           paths,
           { strokeDashoffset: 0, duration: 0.08, stagger: 0.01 },
-          0.18 + i * 0.06
+          0.30 + i * 0.05
         );
       });
 
-      /* --- Feature card labels stagger --- */
+      /* Feature titles stagger */
       tl.fromTo(
         `.${styles.featureTitle}`,
         { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
         { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.06, stagger: 0.04 },
-        0.22
+        0.34
       );
 
       tl.fromTo(
         `.${styles.featureDesc}`,
         { opacity: 0 },
         { opacity: 1, duration: 0.06, stagger: 0.04 },
-        0.28
+        0.40
       );
 
-      /* --- Value container appear --- */
+      /* --- Phase 4: Value container + cards stagger (0.50 - 0.75) --- */
       tl.fromTo(
         `.${styles.valuesContainer}`,
         { opacity: 0, y: 24 },
         { opacity: 1, y: 0, duration: 0.12 },
-        0.42
+        0.50
       );
 
-      /* --- Value cards stagger --- */
+      /* Value cards stagger */
       const valueCards = section.querySelectorAll(`.${styles.valueCard}`);
       const valueIcons = section.querySelectorAll(`.${styles.valueCard} .${styles.valueIconSvg}`);
 
@@ -235,10 +241,10 @@ export default function S04FeaturesValue() {
         valueCards,
         { opacity: 0, y: 20 },
         { opacity: 1, y: 0, duration: 0.1, stagger: 0.05 },
-        0.48
+        0.54
       );
 
-      /* --- Value icons stroke draw --- */
+      /* Value icons stroke draw */
       valueIcons.forEach((icon, i) => {
         const paths = icon.querySelectorAll('path, line, circle, rect, polyline, polygon');
         paths.forEach((path) => {
@@ -250,23 +256,23 @@ export default function S04FeaturesValue() {
         tl.to(
           paths,
           { strokeDashoffset: 0, duration: 0.08, stagger: 0.01 },
-          0.50 + i * 0.05
+          0.56 + i * 0.04
         );
       });
 
-      /* --- Value text stagger --- */
+      /* Value text stagger */
       tl.fromTo(
         `.${styles.valueTitle}`,
         { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
         { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.06, stagger: 0.04 },
-        0.52
+        0.60
       );
 
       tl.fromTo(
         `.${styles.valueDesc}`,
         { opacity: 0 },
         { opacity: 1, duration: 0.06, stagger: 0.04 },
-        0.58
+        0.66
       );
 
       /* --- Hold final state --- */
@@ -292,6 +298,19 @@ export default function S04FeaturesValue() {
   return (
     <section ref={sectionRef} className={styles.section} id="scene-04-core-value">
       <div className={styles.viewport}>
+        {/* Decorative fabric image — center-right, extends beyond edge */}
+        <div className={styles.fabricDecor}>
+          <Image
+            src="/assets/fabric-macro-02.png"
+            alt="Fabric texture detail"
+            width={680}
+            height={780}
+            quality={85}
+            priority={false}
+          />
+          <div className={styles.fabricOverlay} />
+        </div>
+
         {/* Header row */}
         <div className={styles.headerRow}>
           <div className={styles.headerLeft}>
@@ -299,21 +318,9 @@ export default function S04FeaturesValue() {
             <span className={styles.label}>CORE VALUE</span>
             <h2 className={styles.headline}>Plain 11092</h2>
           </div>
-          <div className={styles.headerRight}>
-            <div className={styles.decorImage}>
-              <Image
-                src="/assets/fabric-macro-02.png"
-                alt="Fabric texture detail"
-                width={320}
-                height={220}
-                quality={85}
-                style={{ objectFit: 'cover', borderRadius: '16px' }}
-              />
-            </div>
-          </div>
         </div>
 
-        {/* FEATURES section */}
+        {/* FEATURES section — warm beige container card, 4 columns */}
         <div className={styles.featuresContainer}>
           <h3 className={styles.blockLabel}>FEATURES</h3>
           <div className={styles.featuresGrid}>
@@ -338,7 +345,7 @@ export default function S04FeaturesValue() {
           </div>
         </div>
 
-        {/* VALUE section */}
+        {/* VALUE section — warm beige container card, 2x2 grid */}
         <div className={styles.valuesContainer}>
           <h3 className={styles.blockLabel}>VALUE</h3>
           <div className={styles.valuesGrid}>

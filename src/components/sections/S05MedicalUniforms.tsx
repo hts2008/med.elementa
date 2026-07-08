@@ -18,6 +18,9 @@ const UNIFORM_IMAGES: Record<string, string> = {
   '04': '/assets/uniform-care-assistants.png',
 };
 
+/* Slide directions: left or right */
+const CARD_SLIDE_DIRS: Array<'left' | 'right'> = ['left', 'right', 'right', 'left'];
+
 const VALUE_ITEMS = [
   { icon: 'staff', text: 'Standardized staff image' },
   { icon: 'color', text: 'Aligned with unit colors and identity' },
@@ -88,8 +91,8 @@ export default function S05MedicalUniforms() {
     const cy = rect.top + rect.height / 2;
     const dx = (e.clientX - cx) / (rect.width / 2);
     const dy = (e.clientY - cy) / (rect.height / 2);
-    const moveX = dx * 6;
-    const moveY = dy * 6;
+    const moveX = dx * 7;
+    const moveY = dy * 7;
     const tiltX = -dy * 2;
     const tiltY = dx * 2;
     gsap.to(card, {
@@ -135,89 +138,86 @@ export default function S05MedicalUniforms() {
         },
       });
 
-      /* --- Label --- */
+      /* === Phase 1: Fabric drape scales in from center (0.00 - 0.20) === */
       tl.fromTo(
-        `.${styles.label}`,
-        { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
-        { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.08 },
+        `.${styles.fabricDrape}`,
+        { opacity: 0, scale: 1.3 },
+        { opacity: 0.45, scale: 1, duration: 0.20, ease: 'power2.out' },
         0
       );
 
-      /* --- Headline --- */
+      /* === Phase 2: Title + headline + glass badges reveal (0.20 - 0.30) === */
+      tl.fromTo(
+        `.${styles.label}`,
+        { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
+        { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.06 },
+        0.20
+      );
+
       tl.fromTo(
         `.${styles.headline}`,
         { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
-        { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.1 },
-        0.06
-      );
-
-      /* --- Cards rise one by one --- */
-      const cards = section.querySelectorAll(`.${styles.card}`);
-      tl.fromTo(
-        cards,
-        { opacity: 0, y: 50, scale: 0.96 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.12, stagger: 0.06 },
-        0.16
-      );
-
-      /* --- Badge glow stagger --- */
-      tl.fromTo(
-        `.${styles.badge}`,
-        { opacity: 0, scale: 0.8 },
-        { opacity: 1, scale: 1, duration: 0.08, stagger: 0.05 },
+        { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 0.08 },
         0.22
       );
 
-      /* --- Card image fade-in --- */
       tl.fromTo(
-        `.${styles.cardImageWrap}`,
-        { opacity: 0, y: 16 },
-        { opacity: 1, y: 0, duration: 0.1, stagger: 0.05 },
-        0.28
+        `.${styles.glassBadge}`,
+        { opacity: 0, y: -10 },
+        { opacity: 1, y: 0, duration: 0.06, stagger: 0.03 },
+        0.24
       );
 
-      /* --- Card text stagger --- */
-      tl.fromTo(
-        `.${styles.cardTitle}`,
-        { clipPath: 'inset(100% 0 0 0)' },
-        { clipPath: 'inset(0% 0 0 0)', duration: 0.08, stagger: 0.04 },
-        0.34
-      );
+      /* === Phase 3–6: Cards slide in alternating left/right (0.30 - 0.75) === */
+      const cards = section.querySelectorAll(`.${styles.card}`);
+      const cardTimings = [0.30, 0.45, 0.55, 0.65]; // stagger points
 
-      tl.fromTo(
-        `.${styles.cardDesc}`,
-        { opacity: 0 },
-        { opacity: 1, duration: 0.06, stagger: 0.04 },
-        0.38
-      );
-
-      /* --- Floating motion (subtle parallax drift) --- */
       cards.forEach((card, i) => {
+        const dir = CARD_SLIDE_DIRS[i];
+        const fromX = dir === 'left' ? -80 : 80;
+
         tl.fromTo(
           card,
-          { y: 0 },
-          { y: i % 2 === 0 ? -4 : 4, duration: 0.15 },
-          0.48
+          { opacity: 0, x: fromX, scale: 0.94 },
+          { opacity: 1, x: 0, scale: 1, duration: 0.12, ease: 'power2.out' },
+          cardTimings[i]
         );
       });
 
-      /* --- Value strip --- */
+      /* === Phase 7: Subtle floating motion (0.75 - 0.85) === */
+      cards.forEach((card, i) => {
+        tl.to(
+          card,
+          { y: i % 2 === 0 ? -5 : 5, duration: 0.10, ease: 'sine.inOut' },
+          0.75
+        );
+      });
+
+      /* === Phase 8: Value strip rises from bottom (0.85 - 1.0) === */
       tl.fromTo(
         `.${styles.valueStrip}`,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.12 },
-        0.62
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.10 },
+        0.85
       );
 
       tl.fromTo(
         `.${styles.valueItem}`,
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.08, stagger: 0.04 },
-        0.66
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.06, stagger: 0.03 },
+        0.87
       );
 
-      /* --- Hold --- */
-      tl.to({}, { duration: 0.2 }, 0.8);
+      /* Footer */
+      tl.fromTo(
+        `.${styles.footer}`,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.06 },
+        0.90
+      );
+
+      /* Hold */
+      tl.to({}, { duration: 0.08 }, 0.94);
     }, section);
 
     return () => ctx.revert();
@@ -226,18 +226,37 @@ export default function S05MedicalUniforms() {
   return (
     <section ref={sectionRef} className={styles.section} id="scene-05-uniforms">
       <div className={styles.viewport}>
-        {/* Header */}
-        <div className={styles.header}>
-          <span className={styles.label}>APPLICATION 01</span>
-          <h2 className={styles.headline}>Medical Uniforms</h2>
+        {/* Central flowing fabric background */}
+        <div className={styles.fabricDrape}>
+          <Image
+            src="/assets/fabric-drape-flowing.png"
+            alt="Flowing fabric drape"
+            width={800}
+            height={1000}
+            quality={85}
+            priority={false}
+          />
+          <div className={styles.fabricDrapeOverlay} />
         </div>
 
-        {/* 2×2 Card Grid */}
-        <div className={styles.grid}>
+        {/* Header row */}
+        <div className={styles.headerRow}>
+          <div className={styles.headerLeft}>
+            <span className={styles.label}>APPLICATION SCENE</span>
+            <h2 className={styles.headline}>Medical Uniforms</h2>
+          </div>
+          <div className={styles.headerRight}>
+            <span className={styles.glassBadge}>Material Science</span>
+            <span className={styles.glassBadge}>Better Health</span>
+          </div>
+        </div>
+
+        {/* Floating product cards */}
+        <div className={styles.cardsArea}>
           {MEDICAL_UNIFORMS.map((uniform, i) => (
             <div
               key={uniform.id}
-              className={styles.card}
+              className={`${styles.card} ${styles[`cardPos${i}`]}`}
               ref={(el) => setCardRef(el, i)}
               onMouseMove={(e) => handleCardMouseMove(e, i)}
               onMouseLeave={() => handleCardMouseLeave(i)}
@@ -245,17 +264,17 @@ export default function S05MedicalUniforms() {
               style={{ perspective: '800px' }}
             >
               <div className={styles.badge}>{uniform.id}</div>
-              <span className={styles.cardTitle}>{uniform.title}</span>
               <div className={styles.cardImageWrap}>
                 <Image
                   src={UNIFORM_IMAGES[uniform.id]}
                   alt={uniform.title}
-                  width={280}
-                  height={260}
+                  width={200}
+                  height={250}
                   quality={85}
                   className={styles.cardImage}
                 />
               </div>
+              <span className={styles.cardTitle}>{uniform.title}</span>
               <span className={styles.cardDesc}>{uniform.description}</span>
               <div className={styles.cardDivider} />
             </div>
@@ -275,6 +294,12 @@ export default function S05MedicalUniforms() {
               </div>
             );
           })}
+        </div>
+
+        {/* Footer */}
+        <div className={styles.footer}>
+          <span className={styles.footerText}>Project ATLAS | Material Intelligence Series</span>
+          <span className={styles.footerText}>04 / 08</span>
         </div>
       </div>
     </section>
